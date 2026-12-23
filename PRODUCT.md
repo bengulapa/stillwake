@@ -42,6 +42,8 @@ Confirmed: calm, zen-like, playful in small details, and not distracting. Preser
 
 Confirmed: pond is still at rest and has continuous, subtle, organic ripples while awake when motion is enabled. Retain the previous zen design as an alternative theme.
 
+Clicking or tapping non-control areas in pond adds a short-lived ripple at that location, including at rest. Stillness uses brief static feedback instead of expansion. Effects are bounded and cleared on theme changes or when the page is hidden.
+
 Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
 
 Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.

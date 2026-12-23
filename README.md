@@ -10,6 +10,8 @@ Open `index.html` in a supported browser and press **rest** to request a screen 
 
 Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake. Stillness freezes the clouds, and the selected theme is remembered locally.
 
+In Pond, click or tap outside the controls to drop a ripple, even at rest. With stillness on (including the reduced-motion default), a brief static ring appears instead. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
+
 The page displays local time, acquired session time, and locally saved daily and weekly totals. No installation or build step is required.
 
 For a local web preview, if Python is already installed:
