@@ -1,0 +1,71 @@
+# Stillwake
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+People who want a browser-based way to keep their screen awake during long-running activities. The product is not restricted to one remote environment or a single user's setup.
+
+Specific audience segments and distribution plans remain undecided.
+
+## Product Purpose
+
+Provide a browser-based keep-awake experience inspired by nosleep.page, with a current-time display and a calm, minimally distracting atmosphere.
+
+The reference is nosleep.page. Its effectiveness has been reported by the user, but compatibility across browsers and operating systems has not been independently verified.
+
+## Operating Context
+
+The page is a standalone HTML file, currently previewed in the Copilot app's browser sidebar. Real keep-awake effectiveness must be evaluated in the browser and operating system where it is used.
+
+On Windows, a separate PowerShell terminal can run the optional script copied from the page. That script is independent of the browser and Copilot app; it is not a cross-platform capability.
+
+## Capabilities and Constraints
+
+- Request a screen wake lock through `navigator.wakeLock.request('screen')`.
+- Unsupported Screen Wake Lock environments receive an explicit error. The unverified video fallback has been removed rather than claiming playback guarantees protection.
+- Browser visibility, permissions, power conditions and organization policies can affect wake-lock behavior. No policy override is guaranteed.
+- Display local current time and date, acquired session time, and locally stored daily and weekly usage totals. Split acquired intervals at local midnight and save periodically; storage failures do not prevent stopping.
+- Preserve selectable pond and zen themes and remember the selection locally.
+- Copy a PowerShell keep-alive script through theme-specific objects: a rock for pond and a singing bowl for zen.
+- Give the copied script playful, theme-specific console messages.
+- Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
+- Do not require installation to use the standalone page.
+
+## Brand Commitments
+
+Confirmed: calm, zen-like, playful in small details, and not distracting. Preserve the color change between rest and awake states.
+
+Confirmed: pond is still at rest and has continuous, subtle, organic ripples while awake when motion is enabled. Retain the previous zen design as an alternative theme.
+
+Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.
+
+The confirmed product name is Stillwake: "still awake," with the calm feeling of stillness.
+
+## Evidence on Hand
+
+- `index.html`: the current implementation, stored alongside this document.
+- User feedback approving the evolving pond appearance and requesting theme-specific script-copy interactions.
+- Browser-preview observations confirming theme switching and visible awake-state animation.
+- The reference site is https://nosleep.page/. Its full implementation was not inspected; this page is an independently built interpretation.
+
+No public deployment, customer evidence, performance benchmarks or independent policy compatibility results are established.
+
+## Product Principles
+
+1. Keep long-running work unobtrusive rather than competing for attention.
+2. Preserve the user's ability to choose between the two established themes.
+3. Make practical actions understandable while adding restrained personality.
+4. Distinguish successful wake-lock acquisition from guaranteed prevention of every lock or disconnect.
+5. Keep the browser experience usable without installing additional software.
+
+## Open Decisions
+
+- Distribution, hosting and licensing.
+- Accessibility requirements beyond the implemented legible text, keyboard controls, responsive layout, and independent motion control. Formal accessibility certification and physical-device testing are not established.
+- Whether copied PowerShell scripts are authorized in managed environments.
+- Long-term usage-history retention and reliability expectations.
