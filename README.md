@@ -1,12 +1,14 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond and zen themes.
+A calm browser-based screen keep-awake tool, with pond, zen and moon themes.
 
 ## Use
 
 Open `index.html` in a supported browser and press **rest** to request a screen wake lock. The button reads **awake** only while a lock is held. Keep the page visible; browsers can release the lock when the page is hidden or power conditions change.
 
 **Stillness on** pauses decorative motion without releasing the wake lock. **Stillness off** enables gentle animation. The default follows the system's reduced-motion preference.
+
+Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake. Stillness freezes the clouds, and the selected theme is remembered locally.
 
 The page displays local time, acquired session time, and locally saved daily and weekly totals. No installation or build step is required.
 
@@ -20,9 +22,11 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Click the pond's rock or the zen theme's singing bowl to copy a PowerShell keep-alive script. If copying is blocked, the script appears inline for manual copying.
+Click the pond's rock, the zen theme's singing bowl or the moon theme's star to copy a PowerShell keep-alive script. If copying is blocked, the script appears inline for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
+
+The script requires FullLanguage mode and permitted `WScript.Shell` COM automation. Restricted language modes stop with an explanation before the loop starts. COM construction or keypress errors also stop the script before any themed success message. If automation is blocked, use an approved environment or ask your administrator for assistance; do not change security policies to run it.
 
 ## Project files
 
