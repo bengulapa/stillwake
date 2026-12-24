@@ -30,8 +30,8 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Unsupported Screen Wake Lock environments receive an explicit error. The unverified video fallback has been removed rather than claiming playback guarantees protection.
 - Browser visibility, permissions, power conditions and organization policies can affect wake-lock behavior. No policy override is guaranteed.
 - Display local current time and date, acquired session time, and locally stored daily and weekly usage totals. Split acquired intervals at local midnight and save periodically; storage failures do not prevent stopping.
-- Preserve selectable pond, zen and moon themes and remember the selection locally.
-- Copy a PowerShell keep-alive script through theme-specific objects: a rock for pond, a singing bowl for zen and a star for moon.
+- Preserve selectable pond, zen, moon and hours themes and remember the selection locally.
+- Copy a PowerShell keep-alive script through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon and an hourglass for hours.
 - Give the copied script playful, theme-specific console messages.
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
@@ -45,6 +45,8 @@ Confirmed: pond is still at rest and has continuous, subtle, organic ripples whi
 Clicking or tapping non-control areas in pond adds a short-lived ripple at that location, including at rest. Stillness uses brief static feedback instead of expansion. Effects are bounded and cleared on theme changes or when the page is hidden.
 
 Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
+
+Hours theme: colors follow the local time of day, and its copy object is an hourglass that turns over when clicked. The user rejected an earlier chat-bubble design.
 
 Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.
 

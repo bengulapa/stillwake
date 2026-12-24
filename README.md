@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen and moon themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon and hours themes.
 
 ## Use
 
@@ -11,6 +11,8 @@ Open `index.html` in a supported browser and press **rest** to request a screen 
 Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake. Stillness freezes the clouds, and the selected theme is remembered locally.
 
 In Pond, click or tap outside the controls to drop a ripple, even at rest. With stillness on (including the reduced-motion default), a brief static ring appears instead. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
+
+Hours shifts its colors with the local time of day (navy night, yellow morning, sky-blue noon, orange-to-red sunset, plum dusk), blending smoothly between them, with a sun or moon that crosses the sky and soft hills below. Text switches between black and white to stay readable. Its copy object is an hourglass that turns over when clicked.
 
 The page displays local time, acquired session time, and locally saved daily and weekly totals. No installation or build step is required.
 
@@ -24,7 +26,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Click the pond's rock, the zen theme's singing bowl or the moon theme's star to copy a PowerShell keep-alive script. If copying is blocked, the script appears inline for manual copying.
+Click the pond's rock, the zen theme's singing bowl, the moon theme's star or the hours theme's hourglass to copy a PowerShell keep-alive script. If copying is blocked, the script appears inline for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 
