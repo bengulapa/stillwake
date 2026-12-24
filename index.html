@@ -182,12 +182,12 @@
   html[data-theme="moon"] #pebble .art-pond { display: none; }
   html[data-theme="moon"] #pebble .art-moon { display: block; }
   /* Time-based skies share palette, contrast and sun-position variables. */
-  html:is([data-theme="hours"], [data-theme="alto"]) body {
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) body {
     --ink: var(--h-ink, #fff); --muted: var(--ink); --accent: var(--ink); --bg2: var(--h-bg2, #01015e);
     color-scheme: var(--h-scheme, dark);
     background: linear-gradient(180deg, var(--h-bg1, #000), var(--h-bg2, #01015e)) fixed;
   }
-  html:is([data-theme="hours"], [data-theme="alto"]) body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
   html[data-theme="hours"] body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background:
@@ -197,10 +197,10 @@
       radial-gradient(ellipse 85% 26% at 90% 106%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%),
       radial-gradient(ellipse 110% 34% at 45% 112%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%);
   }
-  html:is([data-theme="hours"], [data-theme="alto"]) body.on { --accent: var(--ink); }
-  html:is([data-theme="hours"], [data-theme="alto"]) #toggle { background: var(--h-control); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
-  html:is([data-theme="hours"], [data-theme="alto"]) #toggle:hover,
-  html:is([data-theme="hours"], [data-theme="alto"]) body.on #toggle { background: var(--h-control); }
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) body.on { --accent: var(--ink); }
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) #toggle { background: var(--h-control); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) #toggle:hover,
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) body.on #toggle { background: var(--h-control); }
   html[data-theme="hours"] #pebble .art-pond { display: none; }
   html[data-theme="hours"] #pebble .art-hours { display: block; }
   html[data-theme="hours"] #pebble.plink::after { display: none; }
@@ -271,13 +271,32 @@
   html[data-theme="quixote"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) #mill-sails { animation-play-state: running; }
   @keyframes mill-turn { to { transform: rotate(360deg); } }
   @media (max-width: 600px) { .quixote-windmill { width: 92px; right: 22px; bottom: 39%; } }
+  html[data-theme="umwelt"] .orb i, html[data-theme="umwelt"] #pebble .art-pond, #pebble .art-umwelt { display: none; }
+  html[data-theme="umwelt"] #pebble .art-umwelt { display: block; }
+  html[data-theme="umwelt"] body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow) 0 26px, transparent 28px);
+  }
+  #umwelt-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  html[data-theme="umwelt"] #umwelt-scene { display: block; }
+  .umwelt-contours { position: absolute; inset: auto 0 0; width: 100%; height: var(--u-horizon, 46%); transform: scaleY(var(--u-scale, 1)); transform-origin: bottom; }
+  .umwelt-lines { fill: none; stroke: var(--h-glow); stroke-width: var(--u-stroke, 1.7); opacity: .65; transform-box: view-box; animation: sense 48s ease-in-out infinite; animation-play-state: paused; }
+  html[data-theme="umwelt"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .umwelt-lines { animation-play-state: running; }
+  @keyframes sense {
+    0%, 100% { transform: translateX(var(--u-offset, 0px)); }
+    50% { transform: translateX(calc(var(--u-offset, 0px) + 20px)); }
+  }
+  #environment-settings { display: none; }
+  html[data-theme="umwelt"] #environment-settings { display: block; }
+  .environment-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  #settings button[hidden] { display: none; }
   /* Sits exactly over the sun or moon drawn by body::after. */
   #sky-preview {
     display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
     width: 68px; height: 68px; margin: -34px 0 0 -34px; padding: 0;
     background: none; border: 0; border-radius: 50%; cursor: pointer;
   }
-  html:is([data-theme="hours"], [data-theme="alto"]) #sky-preview { display: block; }
+  html:is([data-theme="hours"], [data-theme="alto"], [data-theme="umwelt"]) #sky-preview { display: block; }
   #sky-preview:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
   html[data-theme="hours"] #pebble.plink .art-hours { animation: turn 1s ease-in-out; }
   @keyframes turn { from { transform: rotate(0); } to { transform: rotate(180deg); } }
@@ -334,7 +353,8 @@
   body[data-show-scenery="false"] .ripples, body[data-show-scenery="false"] #wildlife,
   body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
   body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene,
-  body[data-show-scenery="false"] #sea-scene, body[data-show-scenery="false"] #quixote-scene { display: none; }
+  body[data-show-scenery="false"] #sea-scene, body[data-show-scenery="false"] #quixote-scene,
+  body[data-show-scenery="false"] #umwelt-scene { display: none; }
   html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
     color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
   }
@@ -345,6 +365,15 @@
 <div id="touch-ripples" aria-hidden="true"></div>
 <div id="wildlife" aria-hidden="true"></div>
 <div id="hours-stars" aria-hidden="true"></div>
+<div id="umwelt-scene" aria-hidden="true">
+  <svg class="umwelt-contours" viewBox="0 0 1440 500" preserveAspectRatio="none">
+    <g class="umwelt-lines">
+      <path d="M-100 482C174 119 607 96 852 339S1218 648 1540 243"/>
+      <path d="M-100 540C182 169 566 166 817 384S1269 700 1540 308"/>
+      <path d="M-100 596C190 233 529 235 785 428S1305 755 1540 372"/>
+    </g>
+  </svg>
+</div>
 <div id="quixote-scene" aria-hidden="true">
   <svg class="quixote-fields" viewBox="0 0 1440 420" preserveAspectRatio="none">
     <path d="M0 104C267 87 453 131 721 102S1198 51 1440 83V420H0Z" fill="#cbbd98"/>
@@ -475,7 +504,7 @@
   <div class="stats" id="stats">Today: 0 min | This Week: 0 hr 0 min</div>
   <div class="controls">
     <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button>      <button type="button" data-theme="sea">sea</button><button type="button" data-theme="quixote">quixote</button>
+      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button>      <button type="button" data-theme="sea">sea</button>      <button type="button" data-theme="quixote">quixote</button><button type="button" data-theme="umwelt">umwelt</button>
     </div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
@@ -524,6 +553,11 @@
     <path d="M32 17 29 2M32 17 48 14M32 17 35 33M32 17 16 20" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="3" stroke-linecap="round"/>
     <circle cx="32" cy="17" r="2" style="fill: var(--ink)"/>
   </svg>
+  <svg class="art-umwelt" viewBox="0 0 64 44" aria-hidden="true">
+    <ellipse cx="32" cy="22" rx="23" ry="13" fill="none" style="stroke: var(--ink); stroke-opacity: .55" stroke-width="1.5"/>
+    <ellipse cx="32" cy="22" rx="13" ry="9" fill="none" style="stroke: var(--ink); stroke-opacity: .4" stroke-width="1.2"/>
+    <circle cx="32" cy="22" r="3" style="fill: var(--ink); fill-opacity: .65"/>
+  </svg>
 </button>
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="settings-body">
@@ -539,6 +573,17 @@
         <label><input type="checkbox" data-display="date" checked>Date</label>
         <label><input type="checkbox" data-display="scenery" checked>Scenery &amp; effects</label>
       </fieldset>
+      <fieldset id="environment-settings">
+        <legend>Your environment</legend>
+        <p id="environment-summary" class="settings-note"></p>
+        <p class="settings-note">Time sets the sky, browser family tints it, OS shapes the contours, and display type sets their scale. Time zone or optional approximate location shapes the horizon. This is an abstract scene, not a map or weather report.</p>
+        <p class="settings-note">Environment and location details are not saved or sent by Stillwake. Location is optional and used only for this tab.</p>
+        <div class="environment-actions">
+          <button id="use-location" type="button" aria-describedby="location-note">Use approximate location</button>
+          <button id="forget-location" type="button" hidden>Forget location</button>
+        </div>
+        <p id="location-note" class="settings-note" role="status" aria-live="polite">Using time zone, not location.</p>
+      </fieldset>
       <p id="settings-notice" class="settings-note" role="status" aria-live="polite"></p>
       <p class="settings-note">Hiding items does not stop the wake lock or usage tracking. Errors remain visible.</p>
       <button id="copy-script" type="button" aria-describedby="copy-hint">Copy keep-alive script</button>
@@ -551,7 +596,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.3.0</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.4.0</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -935,6 +980,55 @@
 
   const clockEl = document.getElementById('clock');
   const dateEl = document.getElementById('date');
+  const BROWSER_TINT = {
+    Edge: [-7, 3, 5], Firefox: [7, -1, -5], Chromium: [2, 4, -3], Safari: [-4, 2, 6], Other: [0, 0, 0]
+  };
+  const OS_CONTOUR = {
+    Windows: [-28, 1.7], macOS: [18, 1.4], Linux: [-45, 2], Android: [32, 1.5], iOS: [0, 1.3], Other: [0, 1.6]
+  };
+  let environment = null, approximateLocation = null, locationPending = false, locationRevision = 0;
+  const locationButton = document.getElementById('use-location');
+  const forgetButton = document.getElementById('forget-location');
+  const locationNote = document.getElementById('location-note');
+  function currentEnvironment() {
+    if (environment) return environment;
+    const ua = navigator.userAgent, platform = navigator.userAgentData?.platform || navigator.platform;
+    const browser = /Edg(?:e|A|iOS)?\//.test(ua) ? 'Edge' : /Firefox|FxiOS/.test(ua) ? 'Firefox' :
+      /Chrome|CriOS/.test(ua) ? 'Chromium' : /Safari/.test(ua) ? 'Safari' : 'Other';
+    const os = /Android/.test(ua) ? 'Android' : /iPad|iPhone|iPod/.test(ua) ||
+      /Mac/.test(platform) && navigator.maxTouchPoints > 1 ? 'iOS' :
+      /Win/.test(platform) ? 'Windows' : /Mac/.test(platform) ? 'macOS' : /Linux/.test(platform) ? 'Linux' : 'Other';
+    environment = { browser, os, zone: Intl.DateTimeFormat().resolvedOptions().timeZone };
+    return environment;
+  }
+  function renderEnvironment() {
+    const env = currentEnvironment();
+    const device = navigator.maxTouchPoints > 0 ? 'touch display' : innerWidth < 700 ? 'compact window' : 'desktop window';
+    const zoneShift = [...(env.zone || '')].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 31 - 15;
+    const [shift, stroke] = OS_CONTOUR[env.os];
+    document.body.style.setProperty('--u-offset', `${shift + zoneShift + (approximateLocation?.longitude || 0) / 6}px`);
+    document.body.style.setProperty('--u-stroke', stroke);
+    document.body.style.setProperty('--u-horizon', `${41 + Math.abs(approximateLocation?.latitude ?? 30) * .11}%`);
+    document.body.style.setProperty('--u-scale', device === 'touch display' ? 1.14 : device === 'compact window' ? 1.08 : 1);
+    const region = approximateLocation ? Math.abs(approximateLocation.latitude) < 25 ? 'equatorial region' :
+      Math.abs(approximateLocation.latitude) < 60 ? 'temperate region' : 'polar region' : 'time-zone horizon';
+    document.getElementById('environment-summary').textContent =
+      `${env.os} / ${env.browser} / ${device} / ${env.zone || 'time zone unavailable'} / ${region}`;
+  }
+  function renderLocationControls() {
+    locationButton.disabled = locationPending;
+    locationButton.setAttribute('aria-busy', String(locationPending));
+    forgetButton.hidden = !locationPending && !approximateLocation;
+    forgetButton.textContent = locationPending ? 'Cancel location' : 'Forget location';
+  }
+  function forgetLocation(note = 'Location forgotten. Using time zone, not location.') {
+    locationRevision++;
+    locationPending = false;
+    approximateLocation = null;
+    locationNote.textContent = note;
+    renderLocationControls();
+    if (document.documentElement.dataset.theme === 'umwelt') paintTime();
+  }
   // [hour, top, bottom, awake glow]
   // Day and night are sampled from screenshots of Messenger's "Our Places" theme.
   const HOURS = [
@@ -968,6 +1062,20 @@
     [20.5, '#182335', '#25354a', '#35445d'],
     [24, '#182335', '#25354a', '#35445d']
   ];
+  const UMWELT = [
+    [0, '#162d36', '#2b4246', '#354d4d'],
+    [5, '#162d36', '#2b4246', '#354d4d'],
+    [5.5, '#726d63', '#726d63', '#726d63'],
+    [6, '#cdbb9c', '#cdbb9c', '#cdbb9c'],
+    [7, '#e0d4bc', '#e8dbc4', '#f2e7d2'],
+    [9, '#c5d2c6', '#d8e0cf', '#e2e8d8'],
+    [16, '#c5d2c6', '#d8e0cf', '#e2e8d8'],
+    [18, '#aaa68e', '#aaa68e', '#aaa68e'],
+    [18.5, '#7e8170', '#7e8170', '#7e8170'],
+    [19, '#4b5d60', '#4b5d60', '#4b5d60'],
+    [20.5, '#162d36', '#2b4246', '#354d4d'],
+    [24, '#162d36', '#2b4246', '#354d4d']
+  ];
   const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const luminance = color => color.map(v => v / 255)
     .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
@@ -979,14 +1087,17 @@
     return t * t * (3 - 2 * t);
   };
   function applySky(now) {
-    const alto = document.documentElement.dataset.theme === 'alto';
-    const palette = alto ? ALTO : HOURS;
+    const theme = document.documentElement.dataset.theme;
+    const alto = theme === 'alto', umwelt = theme === 'umwelt';
+    const palette = alto ? ALTO : umwelt ? UMWELT : HOURS;
+    const tint = umwelt ? BROWSER_TINT[currentEnvironment().browser] : [0, 0, 0];
+    if (umwelt) renderEnvironment();
     const h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600 + now.getMilliseconds() / 36e5;
     const i = palette.findIndex((p, k) => h < palette[k + 1][0]);
     const a = palette[i], b = palette[i + 1], t = smooth((h - a[0]) / (b[0] - a[0]));
     const sky = ['bg1', 'bg2', 'glow'].map((name, k) => {
       const from = rgb(a[k + 1]), to = rgb(b[k + 1]);
-      const color = from.map((v, c) => v + (to[c] - v) * t);
+      const color = from.map((v, c) => Math.max(0, Math.min(255, v + (to[c] - v) * t + tint[c])));
       document.body.style.setProperty(`--h-${name}`, `rgb(${color.join(',')})`);
       return color;
     });
@@ -1131,11 +1242,53 @@
       ok: 'A little wind is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The wind fell quiet. Copy it by hand:',
       label: 'A windmill: open settings', title: 'Open settings'
+    },
+    umwelt: {
+      script: MAKE_SCRIPT('The world settles around you. Still awake at $(Get-Date -Format T)'),
+      ok: 'A little stillness is in your clipboard. Paste it into Windows PowerShell.',
+      fail: 'The world shifted. Copy it by hand:',
+      label: 'A lens: open settings', title: 'Open settings'
     }
   };
   const copyFor = () => COPY_TEXT[document.documentElement.dataset.theme] || COPY_TEXT.pond;
   const pebble = document.getElementById('pebble');
   const settings = document.getElementById('settings');
+  locationButton.addEventListener('click', () => {
+    if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function' || !window.isSecureContext) {
+      locationNote.textContent = 'Location is unavailable here. Use HTTPS or localhost in a supported browser. Still using time zone, not location.';
+      return;
+    }
+    const request = ++locationRevision;
+    approximateLocation = null;
+    locationPending = true;
+    renderLocationControls();
+    locationNote.textContent = 'Waiting for your browser. Only an approximate region will be used; you can cancel.';
+    paintTime();
+    navigator.geolocation.getCurrentPosition(position => {
+      if (request !== locationRevision) return;
+      const { latitude, longitude } = position.coords;
+      locationPending = false;
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+        locationNote.textContent = 'The browser returned an unusable location. Still using time zone, not location.';
+      } else {
+        // Retain only coarse buckets in memory, never raw coordinates or storage.
+        approximateLocation = { latitude: Math.round(latitude / 5) * 5, longitude: Math.round(longitude / 15) * 15 };
+        locationNote.textContent = 'Using an approximate region for this tab only. It is not saved or sent by Stillwake.';
+      }
+      renderLocationControls();
+      if (document.documentElement.dataset.theme === 'umwelt') paintTime();
+    }, error => {
+      if (request !== locationRevision) return;
+      locationPending = false;
+      locationNote.textContent = `Location unavailable: ${error.message || 'the browser could not determine a position'}. Still using time zone, not location.`;
+      renderLocationControls();
+    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+  });
+  forgetButton.addEventListener('click', () => {
+    forgetLocation(locationPending ?
+      'Location request canceled. Dismiss any browser permission prompt still open. Using time zone, not location.' : undefined);
+    locationButton.focus();
+  });
   const copyScript = document.getElementById('copy-script');
   const toast = document.getElementById('toast');
   const manualCopy = document.getElementById('manual-copy');
@@ -1216,6 +1369,10 @@
 
   const themeBtns = document.querySelectorAll('.themes button');
   function setTheme(t) {
+    if (t !== 'umwelt') {
+      environment = null;
+      if (locationPending) forgetLocation('Location request canceled on theme change. Using time zone, not location.');
+    }
     clearTouchRipples();
     stopPreview();
     document.documentElement.dataset.theme = t;
@@ -1231,7 +1388,7 @@
     saveSetting('nosleep-theme', b.dataset.theme);
   }));
   const saved = readSetting('nosleep-theme');
-  setTheme(['pond', 'zen', 'moon', 'hours', 'alto', 'sea', 'quixote'].includes(saved) ? saved : 'pond');
+  setTheme(['pond', 'zen', 'moon', 'hours', 'alto', 'sea', 'quixote', 'umwelt'].includes(saved) ? saved : 'pond');
 
   const motionBtn = document.getElementById('motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea and quixote themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote and umwelt themes.
 
 ## Use
 
@@ -22,7 +22,9 @@ Sea has quiet seaglass water: a low resting ripple grows smoothly into broader r
 
 Quixote looks across a quiet, sunlit plain toward a distant windmill. Its sails turn slowly only while a wake lock is held and motion is enabled; resting, Stillness, hidden scenery and hidden pages pause them. A windmill icon opens Settings.
 
-Click the theme's rock, bowl, star, hourglass, dune, seashell or windmill to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
+Umwelt is an abstract view of your surroundings, not a map or weather report. Local time shapes the sky; broad browser family, OS, display type and time zone gently change its tint, contours, scale and horizon. Its lens opens Settings, where **Use approximate location** optionally adds coarse regional shapes. You can cancel or forget it; canceling ignores late results, but a browser permission prompt may need its own dismissal. Location is never requested automatically; raw coordinates are rounded immediately, and environment/location details are neither saved nor sent by Stillwake. Reloading clears location. Click its sun or moon for the same 24-hour preview.
+
+Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill or lens to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
 
@@ -38,7 +40,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass alto's dune, sea's seashell or quixote's windmill, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass alto's dune, sea's seashell, quixote's windmill or umwelt's lens, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 
