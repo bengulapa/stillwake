@@ -234,6 +234,26 @@
   html[data-theme="alto"] #pebble .art-pond { display: none; }
   #pebble .art-alto { display: none; }
   html[data-theme="alto"] #pebble .art-alto { display: block; }
+  html[data-theme="sea"] body {
+    --ink: #edf1e8; --muted: var(--ink); --accent: #b4d0cb; --bg2: #31585e;
+    color-scheme: dark; background: linear-gradient(180deg, #234950, #31585e) fixed;
+  }
+  html[data-theme="sea"] body::before { background: radial-gradient(ellipse at 50% 44%, rgba(123,164,154,.12), transparent 70%); }
+  html[data-theme="sea"] .orb i, html[data-theme="sea"] #pebble .art-pond, #pebble .art-sea { display: none; }
+  html[data-theme="sea"] #pebble .art-sea { display: block; }
+  html[data-theme="sea"] #toggle { background: rgba(180,208,203,.06); border: 1px solid rgba(180,208,203,.35); }
+  html[data-theme="sea"] body.on #toggle { background: rgba(180,208,203,.12); }
+  #sea-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  html[data-theme="sea"] #sea-scene { display: block; }
+  .sea-water { position: absolute; inset: auto 0 0; height: 30vh; transform: scaleY(.35); transform-origin: bottom; transition: transform 6s ease; }
+  html[data-theme="sea"] body.on .sea-water { transform: scaleY(1); }
+  .sea-water svg { width: 200%; height: 100%; display: block; }
+  .sea-drift { transform-box: view-box; animation: tide 36s linear infinite; animation-play-state: paused; }
+  .sea-drift:nth-child(2) { animation-duration: 48s; animation-delay: -17s; }
+  .sea-drift:nth-child(3) { animation-duration: 42s; animation-delay: -8s; }
+  .sea-foam { fill: none; stroke: #b3cdc5; stroke-width: 2; opacity: .2; }
+  html[data-theme="sea"] body[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .sea-drift { animation-play-state: running; }
+  @keyframes tide { to { transform: translateX(-50%); } }
   /* Sits exactly over the sun or moon drawn by body::after. */
   #sky-preview {
     display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
@@ -296,7 +316,8 @@
   body[data-show-scenery="false"] .moon-scene, body[data-show-scenery="false"] .orb i,
   body[data-show-scenery="false"] .ripples, body[data-show-scenery="false"] #wildlife,
   body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
-  body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene { display: none; }
+  body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene,
+  body[data-show-scenery="false"] #sea-scene { display: none; }
   html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
     color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
   }
@@ -307,6 +328,23 @@
 <div id="touch-ripples" aria-hidden="true"></div>
 <div id="wildlife" aria-hidden="true"></div>
 <div id="hours-stars" aria-hidden="true"></div>
+<div id="sea-scene" aria-hidden="true">
+  <div class="sea-water">
+    <svg viewBox="0 0 2880 360" preserveAspectRatio="none">
+      <g class="sea-drift">
+        <path d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84V360H0Z" fill="#2c555d"/>
+        <path class="sea-foam" d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84"/>
+      </g>
+      <g class="sea-drift">
+        <path d="M0 154C240 118 480 118 720 154S1200 190 1440 154C1680 118 1920 118 2160 154S2640 190 2880 154V360H0Z" fill="#2a515a"/>
+      </g>
+      <g class="sea-drift">
+        <path d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228V360H0Z" fill="#274d56"/>
+        <path class="sea-foam" d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228"/>
+      </g>
+    </svg>
+  </div>
+</div>
 <div id="alto-scene" aria-hidden="true">
   <svg class="alto-monument" viewBox="0 0 160 220">
     <path class="alto-far" d="M13 220 25 159 23 77 39 71 44 24 61 18 70 8 95 11 106 27 119 30 123 83 138 94 147 220Z"/>
@@ -395,7 +433,7 @@
   <div class="stats" id="stats">Today: 0 min | This Week: 0 hr 0 min</div>
   <div class="controls">
     <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button><button type="button" data-theme="alto">alto</button>
+      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button><button type="button" data-theme="sea">sea</button>
     </div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
@@ -435,6 +473,10 @@
     <circle cx="46" cy="12" r="6" style="fill: var(--h-glow); stroke: var(--ink); stroke-opacity: .5"/>
     <path d="M5 31C18 33 21 17 35 22S47 37 60 28M5 37C22 40 32 27 45 32S53 40 60 36" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="2" stroke-linecap="round"/>
   </svg>
+  <svg class="art-sea" viewBox="0 0 64 44" aria-hidden="true">
+    <path d="M13 28C8 19 12 10 19 13C20 4 29 5 32 11C36 4 44 7 45 14C54 12 58 22 50 29L36 38H28Z" style="fill: var(--ink); fill-opacity: .1; stroke: var(--ink); stroke-opacity: .65" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M19 14 29 34M32 12V34M45 15 35 34M13 25 27 35M51 25 37 35" fill="none" style="stroke: var(--ink); stroke-opacity: .4" stroke-width="1.2"/>
+  </svg>
 </button>
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="settings-body">
@@ -462,7 +504,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.1.1</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.2.0</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -1030,6 +1072,12 @@
       ok: 'A desert breeze is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The breeze slipped away. Copy it by hand:',
       label: 'A dune: open settings', title: 'Open settings'
+    },
+    sea: {
+      script: MAKE_SCRIPT('The tide rolls gently. Still awake by the sea at $(Get-Date -Format T)'),
+      ok: 'A sea breeze is in your clipboard. Paste it into Windows PowerShell.',
+      fail: 'The tide slipped away. Copy it by hand:',
+      label: 'A seashell: open settings', title: 'Open settings'
     }
   };
   const copyFor = () => COPY_TEXT[document.documentElement.dataset.theme] || COPY_TEXT.pond;
@@ -1130,7 +1178,7 @@
     saveSetting('nosleep-theme', b.dataset.theme);
   }));
   const saved = readSetting('nosleep-theme');
-  setTheme(['pond', 'zen', 'moon', 'hours', 'alto'].includes(saved) ? saved : 'pond');
+  setTheme(['pond', 'zen', 'moon', 'hours', 'alto', 'sea'].includes(saved) ? saved : 'pond');
 
   const motionBtn = document.getElementById('motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
