@@ -50,7 +50,11 @@ The script requires FullLanguage mode and permitted `WScript.Shell` COM automati
 
 ## Project files
 
-- `index.html`: self-contained application with inline styles, scripts and SVG artwork.
+- `index.html`: page markup and SVG artwork.
+- `styles.css`: all styles.
+- `app.js`: all behaviour. Scripts stay out of the HTML so the page can run under a Chrome extension's content security policy.
+
+Keep these three files and `favicon.svg` together.
 - `PRODUCT.md`: product purpose, requirements and open decisions.
 - `audit.md`: historical technical audit, annotated with the subsequent implementation pass.
 

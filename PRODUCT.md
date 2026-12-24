@@ -20,7 +20,7 @@ The reference is nosleep.page. Its effectiveness has been reported by the user, 
 
 ## Operating Context
 
-The page is a standalone HTML file, currently previewed in the Copilot app's browser sidebar. Real keep-awake effectiveness must be evaluated in the browser and operating system where it is used.
+The page is a static web page with no build step or external dependencies, currently previewed in the Copilot app's browser sidebar. Real keep-awake effectiveness must be evaluated in the browser and operating system where it is used.
 
 On Windows, a separate PowerShell terminal can run the optional script copied from the page. That script is independent of the browser and Copilot app; it is not a cross-platform capability.
 
@@ -74,9 +74,13 @@ Umwelt is a generative creature's-eye world inspired by xkcd 1037, not a map or 
 
 The confirmed product name is Stillwake: "still awake," with the calm feeling of stillness.
 
+## Future Work
+
+- Package as a Chrome extension that opens Stillwake in a full tab: add `manifest.json`, PNG icons and a background script for the toolbar button. Decide then whether to use the `power` permission, which would keep the screen awake even when the tab is hidden.
+
 ## Evidence on Hand
 
-- `index.html`: the current implementation, stored alongside this document.
+- `index.html`, `styles.css` and `app.js`: the current implementation, stored alongside this document. Keep scripts in `app.js` rather than inline, for Chrome extension compatibility.
 - User feedback approving the evolving pond appearance and requesting theme-specific script-copy interactions.
 - Browser-preview observations confirming theme switching and visible awake-state animation.
 - The reference site is https://nosleep.page/. Its full implementation was not inspected; this page is an independently built interpretation.
