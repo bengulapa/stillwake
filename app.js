@@ -1558,6 +1558,7 @@
     }
     const toggle = document.getElementById('toggle');
     function layout() {
+      if (document.documentElement.dataset.theme !== 'quixote') return;
       const width = 1440 * Math.max(1, innerWidth / 1280);
       const far = farHill(width);
       // Keep every ridge that passes behind the circle below it.
@@ -1598,8 +1599,12 @@
     }
     addEventListener('resize', layout);
     // The circle also moves when fonts load or the clock and other details are hidden.
-    new ResizeObserver(layout).observe(document.querySelector('main'));
-    new MutationObserver(layout).observe(document.body, { attributes: true });
+    const resized = new ResizeObserver(layout);
+    document.querySelectorAll('header, main, footer').forEach(element => resized.observe(element));
+    const changed = new MutationObserver(layout);
+    changed.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    // Not every body attribute: the sky colours rewrite its style every second.
+    changed.observe(document.body, { attributeFilter: ['help', 'timer', 'stats', 'date', 'scenery'].map(name => `data-show-${name}`) });
     layout();
   })();
 
