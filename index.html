@@ -254,6 +254,23 @@
   .sea-foam { fill: none; stroke: #b3cdc5; stroke-width: 2; opacity: .2; }
   html[data-theme="sea"] body[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .sea-drift { animation-play-state: running; }
   @keyframes tide { to { transform: translateX(-50%); } }
+  html[data-theme="quixote"] body {
+    --ink: #332f29; --muted: var(--ink); --accent: #71674f; --bg2: #dfd2b4;
+    color-scheme: light; background: linear-gradient(180deg, #c9d6d8, #dfd2b4) fixed;
+  }
+  html[data-theme="quixote"] body::before { background: radial-gradient(ellipse at 50% 44%, rgba(247,223,174,.15), transparent 70%); }
+  html[data-theme="quixote"] .orb i, html[data-theme="quixote"] #pebble .art-pond, #pebble .art-quixote { display: none; }
+  html[data-theme="quixote"] #pebble .art-quixote { display: block; }
+  html[data-theme="quixote"] #toggle { background: rgba(255,248,224,.1); border: 1px solid rgba(51,47,41,.3); }
+  html[data-theme="quixote"] body.on #toggle { background: rgba(255,248,224,.24); }
+  #quixote-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  html[data-theme="quixote"] #quixote-scene { display: block; }
+  .quixote-fields { position: absolute; inset: auto 0 0; width: 100%; height: 55%; }
+  .quixote-windmill { position: absolute; right: clamp(28px, 12vw, 180px); bottom: 37%; width: 150px; height: auto; opacity: .65; }
+  #mill-sails { transform-origin: 80px 86px; transform-box: view-box; animation: mill-turn 64s linear infinite; animation-play-state: paused; }
+  html[data-theme="quixote"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) #mill-sails { animation-play-state: running; }
+  @keyframes mill-turn { to { transform: rotate(360deg); } }
+  @media (max-width: 600px) { .quixote-windmill { width: 92px; right: 22px; bottom: 39%; } }
   /* Sits exactly over the sun or moon drawn by body::after. */
   #sky-preview {
     display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
@@ -317,7 +334,7 @@
   body[data-show-scenery="false"] .ripples, body[data-show-scenery="false"] #wildlife,
   body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
   body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene,
-  body[data-show-scenery="false"] #sea-scene { display: none; }
+  body[data-show-scenery="false"] #sea-scene, body[data-show-scenery="false"] #quixote-scene { display: none; }
   html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
     color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
   }
@@ -328,6 +345,31 @@
 <div id="touch-ripples" aria-hidden="true"></div>
 <div id="wildlife" aria-hidden="true"></div>
 <div id="hours-stars" aria-hidden="true"></div>
+<div id="quixote-scene" aria-hidden="true">
+  <svg class="quixote-fields" viewBox="0 0 1440 420" preserveAspectRatio="none">
+    <path d="M0 104C267 87 453 131 721 102S1198 51 1440 83V420H0Z" fill="#cbbd98"/>
+    <path d="M0 213C263 191 431 243 691 221S1197 154 1440 193V420H0Z" fill="#bdab85"/>
+    <path d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
+  </svg>
+  <svg class="quixote-windmill" viewBox="0 0 160 240">
+    <path d="M54 228 60 95Q80 81 100 95L106 228Z" fill="#ded5bd"/>
+    <path d="M86 92 100 95 106 228H88Z" fill="#b9a37a" opacity=".75"/>
+    <path d="M51 98 80 65 109 98Z" fill="#887455"/>
+    <path d="M72 228V207Q80 194 88 207V228Z" fill="#6b614d" opacity=".45"/>
+    <circle cx="79" cy="132" r="4" fill="#6b614d" opacity=".45"/>
+    <g id="mill-sails" stroke="#776b54" stroke-width="1.5" stroke-linejoin="round">
+      <g id="mill-arm">
+        <path d="M77 83 67 27 81 24 84 79Z" fill="#c5b697" fill-opacity=".45"/>
+        <path d="M76 31 80 75M69 36 82 33M71 47 82 44M73 59 83 56M75 71 83 68" fill="none"/>
+      </g>
+      <use href="#mill-arm" transform="rotate(90 80 86)"/>
+      <use href="#mill-arm" transform="rotate(180 80 86)"/>
+      <use href="#mill-arm" transform="rotate(270 80 86)"/>
+    </g>
+    <circle cx="80" cy="86" r="4" fill="#776b54"/>
+    <path d="M29 234Q82 225 131 234" fill="none" stroke="#9f9270" stroke-width="2"/>
+  </svg>
+</div>
 <div id="sea-scene" aria-hidden="true">
   <div class="sea-water">
     <svg viewBox="0 0 2880 360" preserveAspectRatio="none">
@@ -433,7 +475,7 @@
   <div class="stats" id="stats">Today: 0 min | This Week: 0 hr 0 min</div>
   <div class="controls">
     <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button><button type="button" data-theme="sea">sea</button>
+      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button>      <button type="button" data-theme="sea">sea</button><button type="button" data-theme="quixote">quixote</button>
     </div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
@@ -477,6 +519,11 @@
     <path d="M13 28C8 19 12 10 19 13C20 4 29 5 32 11C36 4 44 7 45 14C54 12 58 22 50 29L36 38H28Z" style="fill: var(--ink); fill-opacity: .1; stroke: var(--ink); stroke-opacity: .65" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M19 14 29 34M32 12V34M45 15 35 34M13 25 27 35M51 25 37 35" fill="none" style="stroke: var(--ink); stroke-opacity: .4" stroke-width="1.2"/>
   </svg>
+  <svg class="art-quixote" viewBox="0 0 64 44" aria-hidden="true">
+    <path d="M26 41 28 20H36L38 41ZM25 20 32 13 39 20" style="fill: var(--ink); fill-opacity: .1; stroke: var(--ink); stroke-opacity: .6" stroke-width="1.5"/>
+    <path d="M32 17 29 2M32 17 48 14M32 17 35 33M32 17 16 20" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="17" r="2" style="fill: var(--ink)"/>
+  </svg>
 </button>
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="settings-body">
@@ -504,7 +551,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.2.0</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.3.0</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -1078,6 +1125,12 @@
       ok: 'A sea breeze is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The tide slipped away. Copy it by hand:',
       label: 'A seashell: open settings', title: 'Open settings'
+    },
+    quixote: {
+      script: MAKE_SCRIPT('The sails turn slowly. Still awake on the open plain at $(Get-Date -Format T)'),
+      ok: 'A little wind is in your clipboard. Paste it into Windows PowerShell.',
+      fail: 'The wind fell quiet. Copy it by hand:',
+      label: 'A windmill: open settings', title: 'Open settings'
     }
   };
   const copyFor = () => COPY_TEXT[document.documentElement.dataset.theme] || COPY_TEXT.pond;
@@ -1178,7 +1231,7 @@
     saveSetting('nosleep-theme', b.dataset.theme);
   }));
   const saved = readSetting('nosleep-theme');
-  setTheme(['pond', 'zen', 'moon', 'hours', 'alto', 'sea'].includes(saved) ? saved : 'pond');
+  setTheme(['pond', 'zen', 'moon', 'hours', 'alto', 'sea', 'quixote'].includes(saved) ? saved : 'pond');
 
   const motionBtn = document.getElementById('motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
