@@ -45,7 +45,7 @@ footer { width: 100%; max-width: 760px; margin-inline: auto; display: grid; grid
 .controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px; padding-inline-start: 64px; }
 .themes { display: flex; flex-wrap: wrap; justify-content: center; font-size: 14px; letter-spacing: .1em; color: var(--muted); }
 .themes button, #motion {
-  min-width: 44px; min-height: 44px; background: none; border: 0; padding: 10px 12px; color: var(--muted); font: inherit; letter-spacing: inherit;
+  min-width: 44px; min-height: 44px; background: none; border: 0; padding: 10px 8px; color: var(--muted); font: inherit; letter-spacing: inherit;
   cursor: pointer; text-transform: lowercase;
 }
 .themes button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }

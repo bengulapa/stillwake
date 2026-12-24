@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt and makahiya themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya and satoyama themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -30,6 +30,8 @@ Umwelt shows the screen as another creature might sense it, inspired by [xkcd 10
 
 Makahiya is a garden of shy *Mimosa pudica* seen from above, stirred by a breeze while awake. Brush a leaf and it folds; click or tap near one and it droops while the fold ripples outward. Click or tap a flower and its petals blow away. Everything comes back after a few seconds. Pink blooms open while awake. The reasoning is in [Makahiya: field notes](docs/makahiya.md).
 
+Satoyama is a spring hill village painted on old silk: thatched farmhouses, plum blossom, mist, a stream and a man leading a packhorse up the path. It rests as a grey ink wash and takes colour while awake. The reasoning is in [Satoyama: field notes](docs/satoyama.md).
+
 Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens or bloom to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
@@ -48,7 +50,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens or the little makahiya plant, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant or satoyama's farmhouse, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 
