@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote and umwelt themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt and makahiya themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -28,7 +28,9 @@ Quixote looks across gentle hills, slowly fading between green and golden, to a 
 
 Umwelt shows the screen as another creature might sense it, inspired by [xkcd 1037](https://www.explainxkcd.com/wiki/index.php/1037:_Umwelt). Your browser picks the creature (bee, pit viper, bat, octopus or tick); your OS, clock, weekday, time zone, window and display change its colors and motion. Find the eye in the top corner to read what it senses, borrow another creature's eyes, or select **Use approximate location** for an optional regional color shift. You can cancel or forget it; canceling ignores late results, but a browser permission prompt may need its own dismissal. Location is never requested automatically; raw coordinates are rounded immediately, and environment/location details are neither saved nor sent by Stillwake. Reloading clears location. Click its sun or moon for the same 24-hour preview. The reasoning behind each creature is in [Umwelt: field notes](docs/umwelt.md).
 
-Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill or lens to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
+Makahiya is a garden of shy *Mimosa pudica* seen from above, stirred by a breeze while awake. Brush a leaf and it folds; click or tap near one and it droops while the fold ripples outward. Click or tap a flower and its petals blow away. Everything comes back after a few seconds. Pink blooms open while awake. The reasoning is in [Makahiya: field notes](docs/makahiya.md).
+
+Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens or bloom to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
 
@@ -46,7 +48,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill or umwelt's lens, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens or the little makahiya plant, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 

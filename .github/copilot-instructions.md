@@ -31,7 +31,7 @@ Verify changes in a browser. For automated checks with Playwright, set `localSto
 | `body.hidden-page` | tab not visible |
 
 - `syncWildlife()` is the central resync, despite its name: it updates the Alto surfer, the Umwelt canvas, stars, koi and birds. State changes should end up there.
-- `update()` runs every second: usage accounting, then `paintTime()` and `applySky()`, which write `--h-*` custom properties on `body` for every theme.
+- `update()` runs every second: usage accounting, then `paintTime()` and `applySky()`, which write `--h-*` custom properties on `body` only for the hours, alto and umwelt themes (the ones whose skies read them).
 - Time-based visuals must use `shownTime()`, not `new Date()`, so the 24-hour sky preview works. Usage tracking stays on real time.
 - The Quixote `layout()` returns early on other themes and observes only the theme, the `data-show-*` attributes and element sizes. Don't observe all `body` attributes, or it runs on each of those per-second style writes.
 - Wallpaper export clones the DOM with computed styles into an SVG `foreignObject`. New text or controls must be added to its `excluded` selector list, and anything that depends on an external resource will not render.

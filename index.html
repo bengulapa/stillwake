@@ -72,6 +72,9 @@
     <circle cx="80" cy="86" r="4" fill="#968d74"/>
   </svg></div></div>
 </div>
+<div id="makahiya-scene" aria-hidden="true">
+  <div class="mk-field"></div>
+</div>
 <div id="sea-scene" aria-hidden="true">
   <div class="sea-water">
     <!-- One svg per swell, so the compositor can slide each without repainting. -->
@@ -177,7 +180,7 @@
   <div class="stats" id="stats">Today: 0 min | This Week: 0 hr 0 min</div>
   <div class="controls">
     <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button>      <button type="button" data-theme="sea">sea</button>      <button type="button" data-theme="quixote">quixote</button><button type="button" data-theme="umwelt">umwelt</button>
+      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button>      <button type="button" data-theme="sea">sea</button>      <button type="button" data-theme="quixote">quixote</button><button type="button" data-theme="umwelt">umwelt</button><button type="button" data-theme="makahiya">makahiya</button>
     </div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
@@ -226,6 +229,12 @@
     <path d="M32 17 29 2M32 17 48 14M32 17 35 33M32 17 16 20" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="3" stroke-linecap="round"/>
     <circle cx="32" cy="17" r="2" style="fill: var(--ink)"/>
   </svg>
+  <svg class="art-makahiya" viewBox="0 0 64 44" aria-hidden="true">
+    <path d="M4 40Q22 30 34 22" fill="none" stroke="#9b7750" stroke-width="2" stroke-linecap="round"/>
+    <path d="M12 34C9 29 10 25 13 24C16 27 16 31 12 34ZM21 29C17 23 19 19 22 18C25 21 25 25 21 29ZM30 25C26 19 28 14 31 13C34 16 34 21 30 25ZM16 34C22 35 24 38 24 40C20 41 17 39 16 34ZM26 28C32 29 35 33 35 35C30 36 27 33 26 28Z" fill="#7dab57"/>
+    <circle cx="46" cy="14" r="11" fill="none" stroke="#e79ac9" stroke-width="5" stroke-dasharray=".8 2.4"/>
+    <circle cx="46" cy="14" r="6" fill="#d773ae"/>
+  </svg>
   <svg class="art-umwelt" viewBox="0 0 64 44" aria-hidden="true">
     <ellipse cx="32" cy="22" rx="23" ry="13" fill="none" style="stroke: var(--ink); stroke-opacity: .55" stroke-width="1.5"/>
     <ellipse cx="32" cy="22" rx="13" ry="9" fill="none" style="stroke: var(--ink); stroke-opacity: .4" stroke-width="1.2"/>
@@ -258,7 +267,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.7.2</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.8.0</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
