@@ -1,0 +1,22 @@
+# Stillwake: theme field notes
+
+Eight quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
+
+| Theme | The place | When awake | Settings object |
+|---|---|---|---|
+| [Pond](pond.md) | Still water at night | Rings spread and koi pass | A pebble |
+| [Zen](zen.md) | Three rings in an empty room | The rings breathe | A singing bowl |
+| [Moon](moon.md) | A dark sky | The moon rises into light behind clouds | A star |
+| [Hours](hours.md) | The sky at your time of day | Birds by day, stars by night | An hourglass |
+| [Alto](alto.md) | A desert of wind-cut dunes | A sand surfer rides the ridge | A dune |
+| [Sea](sea.md) | Seaglass water | The ripple grows into swells | A seashell |
+| [Quixote](quixote.md) | Hills and windmills | The sails turn | A windmill |
+| [Umwelt](umwelt.md) | Your screen as a creature senses it | The creature's world quickens | A lens |
+
+## What every theme shares
+
+- **Rest and awake look different.** The change is the message: the screen is protected only while a wake lock is really held.
+- **Stillness** quiets the movement without letting go of the wake lock.
+- **Scenery & effects** can be switched off in settings.
+- **Save wallpaper** keeps the current scene as a picture, without text or controls.
+- **Lightness matters.** The page may run for hours, so the art is drawn to cost very little.

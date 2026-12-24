@@ -20,7 +20,7 @@ The reference is nosleep.page. Its effectiveness has been reported by the user, 
 
 ## Operating Context
 
-The page is a static web page with no build step or external dependencies, currently previewed in the Copilot app's browser sidebar. Real keep-awake effectiveness must be evaluated in the browser and operating system where it is used.
+The page is a static web page with no build step or external dependencies, published with GitHub Pages at https://bengulapa.github.io/stillwake/ from the root of `main`. Real keep-awake effectiveness must be evaluated in the browser and operating system where it is used.
 
 On Windows, a separate PowerShell terminal can run the optional script copied from the page. That script is independent of the browser and Copilot app; it is not a cross-platform capability.
 
@@ -85,7 +85,9 @@ The confirmed product name is Stillwake: "still awake," with the calm feeling of
 - Browser-preview observations confirming theme switching and visible awake-state animation.
 - The reference site is https://nosleep.page/. Its full implementation was not inspected; this page is an independently built interpretation.
 
-No public deployment, customer evidence, performance benchmarks or independent policy compatibility results are established.
+- `docs/`: field notes on the reasoning behind each theme.
+
+No customer evidence, performance benchmarks or independent policy compatibility results are established.
 
 ## Product Principles
 
@@ -97,7 +99,7 @@ No public deployment, customer evidence, performance benchmarks or independent p
 
 ## Open Decisions
 
-- Distribution, hosting and licensing.
+- Distribution beyond GitHub Pages, and licensing.
 - Accessibility requirements beyond the implemented legible text, keyboard controls, responsive layout, and independent motion control. Formal accessibility certification and physical-device testing are not established.
 - Whether copied PowerShell scripts are authorized in managed environments.
 - Long-term usage-history retention and reliability expectations.

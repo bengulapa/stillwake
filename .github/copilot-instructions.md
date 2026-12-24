@@ -41,6 +41,7 @@ Verify changes in a browser. For automated checks with Playwright, set `localSto
 - Persist settings through `readSetting()` and `saveSetting()`, which report storage failures. Keys keep the old `nosleep-` prefix so existing preferences and history survive.
 - Report failures visibly and never imply the screen is protected unless a lock is held.
 - Scripts in `COPY_TEXT` share `MAKE_SCRIPT`. Each theme's message is placed inside a double-quoted PowerShell string.
-- Adding a theme touches: the theme button, scenery element and `art-<name>` settings icon in `index.html`; `html[data-theme="<name>"]` rules in `styles.css`; the saved-theme allow list and `COPY_TEXT` in `app.js`; and the theme lists in `README.md` and `PRODUCT.md`.
+- Adding a theme touches: the theme button, scenery element and `art-<name>` settings icon in `index.html`; `html[data-theme="<name>"]` rules in `styles.css`; the saved-theme allow list and `COPY_TEXT` in `app.js`; the theme lists in `README.md` and `PRODUCT.md`; and field notes in `docs/<name>.md`, listed in `docs/README.md`.
+- Field notes are written like a gallery description of an art installation: calm, sensory and plain, followed by the reasoning, tidbits and honest limits. Update them when a theme changes.
 - The version appears in `#app-version` in `index.html` and in `PRODUCT.md`.
 - Use Conventional Commits and `feature/`, `fix/` or `release/` branch names. Do not add Copilot co-author trailers.
