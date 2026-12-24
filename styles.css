@@ -353,6 +353,78 @@ body[data-motion="gentle"] #umwelt-eye svg { animation: blink 9s infinite; }
 #lore-signals { margin: 16px 0; font-size: 13px; line-height: 1.45; }
 #lore-signals dt { margin-top: 10px; font-size: 14px; }
 #lore-signals dd { margin: 0; font-style: italic; }
+/* Makahiya: Mimosa pudica rooted in soil. Every leaflet is its own element so folding only moves transforms. */
+html[data-theme="makahiya"] body {
+  --ink: #eef3e4; --muted: #cbd8bf; --accent: #eab0d2; --bg2: #0c1810;
+  background: radial-gradient(ellipse at 50% 45%, #1c3422, #0c1810 75%) fixed;
+}
+html[data-theme="makahiya"] body::before { background: radial-gradient(ellipse at 50% 45%, #2a4a2c, #0e1b12 75%); }
+html[data-theme="makahiya"] body.on { --accent: #f3bedd; }
+html[data-theme="makahiya"] .orb i, html[data-theme="makahiya"] #pebble .art-pond, #pebble .art-makahiya { display: none; }
+html[data-theme="makahiya"] #pebble .art-makahiya { display: block; }
+html[data-theme="makahiya"] #toggle { background: rgba(12,26,16,.55); border: 1px solid rgba(234,176,210,.45); }
+html[data-theme="makahiya"] body.on #toggle { background: rgba(176,88,138,.3); }
+html[data-theme="makahiya"] :is(header, main, footer) { text-shadow: 0 0 4px #0c1810, 0 0 12px #0c1810; }
+#makahiya-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+html[data-theme="makahiya"] #makahiya-scene { display: block; }
+/* Keeps the clock, circle and footer readable over the leaves. */
+#makahiya-scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 48% 62% at 50% 45%, rgba(10,22,14,.84) 30%, rgba(10,22,14,0) 100%),
+    linear-gradient(0deg, rgba(10,22,14,.4), rgba(10,22,14,0) 20%);
+}
+/* The garden is laid out by script; everything that moves is an HTML element turning or fading. */
+.mk-stems { position: absolute; left: 0; top: 0; }
+.mk-sprig, .mk-leaf, .mk-pinna, .mk-flower { position: absolute; width: 0; height: 0; }
+.mk-leaf, .mk-pinna { transition: transform 2.4s cubic-bezier(.45,.05,.25,1); }
+.mk-leaf { transform: rotate(var(--a)); --lit: #b3d482; --leaf: #6f9f4d; --deep: #5d8d43; }
+.mk-leaf.young { --lit: #d3e88f; --leaf: #93bb55; --deep: #7da647; }
+.mk-leaf.old { --lit: #94bd7c; --leaf: #4f8247; --deep: #41713d; }
+.mk-leaf.rosy { --lit: #c3ce80; --leaf: #7f974a; --deep: #8c6f4b; }
+.mk-pinna { left: var(--p); top: 0; transform: rotate(var(--b)); }
+.mk-leaf.droop { transform: rotate(calc(var(--a) + var(--droop))); transition-duration: 1s; }
+.droop .mk-pinna { transform: rotate(calc(var(--b) * .35)); transition-duration: 1s; }
+.mk-stem { position: absolute; left: 0; top: -1.5px; width: var(--p); height: 3px; border-radius: 2px; background: #a5765a; }
+.mk-rib, .mk-stalk { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+/* Each leaflet swings forward along its midrib, a moment after the one before it. */
+.mk-lf {
+  position: absolute; border-radius: 30% 60% 60% 30% / 50%;
+  background: linear-gradient(var(--leaf) 42%, var(--lit) 50%, var(--deep) 58%);
+  transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.45,.05,.25,1) var(--d);
+}
+.mk-lf.up { transform: rotate(calc(var(--r) - var(--o) * var(--k))); }
+.mk-lf.down { transform: rotate(calc(var(--r) + var(--o) * var(--k))); }
+.mk-shut .mk-lf { transition-duration: .7s; }
+.mk-shut .mk-lf.up { transform: rotate(calc(var(--r) - 11deg)) scaleY(.72); }
+.mk-shut .mk-lf.down { transform: rotate(calc(var(--r) + 11deg)) scaleY(.72); }
+.mk-shut.from-tip .mk-lf { transition-delay: var(--e); }
+/* While awake a breeze crosses the garden: each stalk leans as the gust reaches it, then settles. */
+.mk-sprig, .mk-flower { animation: mk-breeze 11s ease-in-out infinite; animation-play-state: paused; }
+.mk-stalk path { fill: none; stroke: #86a457; stroke-linecap: round; }
+.mk-stalk circle { fill: #a2657f; }
+/* Flowers are full blooms while awake and drawn in while resting. */
+.mk-puff {
+  position: absolute; width: calc(80px * var(--s, 1)); height: calc(80px * var(--s, 1));
+  margin: calc(-40px * var(--s, 1)) 0 0 calc(-40px * var(--s, 1)); pointer-events: auto; cursor: pointer;
+  transform: scale(.8); transition: transform 3s cubic-bezier(.3,.7,.3,1), opacity 3s ease;
+}
+.mk-puff svg { display: block; width: 100%; height: 100%; overflow: visible; }
+body.on .mk-puff { transform: scale(1); }
+.mk-field .mk-flower.blown .mk-puff { transform: scale(.12); opacity: 0; transition-duration: .25s; }
+.mk-wisp {
+  position: absolute; left: 0; top: 0; width: calc(15px * var(--s, 1)); height: 1px;
+  background: linear-gradient(90deg, rgba(232,143,196,.2), #f0a8d2);
+}
+.mk-wisp::after { content: ""; position: absolute; right: -2px; top: -1.5px; width: 4px; height: 4px; border-radius: 50%; background: #ffe3f1; }
+html[data-theme="makahiya"] body.on[data-motion="gentle"]:not(.hidden-page) :is(.mk-sprig, .mk-flower) { animation-play-state: running; }
+@keyframes mk-breeze {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(4.2deg); }
+  29% { transform: rotate(.8deg); }
+  41% { transform: rotate(3deg); }
+  66% { transform: rotate(-2.2deg); }
+  84% { transform: rotate(.7deg); }
+}
 /* Sits exactly over the sun or moon drawn by body::after. */
 #sky-preview {
   display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
@@ -417,7 +489,7 @@ body[data-show-scenery="false"] .ripples, body[data-show-scenery="false"] #wildl
 body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
 body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene,
 body[data-show-scenery="false"] #sea-scene, body[data-show-scenery="false"] #quixote-scene,
-body[data-show-scenery="false"] #umwelt-field { display: none; }
+body[data-show-scenery="false"] #umwelt-field, body[data-show-scenery="false"] #makahiya-scene { display: none; }
 html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
   color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
 }
