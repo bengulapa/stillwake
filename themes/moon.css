@@ -1,0 +1,35 @@
+/* Moonlight belongs to the scene, not the controls. */
+.moon-scene { display: none; }
+html[data-theme="moon"] body {
+  --ink: #eee2c9; --muted: #c9b894; --accent: #d8b576; --bg2: #12110f;
+  background: linear-gradient(180deg, #1d1b16, #12110f);
+}
+html[data-theme="moon"] body::before {
+  background: radial-gradient(ellipse at 50% 45%, #393022, #12110f 75%);
+}
+html[data-theme="moon"] body.on { --accent: #e7c884; }
+html[data-theme="moon"] .orb i { display: none; }
+html[data-theme="moon"] .moon-scene {
+  display: block; position: absolute; width: min(440px, calc(100vw - 32px)); height: 300px;
+  left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
+}
+.moonlight, .moon-face { opacity: 0; transition: opacity 1.5s; }
+html[data-theme="moon"] body.on .moonlight,
+html[data-theme="moon"] body.on .moon-face { opacity: 1; }
+.moon-clouds { opacity: .14; transition: opacity 1.5s; }
+html[data-theme="moon"] body.on .moon-clouds { opacity: .4; }
+/* Clouds sit in their own layers over the moon, so drifting them repaints nothing. */
+.moon-clouds { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+.moon-clouds > div { position: absolute; inset: 0; animation: cloud-drift 36s linear -9s infinite alternate; animation-play-state: paused; }
+.moon-clouds > div:nth-child(2) { animation-duration: 52s; animation-delay: -26s; animation-direction: alternate-reverse; }
+.moon-clouds svg { display: block; width: 100%; height: 100%; }
+html[data-theme="moon"] body.on[data-motion="gentle"]:not(.hidden-page) .moon-clouds > div { animation-play-state: running; }
+@keyframes cloud-drift { from { transform: translateX(-9.09%); } to { transform: translateX(9.09%); } }
+html[data-theme="moon"] #toggle { background: transparent; transition: background 1.5s, color 1.5s; }
+html[data-theme="moon"] #toggle:hover { background: rgba(238,226,201,.08); }
+html[data-theme="moon"] body.on #toggle { color: #241c12; }
+html[data-theme="moon"] body.on #toggle:hover { background: rgba(36,28,18,.06); }
+html[data-theme="moon"] #pebble .art-moon { display: block; }
+html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
+  color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
+}

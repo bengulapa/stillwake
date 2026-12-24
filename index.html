@@ -6,119 +6,23 @@
 <title>Stillwake – Keep Your Screen Awake</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shared/sky.css">
+<link rel="stylesheet" href="shared/wildlife.css">
+<!-- One stylesheet per theme. -->
+<link rel="stylesheet" href="themes/pond.css">
+<link rel="stylesheet" href="themes/zen.css">
+<link rel="stylesheet" href="themes/moon.css">
+<link rel="stylesheet" href="themes/hours.css">
+<link rel="stylesheet" href="themes/alto.css">
+<link rel="stylesheet" href="themes/sea.css">
+<link rel="stylesheet" href="themes/quixote.css">
+<link rel="stylesheet" href="themes/umwelt.css">
+<link rel="stylesheet" href="themes/makahiya.css">
+<link rel="stylesheet" href="states.css">
 </head>
 <body>
-<div id="touch-ripples" aria-hidden="true"></div>
 <div id="wildlife" aria-hidden="true"></div>
 <div id="hours-stars" aria-hidden="true"></div>
-<canvas id="umwelt-field" aria-hidden="true"></canvas>
-<button id="umwelt-eye" type="button" aria-label="Whose eyes are these?" title="Whose eyes are these?" aria-haspopup="dialog" aria-controls="umwelt-lore">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M1 12Q12 1 23 12Q12 23 1 12Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-    <circle cx="12" cy="12" r="4" fill="currentColor"/>
-  </svg>
-</button>
-<div id="quixote-scene" aria-hidden="true">
-  <svg class="quixote-fields" viewBox="0 0 1440 420" preserveAspectRatio="none">
-    <path class="hill-far" fill="#b5c49a"/>
-    <path class="hill-mid" fill="#9fb381"/>
-    <path class="hill-lines" d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
-  </svg>
-  <svg class="quixote-fields quixote-sand" viewBox="0 0 1440 420" preserveAspectRatio="none">
-    <path class="hill-far" fill="#cbbd98"/>
-    <path class="hill-mid" fill="#bdab85"/>
-    <path class="hill-lines" d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
-  </svg>
-  <div class="quixote-windmill mill-front"><svg viewBox="0 0 160 240">
-    <g id="mill-tower">
-      <path d="M54 228 60 95Q80 81 100 95L106 228Z" fill="#d9d2b8"/>
-      <path d="M86 92 100 95 106 228H88Z" fill="#c7ba98"/>
-      <path d="M51 98 80 65 109 98Z" fill="#a19375"/>
-      <path d="M72 228V207Q80 194 88 207V228Z" fill="#b7b098"/>
-      <circle cx="79" cy="132" r="4" fill="#b7b098"/>
-    </g>
-  </svg><div class="mill-sails"><svg viewBox="0 0 160 240">
-    <g stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
-      <g id="mill-arm">
-        <path d="M77 83 67 27 81 24 84 79Z" fill="#cdc4a8"/>
-        <path d="M76 31 80 75M69 36 82 33M71 47 82 44M73 59 83 56M75 71 83 68" fill="none"/>
-      </g>
-      <use href="#mill-arm" transform="rotate(90 80 86)"/>
-      <use href="#mill-arm" transform="rotate(180 80 86)"/>
-      <use href="#mill-arm" transform="rotate(270 80 86)"/>
-    </g>
-    <circle cx="80" cy="86" r="4" fill="#968d74"/>
-  </svg></div></div>
-  <div class="quixote-windmill mill-middle"><svg viewBox="0 0 160 240">
-    <use href="#mill-tower"/>
-  </svg><div class="mill-sails"><svg viewBox="0 0 160 240">
-    <g stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
-      <use href="#mill-arm"/>
-      <use href="#mill-arm" transform="rotate(90 80 86)"/>
-      <use href="#mill-arm" transform="rotate(180 80 86)"/>
-      <use href="#mill-arm" transform="rotate(270 80 86)"/>
-    </g>
-    <circle cx="80" cy="86" r="4" fill="#968d74"/>
-  </svg></div></div>
-  <div class="quixote-windmill mill-back"><svg viewBox="0 0 160 240">
-    <use href="#mill-tower"/>
-  </svg><div class="mill-sails"><svg viewBox="0 0 160 240">
-    <g stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
-      <use href="#mill-arm"/>
-      <use href="#mill-arm" transform="rotate(90 80 86)"/>
-      <use href="#mill-arm" transform="rotate(180 80 86)"/>
-      <use href="#mill-arm" transform="rotate(270 80 86)"/>
-    </g>
-    <circle cx="80" cy="86" r="4" fill="#968d74"/>
-  </svg></div></div>
-</div>
-<div id="makahiya-scene" aria-hidden="true">
-  <div class="mk-field"></div>
-</div>
-<div id="sea-scene" aria-hidden="true">
-  <div class="sea-water">
-    <!-- One svg per swell, so the compositor can slide each without repainting. -->
-    <div class="sea-drift"><svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-      <path d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84V360H0Z" fill="#2c555d"/>
-      <path class="sea-foam" d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84"/>
-    </svg></div>
-    <div class="sea-drift"><svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-      <path d="M0 154C240 118 480 118 720 154S1200 190 1440 154C1680 118 1920 118 2160 154S2640 190 2880 154V360H0Z" fill="#2a515a"/>
-    </svg></div>
-    <div class="sea-drift"><svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-      <path d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228V360H0Z" fill="#274d56"/>
-      <path class="sea-foam" d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228"/>
-    </svg></div>
-  </div>
-</div>
-<div id="alto-scene" aria-hidden="true">
-  <svg class="alto-monument" viewBox="0 0 160 220">
-    <path class="alto-far" d="M13 220 25 159 23 77 39 71 44 24 61 18 70 8 95 11 106 27 119 30 123 83 138 94 147 220Z"/>
-    <path class="alto-mid" d="M76 10 95 11 106 27 119 30 123 83 138 94 147 220 102 220 92 106 81 67Z"/>
-    <path class="alto-ridge" d="M44 24 72 27M25 106 79 103M31 154 91 158M105 38 108 76"/>
-    <path class="alto-near" d="M0 220 15 202 48 208 74 199 103 206 137 198 160 220Z"/>
-  </svg>
-  <svg class="alto-dunes" viewBox="0 0 1440 650" preserveAspectRatio="none">
-    <path class="alto-far" d="M0 186 90 156 179 162 218 147 260 109 292 107 316 72 346 74 377 112 413 118 464 158 557 179 679 154 750 172 843 181 893 156 920 157 940 124 985 114 1008 92 1067 100 1107 153 1178 174 1265 163 1328 146 1440 186V650H0Z"/>
-    <path class="alto-mid" d="M-100 305C40 312 118 276 214 205C270 165 303 173 324 205C359 263 428 306 545 309C619 311 676 256 765 242C850 229 908 244 991 270C1093 302 1157 314 1240 267C1338 215 1408 176 1540 214V650H-100Z"/>
-    <path class="alto-ridge" d="M-100 305C40 312 118 276 214 205C270 165 303 173 324 205C359 263 428 306 545 309C619 311 676 256 765 242C850 229 908 244 991 270C1093 302 1157 314 1240 267C1338 215 1408 176 1540 214"/>
-    <path class="alto-wind" d="M245 212C295 230 316 278 393 301M294 248C327 282 361 303 411 317M1260 275C1314 246 1382 223 1448 225"/>
-    <path class="alto-near" d="M-100 438C-18 430 85 355 216 365C266 369 287 413 363 430C471 455 554 380 670 390C725 394 738 426 796 438C874 453 915 403 1004 348C1071 306 1115 318 1159 339C1230 390 1253 450 1365 448C1435 445 1484 399 1540 389V650H-100Z"/>
-    <path id="alto-trail" class="alto-ridge" d="M-100 438C-18 430 85 355 216 365C266 369 287 413 363 430C471 455 554 380 670 390C725 394 738 426 796 438C874 453 915 403 1004 348C1071 306 1115 318 1159 339C1230 390 1253 450 1365 448C1435 445 1484 399 1540 389"/>
-    <path class="alto-wind" d="M679 406C729 409 747 446 806 462M711 431C751 455 779 474 831 474M1178 379C1217 410 1261 467 1333 473"/>
-  </svg>
-  <div id="alto-surfer"><svg viewBox="0 0 64 64">
-    <g style="fill: var(--ink); opacity: .2">
-      <circle cx="5" cy="54" r="1"/><circle cx="10" cy="58" r=".8"/><circle cx="15" cy="55" r="1.2"/>
-    </g>
-    <g fill="none" style="stroke: var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="35" cy="16" r="4" style="fill: var(--ink)" stroke="none"/>
-      <path d="M32 23 35 33 29 40 26 48M35 33 43 42 35 49M32 25 43 23M32 26 23 30"/>
-      <path d="M16 52Q31 56 49 50" stroke-width="3.5"/>
-      <path d="M31 22Q22 18 14 22T5 22" stroke-width="1.5"/>
-    </g>
-  </svg></div>
-</div>
 <button type="button" id="sky-preview" aria-label="Preview a full day of sky colors" aria-pressed="false"></button>
 <button type="button" id="save-wallpaper" aria-label="Save scene as wallpaper" aria-describedby="wallpaper-tooltip">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -134,41 +38,6 @@
 <main>
   <div class="orb">
     <i></i><i></i><i></i>
-    <svg class="moon-scene" viewBox="0 0 440 300" aria-hidden="true">
-      <defs>
-        <radialGradient id="moon-wash">
-          <stop stop-color="#e8bd6d" stop-opacity=".16"/><stop offset="1" stop-color="#e8bd6d" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="moon-surface" cx="32%" cy="28%" r="80%">
-          <stop stop-color="#f2d89a"/><stop offset=".65" stop-color="#ddba70"/><stop offset="1" stop-color="#b68b49"/>
-        </radialGradient>
-        <linearGradient id="cloud-mist" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#bdab86" stop-opacity="0"/><stop offset=".55" stop-color="#bdab86" stop-opacity=".6"/><stop offset="1" stop-color="#bdab86" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <ellipse class="moonlight" cx="220" cy="150" rx="210" ry="148" fill="url(#moon-wash)"/>
-      <circle cx="220" cy="150" r="80" fill="#3c3528"/>
-      <g class="moon-face">
-        <circle cx="220" cy="150" r="80" fill="url(#moon-surface)"/>
-        <g fill="#80602e" opacity=".14">
-          <ellipse cx="187" cy="115" rx="20" ry="26" transform="rotate(25 187 115)"/>
-          <ellipse cx="239" cy="183" rx="27" ry="18" transform="rotate(-30 239 183)"/>
-          <circle cx="252" cy="109" r="12"/><circle cx="191" cy="191" r="9"/>
-        </g>
-        <path d="M197 76a80 80 0 0 0-51 63" fill="none" stroke="#ffe8b4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
-      </g>
-    </svg>
-    <div class="moon-scene moon-clouds" aria-hidden="true">
-      <div><svg viewBox="0 0 440 300"><path fill="url(#cloud-mist)" d="M-25 133Q10 88 55 102Q85 72 125 94Q165 83 195 108Q235 100 280 140Q227 151 170 142Q100 154 42 143Q5 148-25 133Z"/></svg></div>
-      <div><svg viewBox="0 0 440 300"><path fill="url(#cloud-mist)" d="M152 206Q181 167 215 178Q250 151 285 172Q325 153 357 179Q403 165 466 209Q405 224 348 214Q280 230 225 214Q185 221 152 206Z"/></svg></div>
-    </div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <filter id="wobble" x="-50%" y="-50%" width="200%" height="200%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </svg>
-    <div class="ripples"><b></b><b></b><b></b><b></b></div>
     <button id="toggle" type="button" aria-label="Keep the screen awake" aria-pressed="false" aria-describedby="status">rest</button>
   </div>
   <div id="status" role="status" aria-live="polite">Tap to keep the screen awake</div>
@@ -179,68 +48,10 @@
 <footer>
   <div class="stats" id="stats">Today: 0 min | This Week: 0 hr 0 min</div>
   <div class="controls">
-    <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>      <button type="button" data-theme="alto">alto</button>      <button type="button" data-theme="sea">sea</button>      <button type="button" data-theme="quixote">quixote</button><button type="button" data-theme="umwelt">umwelt</button><button type="button" data-theme="makahiya">makahiya</button>
-    </div>
+    <div class="themes" role="group" aria-label="Theme"></div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
-<button id="pebble" type="button" aria-label="A pebble: open settings" title="Open settings" aria-expanded="false" aria-controls="settings" aria-haspopup="dialog">
-  <svg class="art-pond" viewBox="0 0 64 44" aria-hidden="true">
-    <defs>
-      <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#6f7f84"/><stop offset="1" stop-color="#2f3b40"/>
-      </linearGradient>
-    </defs>
-    <ellipse cx="32" cy="39" rx="26" ry="3.5" fill="#000" opacity=".25"/>
-    <path d="M6 32c-2-9 6-19 17-22 8-2 17-1 24 4 6 4 11 11 9 18-1 4-6 5-12 5H17c-6 0-10-1-11-5z" fill="url(#pg)"/>
-    <path d="M17 16c5-4 12-5 18-3" stroke="#a9b8bc" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"/>
-  </svg>
-  <svg class="art-zen" viewBox="0 0 64 44" aria-hidden="true">
-    <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#c9a96e"/><stop offset="1" stop-color="#6e5530"/>
-      </linearGradient>
-    </defs>
-    <ellipse cx="32" cy="40" rx="22" ry="3" fill="#000" opacity=".25"/>
-    <ellipse cx="32" cy="37" rx="15" ry="4" fill="#4a3f5c"/>
-    <path d="M8 16h48c0 12-9 21-24 21S8 28 8 16z" fill="url(#bg)"/>
-    <ellipse cx="32" cy="16" rx="24" ry="5" fill="#e0c88f"/>
-    <ellipse cx="32" cy="16.5" rx="20" ry="3.4" fill="#3d3026"/>
-    <path d="M16 22c2 6 7 10 13 11" stroke="#f1dfb0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".4"/>
-  </svg>
-  <svg class="art-moon" viewBox="0 0 64 44" aria-hidden="true">
-    <path d="m32 7 4.6 9.3 10.3 1.5-7.5 7.3 1.8 10.3L32 30.5l-9.2 4.9 1.8-10.3-7.5-7.3 10.3-1.5Z" fill="#d8b576" stroke="#ead19a" stroke-linejoin="round"/>
-  </svg>
-  <svg class="art-hours" viewBox="0 0 64 44" aria-hidden="true">
-    <path d="M22 7c0 9 8 11 8 15s-8 6-8 15h20c0-9-8-11-8-15s8-6 8-15Z" style="fill: var(--h-glow); fill-opacity: .5; stroke: var(--ink); stroke-opacity: .5" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M26 13h12c-1 3-4 5-6 8-2-3-5-5-6-8ZM24 36c1-4 5-6 8-7 3 1 7 3 8 7Z" style="fill: var(--ink); fill-opacity: .35"/>
-    <path d="M19 6h26M19 38h26" style="stroke: var(--ink); stroke-opacity: .6" stroke-width="2.5" stroke-linecap="round"/>
-  </svg>
-  <svg class="art-alto" viewBox="0 0 64 44" aria-hidden="true">
-    <circle cx="46" cy="12" r="6" style="fill: var(--h-glow); stroke: var(--ink); stroke-opacity: .5"/>
-    <path d="M5 31C18 33 21 17 35 22S47 37 60 28M5 37C22 40 32 27 45 32S53 40 60 36" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-  <svg class="art-sea" viewBox="0 0 64 44" aria-hidden="true">
-    <path d="M13 28C8 19 12 10 19 13C20 4 29 5 32 11C36 4 44 7 45 14C54 12 58 22 50 29L36 38H28Z" style="fill: var(--ink); fill-opacity: .1; stroke: var(--ink); stroke-opacity: .65" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M19 14 29 34M32 12V34M45 15 35 34M13 25 27 35M51 25 37 35" fill="none" style="stroke: var(--ink); stroke-opacity: .4" stroke-width="1.2"/>
-  </svg>
-  <svg class="art-quixote" viewBox="0 0 64 44" aria-hidden="true">
-    <path d="M26 41 28 20H36L38 41ZM25 20 32 13 39 20" style="fill: var(--ink); fill-opacity: .1; stroke: var(--ink); stroke-opacity: .6" stroke-width="1.5"/>
-    <path d="M32 17 29 2M32 17 48 14M32 17 35 33M32 17 16 20" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="32" cy="17" r="2" style="fill: var(--ink)"/>
-  </svg>
-  <svg class="art-makahiya" viewBox="0 0 64 44" aria-hidden="true">
-    <path d="M4 40Q22 30 34 22" fill="none" stroke="#9b7750" stroke-width="2" stroke-linecap="round"/>
-    <path d="M12 34C9 29 10 25 13 24C16 27 16 31 12 34ZM21 29C17 23 19 19 22 18C25 21 25 25 21 29ZM30 25C26 19 28 14 31 13C34 16 34 21 30 25ZM16 34C22 35 24 38 24 40C20 41 17 39 16 34ZM26 28C32 29 35 33 35 35C30 36 27 33 26 28Z" fill="#7dab57"/>
-    <circle cx="46" cy="14" r="11" fill="none" stroke="#e79ac9" stroke-width="5" stroke-dasharray=".8 2.4"/>
-    <circle cx="46" cy="14" r="6" fill="#d773ae"/>
-  </svg>
-  <svg class="art-umwelt" viewBox="0 0 64 44" aria-hidden="true">
-    <ellipse cx="32" cy="22" rx="23" ry="13" fill="none" style="stroke: var(--ink); stroke-opacity: .55" stroke-width="1.5"/>
-    <ellipse cx="32" cy="22" rx="13" ry="9" fill="none" style="stroke: var(--ink); stroke-opacity: .4" stroke-width="1.2"/>
-    <circle cx="32" cy="22" r="3" style="fill: var(--ink); fill-opacity: .65"/>
-  </svg>
-</button>
+  <button id="pebble" type="button" aria-label="A pebble: open settings" title="Open settings" aria-expanded="false" aria-controls="settings" aria-haspopup="dialog"></button>
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="settings-body">
       <div class="settings-heading">
@@ -272,37 +83,20 @@
       </details>
     </div>
   </dialog>
-  <dialog id="umwelt-lore" aria-labelledby="lore-title">
-    <div class="settings-body">
-      <div class="settings-heading">
-        <h2 id="lore-title">You found the eye</h2>
-        <button id="close-lore" type="button" aria-label="Close">close</button>
-      </div>
-      <p>Every creature lives in its own world, made only of what it can sense. This one is made from yours. Open it somewhere else and it won't be the same.</p>
-      <p id="lore-creature"></p>
-      <fieldset>
-        <legend>Borrow other eyes</legend>
-        <div class="environment-actions" id="lore-eyes">
-          <button type="button" data-creature="">mine</button>
-          <button type="button" data-creature="bee">bee</button>
-          <button type="button" data-creature="snake">snake</button>
-          <button type="button" data-creature="bat">bat</button>
-          <button type="button" data-creature="octopus">octopus</button>
-          <button type="button" data-creature="tick">tick</button>
-        </div>
-      </fieldset>
-      <dl id="lore-signals"></dl>
-      <div class="environment-actions">
-        <button id="use-location" type="button" aria-describedby="location-note">Use approximate location</button>
-        <button id="forget-location" type="button" hidden>Forget location</button>
-      </div>
-      <p id="location-note" class="settings-note" role="status" aria-live="polite">Using time zone, not location.</p>
-      <p class="settings-note">Nothing here is saved or sent by Stillwake. Location is optional and used only for this tab.</p>
-      <p class="settings-note">An imagined world, not a map or weather report. Inspired by <a href="https://xkcd.com/1037/" target="_blank" rel="noopener">xkcd 1037, “Umwelt”</a>.</p>
-    </div>
-  </dialog>
   <p id="wallpaper-status" role="status" aria-live="polite"></p>
 </footer>
 <script src="app.js"></script>
+<script src="shared/sky.js"></script>
+<script src="shared/wildlife.js"></script>
+<!-- One script per theme; this order is the order of the theme buttons. -->
+<script src="themes/pond.js"></script>
+<script src="themes/zen.js"></script>
+<script src="themes/moon.js"></script>
+<script src="themes/hours.js"></script>
+<script src="themes/alto.js"></script>
+<script src="themes/sea.js"></script>
+<script src="themes/quixote.js"></script>
+<script src="themes/umwelt.js"></script>
+<script src="themes/makahiya.js"></script>
 </body>
 </html>

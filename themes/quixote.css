@@ -1,0 +1,43 @@
+html[data-theme="quixote"] body {
+  --ink: #332f29; --muted: var(--ink); --accent: #71674f; --bg2: #dfd2b4;
+  color-scheme: light; background: linear-gradient(180deg, #c9d6d8, #dfd2b4) fixed;
+}
+html[data-theme="quixote"] body::before { background: radial-gradient(ellipse at 50% 44%, rgba(247,223,174,.15), transparent 70%); }
+html[data-theme="quixote"] .orb i { display: none; }
+html[data-theme="quixote"] #pebble .art-quixote { display: block; }
+html[data-theme="quixote"] #toggle { background: rgba(255,248,224,.1); border: 1px solid rgba(51,47,41,.3); }
+html[data-theme="quixote"] body.on #toggle { background: rgba(255,248,224,.24); }
+#quixote-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+html[data-theme="quixote"] #quixote-scene { display: block; }
+/* Fallback only: the script sets the height in pixels so the hills stay below the circle */
+#quixote-scene { --q-height: 55%; }
+.quixote-fields { position: absolute; inset: auto 0 0; width: 100%; height: var(--q-height); }
+/* The season turns by fading sand hills in over the green ones; opacity stays on the GPU. */
+.quixote-sand { opacity: 0; animation: quixote-season 120s linear infinite; }
+@keyframes quixote-season {
+  0%, 35%, 100% { opacity: 0; }
+  50%, 85% { opacity: 1; }
+}
+/* --x and --ridge are set from the generated hills; the offset puts the tower base 2px into the ridge */
+.quixote-windmill { --w: 140px; position: absolute; left: calc(var(--x) - var(--w) / 2); bottom: calc(var(--q-height) * var(--ridge) - var(--w) * .075 - 2px); width: var(--w); height: auto; }
+.mill-middle { --w: 100px; }
+.mill-back { --w: 68px; }
+/* A soft bank of fog that new windmills emerge from */
+.mill-fog {
+  position: absolute; width: calc(var(--w) * 2.2); height: calc(var(--w) * 1.8); opacity: 0;
+  left: calc(var(--x) - var(--w) * 1.1); bottom: calc(var(--q-height) * var(--ridge) - var(--w) * .3);
+  background: radial-gradient(closest-side, rgba(226,228,219,.96), rgba(226,228,219,.7) 50%, rgba(226,228,219,0));
+}
+html[data-theme="quixote"] body[data-motion="gentle"] #quixote-scene { --drift: 26px; }
+.quixote-windmill svg { display: block; width: 100%; height: auto; }
+/* The sails are their own layer, turning about the hub at (80, 86) of the 160 x 240 drawing. */
+.mill-sails { position: absolute; inset: 0; transform-origin: 50% 35.833%; animation: mill-turn 64s linear infinite; animation-play-state: paused; }
+.mill-middle .mill-sails { animation-duration: 76s; animation-delay: -9s; }
+.mill-back .mill-sails { animation-duration: 88s; animation-delay: -15s; }
+html[data-theme="quixote"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .mill-sails { animation-play-state: running; }
+@keyframes mill-turn { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+  .mill-front { --w: 76px; }
+  .mill-middle { --w: 54px; }
+  .mill-back { --w: 40px; }
+}

@@ -14,6 +14,8 @@ Nine quiet places to leave a screen awake. Each page says what you see, why it i
 | [Umwelt](umwelt.md) | Your screen as a creature senses it | The creature's world quickens | A lens |
 | [Makahiya](makahiya.md) | A carpet of shy leaves | A breeze rises and the blooms open | A little makahiya plant |
 
+To build a new one, see [Adding a theme](adding-a-theme.md).
+
 ## What every theme shares
 
 - **Rest and awake look different.** The change is the message: the screen is protected only while a wake lock is really held.

@@ -1,0 +1,8 @@
+/* Passing visitors. */
+#wildlife { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.koi, .bird { position: absolute; left: 0; top: 0; overflow: visible; }
+.koi { width: 44px; height: auto; aspect-ratio: 7 / 3; margin: -9.43px 0 0 -22px; }
+.koi .tail { transform-origin: 24px 18px; animation: swish var(--tail-duration, 3.6s) ease-in-out infinite alternate; }
+body[data-motion="still"] .koi .tail { animation: none; }
+@keyframes swish { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.bird { height: auto; fill: var(--ink); }

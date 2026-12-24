@@ -82,7 +82,7 @@ The confirmed product name is Stillwake: "still awake," with the calm feeling of
 
 ## Evidence on Hand
 
-- `index.html`, `styles.css` and `app.js`: the current implementation, stored alongside this document. Keep scripts in `app.js` rather than inline, for Chrome extension compatibility.
+- `index.html`, `app.js`, `styles.css`, `states.css`, `themes/` and `shared/`: the current implementation, stored alongside this document. Keep scripts in files rather than inline, for Chrome extension compatibility.
 - User feedback approving the evolving pond appearance and requesting theme-specific script-copy interactions.
 - Browser-preview observations confirming theme switching and visible awake-state animation.
 - The reference site is https://nosleep.page/. Its full implementation was not inspected; this page is an independently built interpretation.
