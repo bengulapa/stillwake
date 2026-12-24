@@ -10,7 +10,7 @@ Open `index.html` in a supported browser and press **rest** to request a screen 
 
 Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake. Stillness freezes the clouds, and the selected theme is remembered locally.
 
-While awake with stillness off, faint koi glide through Pond and small flocks of birds occasionally cross the Hours sky during the day. At night, a few softly twinkling stars replace the birds, fading in at dusk and out at dawn. Stillness, resting, switching theme or hiding the page removes them.
+While awake with stillness off, small koi of varied sizes, colors and markings occasionally glide through Pond. Only one visits at a time, in a lane clear of text and controls. Wildlife waits 18–32 seconds before its first visit; later koi visits are 75–110 seconds apart and bird flocks 80–140 seconds apart. Small flocks of birds cross the Hours sky during the day. At night, a few softly twinkling stars replace the birds, fading in at dusk and out at dawn. Stillness, resting, switching theme or hiding the page removes them.
 
 In Pond, click or tap outside the controls to drop a ripple, even at rest. With stillness on (including the reduced-motion default), a brief static ring appears instead. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
 

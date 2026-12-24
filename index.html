@@ -141,9 +141,9 @@
   html:is([data-theme="hours"], [data-theme="alto"]) body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars.night .sky-star { animation-play-state: running; }
   @keyframes twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .48; } }
   .koi, .bird { position: absolute; left: 0; top: 0; overflow: visible; }
-  .koi { width: 84px; height: 36px; margin: -18px 0 0 -42px; }
-  .koi .tail { transform-origin: 24px 18px; animation: swish 1.6s ease-in-out infinite alternate; }
-  @keyframes swish { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+  .koi { width: 44px; height: auto; aspect-ratio: 7 / 3; margin: -9.43px 0 0 -22px; }
+  .koi .tail { transform-origin: 24px 18px; animation: swish var(--tail-duration, 3.6s) ease-in-out infinite alternate; }
+  @keyframes swish { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
   .bird { height: auto; fill: var(--ink); }
   html[data-theme="pond"] #toggle {
     background: rgba(160,205,210,.05); border: 1px solid rgba(160,205,210,.18);
@@ -462,7 +462,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.1.0</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.1.1</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -614,11 +614,14 @@
     const width = innerWidth + 240;
     const phase = random(0, Math.PI * 2);
     const at = t => [(leftward ? 1 - t : t) * width - 120, y + Math.sin(phase + t * Math.PI * 2) * wave];
-    const frames = Array.from({ length: 25 }, (_, i) => {
-      const [x, top] = at(i / 24);
-      const [nextX, nextTop] = at(i / 24 + .01);
-      const angle = heading ? Math.atan2(nextTop - top, nextX - x) : 0;
-      return { transform: `translate(${x}px, ${top}px) rotate(${angle}rad)` };
+    const frames = Array.from({ length: 121 }, (_, i) => {
+      const t = i / 120;
+      const [x, top] = at(t);
+      const slope = Math.atan2(Math.cos(phase + t * Math.PI * 2) * wave * Math.PI * 2, width);
+      // Keep leftward headings continuous across pi instead of interpolating a full turn.
+      const angle = heading ? (leftward ? Math.PI - slope : slope) : 0;
+      return { transform: `translate(${x}px, ${top}px) rotate(${angle}rad)`,
+        opacity: Number(el.style.opacity) * Math.min(1, t / .08, (1 - t) / .08) };
     });
     wildlife.append(el);
     el.animate(frames, { duration, delay, fill: 'both' }).onfinish = () => el.remove();
@@ -632,20 +635,42 @@
     return el;
   }
 
+  const KOI_COLORS = [
+    ['#c99c73', '#ead8b7'], ['#b7cbd0', '#b98261'], ['#d6ccbb', '#7c928f'],
+    ['#987b68', '#c8dbd1'], ['#afc6b1', '#d4b287']
+  ];
+  const KOI_MARKS = [
+    'M60 11q8 4 5 9-8 2-12-3 1-6 7-6ZM38 14q8 0 9 6-7 5-13 0Z',
+    'M30 15q12-7 24-5-5 9-16 11-7 0-8-6ZM66 14q6 0 6 5-6 4-8-1Z',
+    'M38 12q5-2 6 3-2 4-6 2ZM52 19q7-3 9 1-3 6-8 3ZM65 11q4 0 4 4-4 2-6-1Z'
+  ];
   function addKoi() {
-    if (wildlife.childElementCount >= 2) return;
-    const [body, patch] = Math.random() < .5 ? ['#d98a5b', '#f0dcc4'] : ['#cfdcda', '#d98a5b'];
+    if (wildlife.childElementCount) return;
+    const size = random(32, 54), wave = random(2, 5), clearance = size * 3 / 14 + wave + 4;
+    const anchors = [
+      [document.querySelector('header'), btn.parentElement],
+      [btn.closest('main'), document.querySelector('footer')]
+    ];
+    const lanes = anchors.map(([above, below]) => [
+      above.getBoundingClientRect().bottom + clearance,
+      below.getBoundingClientRect().top - clearance
+    ]).filter(([top, bottom]) => bottom >= top);
+    if (!lanes.length) return;
+    const [top, bottom] = lanes[Math.floor(random(0, lanes.length))];
+    const [body, patch] = KOI_COLORS[Math.floor(random(0, KOI_COLORS.length))];
+    const marks = KOI_MARKS[Math.floor(random(0, KOI_MARKS.length))];
     const koi = creature('koi', '0 0 84 36',
       `<path class="tail" d="M26 18C18 16 12 9 3 7q7 11 0 22c9-2 15-9 23-11Z" fill="${body}"/>
        <path d="M54 11q-8-10-17-8 3 7 9 10ZM54 25q-8 10-17 8 3-7 9-10Z" fill="${body}" opacity=".7"/>
        <path d="M22 18C32 10 50 7 68 11q13 3 13 7t-13 7C50 29 32 26 22 18Z" fill="${body}"/>
-       <path d="M60 11q8 4 5 9-8 2-12-3 1-6 7-6ZM38 14q8 0 9 6-7 5-13 0Z" fill="${patch}"/>`);
-    koi.style.opacity = random(.32, .46);
-    // Use persistent anchors so hiding the date or counters does not shift the koi lanes.
-    const [above, below] = Math.random() < .5 ?
-      [document.querySelector('header'), btn.parentElement] : [btn.closest('main'), document.querySelector('footer')];
-    const y = (above.getBoundingClientRect().bottom + below.getBoundingClientRect().top) / 2;
-    cross(koi, { y, wave: random(5, 12), duration: random(32000, 46000), heading: true });
+       <path d="${marks}" fill="${patch}"/>
+       <circle cx="73" cy="17" r=".9" fill="#344747" opacity=".5"/>`);
+    koi.style.width = `${size}px`;
+    koi.style.marginTop = `${-size * 3 / 14}px`;
+    koi.style.marginLeft = `${-size / 2}px`;
+    koi.style.opacity = random(.25, .38);
+    koi.style.setProperty('--tail-duration', `${random(2.8, 4.5)}s`);
+    cross(koi, { y: random(top, bottom), wave, duration: random(50000, 70000), heading: true });
   }
 
   // Wing shapes through one beat: raised, stretched on the downstroke, lowered, folded on the way up.
@@ -709,10 +734,14 @@
     if (!active) return;
     const visit = () => {
       if (active === 'pond') addKoi(); else addFlock();
-      wildlifeTimer = setTimeout(visit, active === 'pond' ? random(9000, 18000) : random(22000, 45000));
+      wildlifeTimer = setTimeout(visit, active === 'pond' ? random(75000, 110000) : random(80000, 140000));
     };
-    wildlifeTimer = setTimeout(visit, 1200);
+    wildlifeTimer = setTimeout(visit, random(18000, 32000));
   }
+  window.addEventListener('resize', () => {
+    wildlifeTheme = null;
+    syncWildlife(shownTime());
+  });
 
   async function acquire() {
     if (!requested || wakeLock || pending || document.visibilityState !== 'visible') return;

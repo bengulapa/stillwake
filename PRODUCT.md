@@ -36,7 +36,7 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
 - Provide remembered settings to hide help text, session counter, usage totals, date and scenery/effects independently. Keep essential controls and error messages available; hiding counters must not stop tracking.
-- Show the app version in About Stillwake within settings. The current version is 1.1.0, maintained in `index.html`.
+- Show the app version in About Stillwake within settings. The current version is 1.1.1, maintained in `index.html`.
 
 ## Brand Commitments
 
@@ -54,7 +54,7 @@ Morning transitions from soft amber at sunrise into honey-gold light, then eases
 
 Hours and Alto preview easter egg: clicking the sun or moon plays a full 24 hours in 48 seconds, then returns to real time. Clicking again or changing theme ends it early. Session time and stats stay on real time.
 
-Passing wildlife: while awake with motion enabled, faint koi glide through pond and small flocks of birds cross the hours sky during the day at random intervals. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
+Passing wildlife: while awake with motion enabled, smaller koi vary in size (32–54px), muted colors and markings. Allow only one koi at a time to prevent collisions; choose lanes with clearance from text and controls, and skip visits when space is too tight. Use continuous headings, slow tail strokes, and smooth fading. Wait 18–32 seconds before the first wildlife visit, then 75–110 seconds between koi visits and 80–140 seconds between bird flocks. Small flocks cross the hours sky only during the day. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
 
 Hours colors ease continuously between palette stops with second-level precision, including during the preview. Hills fade through neutral when the readable text color changes, avoiding a sudden change in the landscape.
 
