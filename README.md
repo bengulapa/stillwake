@@ -20,7 +20,7 @@ Alto is an original desert interpretation inspired by *Alto's Odyssey*: asymmetr
 
 Sea has quiet seaglass water: a low resting ripple grows smoothly into broader rolling waves while awake. Stillness freezes the water, and hiding scenery removes it without releasing the wake lock. The seashell opens Settings.
 
-Quixote looks across a quiet, sunlit plain toward a distant windmill. Its sails turn slowly only while a wake lock is held and motion is enabled; resting, Stillness, hidden scenery and hidden pages pause them. A windmill icon opens Settings.
+Quixote looks across gentle hills, slowly fading between green and golden, to a windmill on the left that is joined by others emerging from fog over a two-minute loop; wider screens show more hills and windmills. Their sails turn slowly only while a wake lock is held and motion is enabled; resting, Stillness, hidden scenery and hidden pages pause them. A windmill icon opens Settings.
 
 Umwelt is an abstract view of your surroundings, not a map or weather report. Local time shapes the sky; broad browser family, OS, display type and time zone gently change its tint, contours, scale and horizon. Its lens opens Settings, where **Use approximate location** optionally adds coarse regional shapes. You can cancel or forget it; canceling ignores late results, but a browser permission prompt may need its own dismissal. Location is never requested automatically; raw coordinates are rounded immediately, and environment/location details are neither saved nor sent by Stillwake. Reloading clears location. Click its sun or moon for the same 24-hour preview.
 
@@ -42,7 +42,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass alto's dune, sea's seashell, quixote's windmill or umwelt's lens, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill or umwelt's lens, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 

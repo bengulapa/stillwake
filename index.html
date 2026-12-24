@@ -290,12 +290,37 @@
   html[data-theme="quixote"] body.on #toggle { background: rgba(255,248,224,.24); }
   #quixote-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
   html[data-theme="quixote"] #quixote-scene { display: block; }
-  .quixote-fields { position: absolute; inset: auto 0 0; width: 100%; height: 55%; }
-  .quixote-windmill { position: absolute; right: clamp(28px, 12vw, 180px); bottom: 37%; width: 150px; height: auto; opacity: .65; }
-  #mill-sails { transform-origin: 80px 86px; transform-box: view-box; animation: mill-turn 64s linear infinite; animation-play-state: paused; }
-  html[data-theme="quixote"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) #mill-sails { animation-play-state: running; }
+  /* Fallback only: the script sets the height in pixels so the hills stay below the circle */
+  #quixote-scene { --q-height: 55%; }
+  .quixote-fields { position: absolute; inset: auto 0 0; width: 100%; height: var(--q-height); }
+  @property --q-far { syntax: '<color>'; inherits: true; initial-value: #b5c49a; }
+  @property --q-mid { syntax: '<color>'; inherits: true; initial-value: #9fb381; }
+  #quixote-scene { animation: quixote-season 120s ease-in-out infinite; }
+  @keyframes quixote-season {
+    0%, 35%, 100% { --q-far: #b5c49a; --q-mid: #9fb381; }
+    50%, 85% { --q-far: #cbbd98; --q-mid: #bdab85; }
+  }
+  /* --x and --ridge are set from the generated hills; the offset puts the tower base 2px into the ridge */
+  .quixote-windmill { --w: 140px; position: absolute; left: calc(var(--x) - var(--w) / 2); bottom: calc(var(--q-height) * var(--ridge) - var(--w) * .075 - 2px); width: var(--w); height: auto; }
+  .mill-middle { --w: 100px; }
+  .mill-back { --w: 68px; }
+  /* A soft bank of fog that new windmills emerge from */
+  .mill-fog {
+    position: absolute; width: calc(var(--w) * 2.2); height: calc(var(--w) * 1.8); opacity: 0;
+    left: calc(var(--x) - var(--w) * 1.1); bottom: calc(var(--q-height) * var(--ridge) - var(--w) * .3);
+    background: radial-gradient(closest-side, rgba(226,228,219,.96), rgba(226,228,219,.7) 50%, rgba(226,228,219,0));
+  }
+  html[data-theme="quixote"] body[data-motion="gentle"] #quixote-scene { --drift: 26px; }
+  .mill-sails { transform-origin: 80px 86px; transform-box: view-box; animation: mill-turn 64s linear infinite; animation-play-state: paused; }
+  .mill-middle .mill-sails { animation-duration: 76s; animation-delay: -9s; }
+  .mill-back .mill-sails { animation-duration: 88s; animation-delay: -15s; }
+  html[data-theme="quixote"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .mill-sails { animation-play-state: running; }
   @keyframes mill-turn { to { transform: rotate(360deg); } }
-  @media (max-width: 600px) { .quixote-windmill { width: 92px; right: 22px; bottom: 39%; } }
+  @media (max-width: 600px) {
+    .mill-front { --w: 76px; }
+    .mill-middle { --w: 54px; }
+    .mill-back { --w: 40px; }
+  }
   html[data-theme="umwelt"] .orb i, html[data-theme="umwelt"] #pebble .art-pond, #pebble .art-umwelt { display: none; }
   html[data-theme="umwelt"] #pebble .art-umwelt { display: block; }
   html[data-theme="umwelt"] body::after {
@@ -401,27 +426,48 @@
 </div>
 <div id="quixote-scene" aria-hidden="true">
   <svg class="quixote-fields" viewBox="0 0 1440 420" preserveAspectRatio="none">
-    <path d="M0 104C267 87 453 131 721 102S1198 51 1440 83V420H0Z" fill="#cbbd98"/>
-    <path d="M0 213C263 191 431 243 691 221S1197 154 1440 193V420H0Z" fill="#bdab85"/>
-    <path d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
+    <path class="hill-far" style="fill:var(--q-far)"/>
+    <path class="hill-mid" style="fill:var(--q-mid)"/>
+    <path class="hill-lines" d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
   </svg>
-  <svg class="quixote-windmill" viewBox="0 0 160 240">
-    <path d="M54 228 60 95Q80 81 100 95L106 228Z" fill="#ded5bd"/>
-    <path d="M86 92 100 95 106 228H88Z" fill="#b9a37a" opacity=".75"/>
-    <path d="M51 98 80 65 109 98Z" fill="#887455"/>
-    <path d="M72 228V207Q80 194 88 207V228Z" fill="#6b614d" opacity=".45"/>
-    <circle cx="79" cy="132" r="4" fill="#6b614d" opacity=".45"/>
-    <g id="mill-sails" stroke="#776b54" stroke-width="1.5" stroke-linejoin="round">
+  <svg class="quixote-windmill mill-front" viewBox="0 0 160 240">
+    <g id="mill-tower">
+      <path d="M54 228 60 95Q80 81 100 95L106 228Z" fill="#d9d2b8"/>
+      <path d="M86 92 100 95 106 228H88Z" fill="#c7ba98"/>
+      <path d="M51 98 80 65 109 98Z" fill="#a19375"/>
+      <path d="M72 228V207Q80 194 88 207V228Z" fill="#b7b098"/>
+      <circle cx="79" cy="132" r="4" fill="#b7b098"/>
+    </g>
+    <g class="mill-sails" stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
       <g id="mill-arm">
-        <path d="M77 83 67 27 81 24 84 79Z" fill="#c5b697" fill-opacity=".45"/>
+        <path d="M77 83 67 27 81 24 84 79Z" fill="#cdc4a8"/>
         <path d="M76 31 80 75M69 36 82 33M71 47 82 44M73 59 83 56M75 71 83 68" fill="none"/>
       </g>
       <use href="#mill-arm" transform="rotate(90 80 86)"/>
       <use href="#mill-arm" transform="rotate(180 80 86)"/>
       <use href="#mill-arm" transform="rotate(270 80 86)"/>
     </g>
-    <circle cx="80" cy="86" r="4" fill="#776b54"/>
-    <path d="M29 234Q82 225 131 234" fill="none" stroke="#9f9270" stroke-width="2"/>
+    <circle cx="80" cy="86" r="4" fill="#968d74"/>
+  </svg>
+  <svg class="quixote-windmill mill-middle" viewBox="0 0 160 240">
+    <use href="#mill-tower"/>
+    <g class="mill-sails" stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
+      <use href="#mill-arm"/>
+      <use href="#mill-arm" transform="rotate(90 80 86)"/>
+      <use href="#mill-arm" transform="rotate(180 80 86)"/>
+      <use href="#mill-arm" transform="rotate(270 80 86)"/>
+    </g>
+    <circle cx="80" cy="86" r="4" fill="#968d74"/>
+  </svg>
+  <svg class="quixote-windmill mill-back" viewBox="0 0 160 240">
+    <use href="#mill-tower"/>
+    <g class="mill-sails" stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
+      <use href="#mill-arm"/>
+      <use href="#mill-arm" transform="rotate(90 80 86)"/>
+      <use href="#mill-arm" transform="rotate(180 80 86)"/>
+      <use href="#mill-arm" transform="rotate(270 80 86)"/>
+    </g>
+    <circle cx="80" cy="86" r="4" fill="#968d74"/>
   </svg>
 </div>
 <div id="sea-scene" aria-hidden="true">
@@ -628,7 +674,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.5.0</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.6.4</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -1593,6 +1639,121 @@
   }));
   const saved = readSetting('nosleep-theme');
   setTheme(['pond', 'zen', 'moon', 'hours', 'alto', 'sea', 'quixote', 'umwelt'].includes(saved) ? saved : 'pond');
+
+  (() => {
+    const rand = (min, max) => min + Math.random() * (max - min);
+    // Wide, gentle swells in the 1440 x 420 space of .quixote-fields, varied slightly on each load.
+    const vary = points => points.map(([x, y]) => [x, y + rand(-7, 7)]);
+    // Wider screens continue the swells at the same size instead of stretching them.
+    function hill(start, valley, crest) {
+      const base = vary(start), more = base.slice(0, -1);
+      for (let i = 0; more[more.length - 1][0] < 1440 * 6; i++) {
+        more.push([more[more.length - 1][0] + rand(480, 660), rand(...(i % 2 ? crest : valley))]);
+      }
+      return width => {
+        if (width <= 1440) return base;
+        return more.slice(0, more.findIndex(point => point[0] >= width) + 1 || more.length);
+      };
+    }
+    const farHill = hill([[0, 104], [200, 95], [520, 116], [1180, 66], [1440, 83]], [108, 118], [62, 76]);
+    const midHill = hill([[0, 213], [190, 203], [500, 232], [1180, 170], [1440, 193]], [222, 236], [166, 180]);
+    // Control points at thirds make x linear and y a smoothstep, so heights are exact.
+    const pathFor = points => points.slice(1).reduce((d, [x, y], i) => {
+      const [px, py] = points[i];
+      const third = (x - px) / 3;
+      return `${d}C${px + third} ${py} ${x - third} ${y} ${x} ${y}`;
+    }, `M0 ${points[0][1]}`) + `V420H0Z`;
+    function heightAt(points, x) {
+      const i = Math.max(1, points.findIndex(point => point[0] >= x));
+      const [px, py] = points[i - 1], [nx, ny] = points[i];
+      const t = Math.min(1, Math.max(0, (x - px) / (nx - px)));
+      return py + (ny - py) * t * t * (3 - 2 * t);
+    }
+    const scene = document.getElementById('quixote-scene');
+    const front = scene.querySelector('.mill-front');
+    const others = ['middle', 'back'].map(name => scene.querySelector(`.mill-${name}`));
+    others.forEach(mill => mill.remove());
+    const cycle = scene.appendChild(document.createElement('style'));
+    let mills = [], fogs = [];
+    // Windmills emerge from fog one at a time over two minutes, then fade back to one.
+    function buildMills(count) {
+      [...mills.slice(1), ...fogs].forEach(element => element.remove());
+      mills = [front];
+      fogs = [];
+      let keyframes = '';
+      for (let i = 1; i < count; i++) {
+        const mill = scene.appendChild(others[(i - 1) % 2].cloneNode(true));
+        const fog = scene.appendChild(document.createElement('div'));
+        fog.className = 'mill-fog';
+        const at = 100 * i / (count + .5);
+        keyframes += `@keyframes mill-in-${i} {
+          0%, ${at}% { opacity: 0; filter: blur(9px); }
+          ${at + 3}% { opacity: .35; filter: blur(6px); }
+          ${at + 9}%, 92% { opacity: 1; filter: blur(0); }
+          99%, 100% { opacity: 0; filter: blur(9px); }
+        }
+        @keyframes mill-fog-${i} {
+          0%, ${at - 4}% { opacity: 0; translate: calc(var(--drift, 0px) * -1); }
+          ${at + 1}% { opacity: 1; }
+          ${at + 5}% { opacity: .75; }
+          ${at + 11}% { opacity: 0; translate: var(--drift, 0px); }
+          ${at + 12}%, 90% { opacity: 0; translate: calc(var(--drift, 0px) * -1); }
+          95% { opacity: .8; }
+          100% { opacity: 0; translate: var(--drift, 0px); }
+        }`;
+        mill.style.animation = `mill-in-${i} 120s infinite`;
+        fog.style.animation = `mill-fog-${i} 120s infinite`;
+        mill.querySelector('.mill-sails').style.animationDelay = `${-7 * i}s`;
+        mills.push(mill);
+        fogs.push(fog);
+      }
+      cycle.textContent = keyframes;
+    }
+    const toggle = document.getElementById('toggle');
+    function layout() {
+      const width = 1440 * Math.max(1, innerWidth / 1280);
+      const far = farHill(width);
+      // Keep every ridge that passes behind the circle below it.
+      const circle = toggle.getBoundingClientRect();
+      let rise = 0;
+      for (let at = circle.left - 16; at <= circle.right + 16; at += 8) {
+        rise = Math.max(rise, (420 - heightAt(far, at / innerWidth * width)) / 420);
+      }
+      // Lower hills on portrait screens keep them gentle and the windmills clear of the caption.
+      const usual = innerHeight * (innerWidth / innerHeight <= .75 ? .4 : .55);
+      const room = (innerHeight - circle.bottom - scrollY - 24) / rise;
+      scene.style.setProperty('--q-height', `${Math.max(innerHeight * .15, Math.min(usual, room))}px`);
+      scene.querySelector('.quixote-fields').setAttribute('viewBox', `0 0 ${width} 420`);
+      scene.querySelector('.hill-far').setAttribute('d', pathFor(far));
+      scene.querySelector('.hill-mid').setAttribute('d', pathFor(midHill(width)));
+      scene.querySelector('.hill-lines').setAttribute('transform', `scale(${width / 1440} 1)`);
+
+      const count = Math.min(8, Math.max(3, Math.round(innerWidth / 420)));
+      if (count !== mills.length) buildMills(count);
+      // Spread across the left side: the first at the edge, the second at the far end, the rest between.
+      const span = count === 3 ? .195 : .3;
+      mills.forEach((mill, i) => {
+        const slot = i === 0 ? 0 : i === 1 ? count - 1 : i - 1;
+        const share = .09 + slot * span / (count - 1);
+        const x = share * width;
+        // Sink to the lower edge of the tower base so neither corner floats.
+        const half = parseFloat(getComputedStyle(mill).width) * 26 / 160 / innerWidth * width;
+        // The first mill stands a little down the slope, closer to the viewer.
+        const y = Math.max(...[x - half, x, x + half].map(at => heightAt(far, at))) + (i ? 0 : 28);
+        mill.style.setProperty('--x', `${share * 100}%`);
+        mill.style.setProperty('--ridge', (420 - y) / 420);
+        const fog = fogs[i - 1];
+        if (!fog) return;
+        ['--x', '--ridge'].forEach(name => fog.style.setProperty(name, mill.style.getPropertyValue(name)));
+        fog.style.setProperty('--w', getComputedStyle(mill).width);
+      });
+    }
+    addEventListener('resize', layout);
+    // The circle also moves when fonts load or the clock and other details are hidden.
+    new ResizeObserver(layout).observe(document.querySelector('main'));
+    new MutationObserver(layout).observe(document.body, { attributes: true });
+    layout();
+  })();
 
   const motionBtn = document.getElementById('motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
