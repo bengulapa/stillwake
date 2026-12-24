@@ -196,10 +196,13 @@
   html[data-theme="moon"] body.on .moon-face { opacity: 1; }
   .moon-clouds { opacity: .14; transition: opacity 1.5s; }
   html[data-theme="moon"] body.on .moon-clouds { opacity: .4; }
-  .moon-clouds g { animation: cloud-drift 36s linear -9s infinite alternate; animation-play-state: paused; }
-  .moon-clouds g:nth-child(2) { animation-duration: 52s; animation-delay: -26s; animation-direction: alternate-reverse; }
-  html[data-theme="moon"] body.on[data-motion="gentle"]:not(.hidden-page) .moon-clouds g { animation-play-state: running; }
-  @keyframes cloud-drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+  /* Clouds sit in their own layers over the moon, so drifting them repaints nothing. */
+  .moon-clouds { -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+  .moon-clouds > div { position: absolute; inset: 0; animation: cloud-drift 36s linear -9s infinite alternate; animation-play-state: paused; }
+  .moon-clouds > div:nth-child(2) { animation-duration: 52s; animation-delay: -26s; animation-direction: alternate-reverse; }
+  .moon-clouds svg { display: block; width: 100%; height: 100%; }
+  html[data-theme="moon"] body.on[data-motion="gentle"]:not(.hidden-page) .moon-clouds > div { animation-play-state: running; }
+  @keyframes cloud-drift { from { transform: translateX(-9.09%); } to { transform: translateX(9.09%); } }
   html[data-theme="moon"] #toggle { background: transparent; transition: background 1.5s, color 1.5s; }
   html[data-theme="moon"] #toggle:hover { background: rgba(238,226,201,.08); }
   html[data-theme="moon"] body.on #toggle { color: #241c12; }
@@ -249,6 +252,7 @@
     position: absolute; left: 0; top: 0; width: 48px; height: 48px;
     transform-origin: 24px 39px; opacity: 0; transition: opacity 1.2s;
   }
+  #alto-surfer svg { display: block; width: 100%; height: 100%; }
   html[data-theme="alto"] body.on:not(.hidden-page) #alto-surfer { opacity: .8; }
   @media (max-height: 740px) { #alto-surfer { display: none; } }
   .alto-monument {
@@ -272,8 +276,9 @@
   html[data-theme="sea"] #sea-scene { display: block; }
   .sea-water { position: absolute; inset: auto 0 0; height: 30vh; transform: scaleY(.35); transform-origin: bottom; transition: transform 6s ease; }
   html[data-theme="sea"] body.on .sea-water { transform: scaleY(1); }
-  .sea-water svg { width: 200%; height: 100%; display: block; }
-  .sea-drift { transform-box: view-box; animation: tide 36s linear infinite; animation-play-state: paused; }
+  /* Only whole elements move on the compositor, so each swell is wrapped in its own layer. */
+  .sea-water svg { display: block; width: 100%; height: 100%; }
+  .sea-drift { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: tide 36s linear infinite; animation-play-state: paused; }
   .sea-drift:nth-child(2) { animation-duration: 48s; animation-delay: -17s; }
   .sea-drift:nth-child(3) { animation-duration: 42s; animation-delay: -8s; }
   .sea-foam { fill: none; stroke: #b3cdc5; stroke-width: 2; opacity: .2; }
@@ -293,12 +298,11 @@
   /* Fallback only: the script sets the height in pixels so the hills stay below the circle */
   #quixote-scene { --q-height: 55%; }
   .quixote-fields { position: absolute; inset: auto 0 0; width: 100%; height: var(--q-height); }
-  @property --q-far { syntax: '<color>'; inherits: true; initial-value: #b5c49a; }
-  @property --q-mid { syntax: '<color>'; inherits: true; initial-value: #9fb381; }
-  #quixote-scene { animation: quixote-season 120s ease-in-out infinite; }
+  /* The season turns by fading sand hills in over the green ones; opacity stays on the GPU. */
+  .quixote-sand { opacity: 0; animation: quixote-season 120s linear infinite; }
   @keyframes quixote-season {
-    0%, 35%, 100% { --q-far: #b5c49a; --q-mid: #9fb381; }
-    50%, 85% { --q-far: #cbbd98; --q-mid: #bdab85; }
+    0%, 35%, 100% { opacity: 0; }
+    50%, 85% { opacity: 1; }
   }
   /* --x and --ridge are set from the generated hills; the offset puts the tower base 2px into the ridge */
   .quixote-windmill { --w: 140px; position: absolute; left: calc(var(--x) - var(--w) / 2); bottom: calc(var(--q-height) * var(--ridge) - var(--w) * .075 - 2px); width: var(--w); height: auto; }
@@ -311,7 +315,9 @@
     background: radial-gradient(closest-side, rgba(226,228,219,.96), rgba(226,228,219,.7) 50%, rgba(226,228,219,0));
   }
   html[data-theme="quixote"] body[data-motion="gentle"] #quixote-scene { --drift: 26px; }
-  .mill-sails { transform-origin: 80px 86px; transform-box: view-box; animation: mill-turn 64s linear infinite; animation-play-state: paused; }
+  .quixote-windmill svg { display: block; width: 100%; height: auto; }
+  /* The sails are their own layer, turning about the hub at (80, 86) of the 160 x 240 drawing. */
+  .mill-sails { position: absolute; inset: 0; transform-origin: 50% 35.833%; animation: mill-turn 64s linear infinite; animation-play-state: paused; }
   .mill-middle .mill-sails { animation-duration: 76s; animation-delay: -9s; }
   .mill-back .mill-sails { animation-duration: 88s; animation-delay: -15s; }
   html[data-theme="quixote"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .mill-sails { animation-play-state: running; }
@@ -439,11 +445,16 @@
 </button>
 <div id="quixote-scene" aria-hidden="true">
   <svg class="quixote-fields" viewBox="0 0 1440 420" preserveAspectRatio="none">
-    <path class="hill-far" style="fill:var(--q-far)"/>
-    <path class="hill-mid" style="fill:var(--q-mid)"/>
+    <path class="hill-far" fill="#b5c49a"/>
+    <path class="hill-mid" fill="#9fb381"/>
     <path class="hill-lines" d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
   </svg>
-  <svg class="quixote-windmill mill-front" viewBox="0 0 160 240">
+  <svg class="quixote-fields quixote-sand" viewBox="0 0 1440 420" preserveAspectRatio="none">
+    <path class="hill-far" fill="#cbbd98"/>
+    <path class="hill-mid" fill="#bdab85"/>
+    <path class="hill-lines" d="M0 290C361 271 864 336 1440 254M0 350C432 320 916 380 1440 303" fill="none" stroke="#f6eacf" stroke-width="1.5" opacity=".25"/>
+  </svg>
+  <div class="quixote-windmill mill-front"><svg viewBox="0 0 160 240">
     <g id="mill-tower">
       <path d="M54 228 60 95Q80 81 100 95L106 228Z" fill="#d9d2b8"/>
       <path d="M86 92 100 95 106 228H88Z" fill="#c7ba98"/>
@@ -451,7 +462,8 @@
       <path d="M72 228V207Q80 194 88 207V228Z" fill="#b7b098"/>
       <circle cx="79" cy="132" r="4" fill="#b7b098"/>
     </g>
-    <g class="mill-sails" stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
+  </svg><div class="mill-sails"><svg viewBox="0 0 160 240">
+    <g stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
       <g id="mill-arm">
         <path d="M77 83 67 27 81 24 84 79Z" fill="#cdc4a8"/>
         <path d="M76 31 80 75M69 36 82 33M71 47 82 44M73 59 83 56M75 71 83 68" fill="none"/>
@@ -461,43 +473,44 @@
       <use href="#mill-arm" transform="rotate(270 80 86)"/>
     </g>
     <circle cx="80" cy="86" r="4" fill="#968d74"/>
-  </svg>
-  <svg class="quixote-windmill mill-middle" viewBox="0 0 160 240">
+  </svg></div></div>
+  <div class="quixote-windmill mill-middle"><svg viewBox="0 0 160 240">
     <use href="#mill-tower"/>
-    <g class="mill-sails" stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
+  </svg><div class="mill-sails"><svg viewBox="0 0 160 240">
+    <g stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
       <use href="#mill-arm"/>
       <use href="#mill-arm" transform="rotate(90 80 86)"/>
       <use href="#mill-arm" transform="rotate(180 80 86)"/>
       <use href="#mill-arm" transform="rotate(270 80 86)"/>
     </g>
     <circle cx="80" cy="86" r="4" fill="#968d74"/>
-  </svg>
-  <svg class="quixote-windmill mill-back" viewBox="0 0 160 240">
+  </svg></div></div>
+  <div class="quixote-windmill mill-back"><svg viewBox="0 0 160 240">
     <use href="#mill-tower"/>
-    <g class="mill-sails" stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
+  </svg><div class="mill-sails"><svg viewBox="0 0 160 240">
+    <g stroke="#968d74" stroke-width="1.5" stroke-linejoin="round">
       <use href="#mill-arm"/>
       <use href="#mill-arm" transform="rotate(90 80 86)"/>
       <use href="#mill-arm" transform="rotate(180 80 86)"/>
       <use href="#mill-arm" transform="rotate(270 80 86)"/>
     </g>
     <circle cx="80" cy="86" r="4" fill="#968d74"/>
-  </svg>
+  </svg></div></div>
 </div>
 <div id="sea-scene" aria-hidden="true">
   <div class="sea-water">
-    <svg viewBox="0 0 2880 360" preserveAspectRatio="none">
-      <g class="sea-drift">
-        <path d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84V360H0Z" fill="#2c555d"/>
-        <path class="sea-foam" d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84"/>
-      </g>
-      <g class="sea-drift">
-        <path d="M0 154C240 118 480 118 720 154S1200 190 1440 154C1680 118 1920 118 2160 154S2640 190 2880 154V360H0Z" fill="#2a515a"/>
-      </g>
-      <g class="sea-drift">
-        <path d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228V360H0Z" fill="#274d56"/>
-        <path class="sea-foam" d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228"/>
-      </g>
-    </svg>
+    <!-- One svg per swell, so the compositor can slide each without repainting. -->
+    <div class="sea-drift"><svg viewBox="0 0 2880 360" preserveAspectRatio="none">
+      <path d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84V360H0Z" fill="#2c555d"/>
+      <path class="sea-foam" d="M0 84C240 36 480 36 720 84S1200 132 1440 84C1680 36 1920 36 2160 84S2640 132 2880 84"/>
+    </svg></div>
+    <div class="sea-drift"><svg viewBox="0 0 2880 360" preserveAspectRatio="none">
+      <path d="M0 154C240 118 480 118 720 154S1200 190 1440 154C1680 118 1920 118 2160 154S2640 190 2880 154V360H0Z" fill="#2a515a"/>
+    </svg></div>
+    <div class="sea-drift"><svg viewBox="0 0 2880 360" preserveAspectRatio="none">
+      <path d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228V360H0Z" fill="#274d56"/>
+      <path class="sea-foam" d="M0 228C240 207 480 207 720 228S1200 249 1440 228C1680 207 1920 207 2160 228S2640 249 2880 228"/>
+    </svg></div>
   </div>
 </div>
 <div id="alto-scene" aria-hidden="true">
@@ -516,7 +529,7 @@
     <path id="alto-trail" class="alto-ridge" d="M-100 438C-18 430 85 355 216 365C266 369 287 413 363 430C471 455 554 380 670 390C725 394 738 426 796 438C874 453 915 403 1004 348C1071 306 1115 318 1159 339C1230 390 1253 450 1365 448C1435 445 1484 399 1540 389"/>
     <path class="alto-wind" d="M679 406C729 409 747 446 806 462M711 431C751 455 779 474 831 474M1178 379C1217 410 1261 467 1333 473"/>
   </svg>
-  <svg id="alto-surfer" viewBox="0 0 64 64">
+  <div id="alto-surfer"><svg viewBox="0 0 64 64">
     <g style="fill: var(--ink); opacity: .2">
       <circle cx="5" cy="54" r="1"/><circle cx="10" cy="58" r=".8"/><circle cx="15" cy="55" r="1.2"/>
     </g>
@@ -526,7 +539,7 @@
       <path d="M16 52Q31 56 49 50" stroke-width="3.5"/>
       <path d="M31 22Q22 18 14 22T5 22" stroke-width="1.5"/>
     </g>
-  </svg>
+  </svg></div>
 </div>
 <button type="button" id="sky-preview" aria-label="Preview a full day of sky colors" aria-pressed="false"></button>
 <button type="button" id="save-wallpaper" aria-label="Save scene as wallpaper" aria-describedby="wallpaper-tooltip">
@@ -554,10 +567,6 @@
         <linearGradient id="cloud-mist" x1="0" y1="0" x2="0" y2="1">
           <stop stop-color="#bdab86" stop-opacity="0"/><stop offset=".55" stop-color="#bdab86" stop-opacity=".6"/><stop offset="1" stop-color="#bdab86" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="cloud-edge">
-          <stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white"/><stop offset=".8" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="cloud-fade"><rect width="440" height="300" fill="url(#cloud-edge)"/></mask>
       </defs>
       <ellipse class="moonlight" cx="220" cy="150" rx="210" ry="148" fill="url(#moon-wash)"/>
       <circle cx="220" cy="150" r="80" fill="#3c3528"/>
@@ -570,13 +579,11 @@
         </g>
         <path d="M197 76a80 80 0 0 0-51 63" fill="none" stroke="#ffe8b4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
       </g>
-      <g mask="url(#cloud-fade)">
-        <g class="moon-clouds" fill="url(#cloud-mist)">
-          <g><path d="M-25 133Q10 88 55 102Q85 72 125 94Q165 83 195 108Q235 100 280 140Q227 151 170 142Q100 154 42 143Q5 148-25 133Z"/></g>
-          <g><path d="M152 206Q181 167 215 178Q250 151 285 172Q325 153 357 179Q403 165 466 209Q405 224 348 214Q280 230 225 214Q185 221 152 206Z"/></g>
-        </g>
-      </g>
     </svg>
+    <div class="moon-scene moon-clouds" aria-hidden="true">
+      <div><svg viewBox="0 0 440 300"><path fill="url(#cloud-mist)" d="M-25 133Q10 88 55 102Q85 72 125 94Q165 83 195 108Q235 100 280 140Q227 151 170 142Q100 154 42 143Q5 148-25 133Z"/></svg></div>
+      <div><svg viewBox="0 0 440 300"><path fill="url(#cloud-mist)" d="M152 206Q181 167 215 178Q250 151 285 172Q325 153 357 179Q403 165 466 209Q405 224 348 214Q280 230 225 214Q185 221 152 206Z"/></svg></div>
+    </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <filter id="wobble" x="-50%" y="-50%" width="200%" height="200%">
         <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" result="n"/>
@@ -676,7 +683,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.7.0</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.7.1</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -819,37 +826,38 @@
   const surfTrail = document.getElementById('alto-trail');
   const dunes = document.querySelector('.alto-dunes');
   const surfLength = surfTrail.getTotalLength();
-  let surfFrame = null, surfLast = null, surfProgress = .28;
+  // The path is handed to the compositor once, so no script runs while the surfer glides.
+  const SURF_MS = 72000;
+  let surfAnim = null, surfSize = '', surfProgress = .28;
 
-  function paintSurfer() {
-    const bounds = dunes.getBoundingClientRect();
-    const distance = surfProgress * surfLength;
+  function surfFrameAt(progress, bounds) {
+    const distance = progress * surfLength;
     const point = surfTrail.getPointAtLength(distance);
     const before = surfTrail.getPointAtLength(Math.max(0, distance - 2));
     const after = surfTrail.getPointAtLength(Math.min(surfLength, distance + 2));
     const scaleX = bounds.width / 1440, scaleY = bounds.height / 650;
     const angle = Math.atan2((after.y - before.y) * scaleY, (after.x - before.x) * scaleX);
-    surfer.style.transform = `translate(${bounds.left + point.x * scaleX - 24}px,${bounds.top + point.y * scaleY - 39}px) rotate(${angle}rad)`;
-  }
-
-  function stepSurfer(now) {
-    if (surfLast !== null) surfProgress = (surfProgress + Math.max(0, now - surfLast) / 72000) % 1;
-    surfLast = now;
-    paintSurfer();
-    surfFrame = requestAnimationFrame(stepSurfer);
+    return { transform: `translate(${bounds.left + point.x * scaleX - 24}px,${bounds.top + point.y * scaleY - 39}px) rotate(${angle}rad)` };
   }
 
   function syncSurfer() {
     const visible = wakeLock && innerHeight > 740 && document.documentElement.dataset.theme === 'alto' &&
       !document.hidden && document.body.dataset.showScenery !== 'false';
-    if (visible) paintSurfer();
-    if (visible && document.body.dataset.motion === 'gentle') {
-      if (surfFrame === null) surfFrame = requestAnimationFrame(stepSurfer);
-    } else {
-      cancelAnimationFrame(surfFrame);
-      surfFrame = null;
-      surfLast = null;
+    if (surfAnim) surfProgress = (surfAnim.currentTime / SURF_MS) % 1;
+    const bounds = visible && dunes.getBoundingClientRect();
+    const size = bounds ? `${bounds.left},${bounds.top},${bounds.width},${bounds.height}` : '';
+    if (size !== surfSize) {
+      surfSize = size;
+      surfAnim?.cancel();
+      surfAnim = null;
+      if (bounds) {
+        surfAnim = surfer.animate(Array.from({ length: 241 }, (_, i) => surfFrameAt(i / 240, bounds)),
+          { duration: SURF_MS, iterations: Infinity });
+        surfAnim.currentTime = surfProgress * SURF_MS;
+      }
     }
+    if (document.body.dataset.motion === 'gentle') surfAnim?.play();
+    else surfAnim?.pause();
   }
   window.addEventListener('resize', syncSurfer);
 
@@ -2248,19 +2256,19 @@
         fog.className = 'mill-fog';
         const at = 100 * i / (count + .5);
         keyframes += `@keyframes mill-in-${i} {
-          0%, ${at}% { opacity: 0; filter: blur(9px); }
-          ${at + 3}% { opacity: .35; filter: blur(6px); }
-          ${at + 9}%, 92% { opacity: 1; filter: blur(0); }
-          99%, 100% { opacity: 0; filter: blur(9px); }
+          0%, ${at}% { opacity: 0; }
+          ${at + 3}% { opacity: .35; }
+          ${at + 9}%, 92% { opacity: 1; }
+          99%, 100% { opacity: 0; }
         }
         @keyframes mill-fog-${i} {
-          0%, ${at - 4}% { opacity: 0; translate: calc(var(--drift, 0px) * -1); }
+          0%, ${at - 4}% { opacity: 0; transform: translateX(calc(var(--drift, 0px) * -1)); }
           ${at + 1}% { opacity: 1; }
           ${at + 5}% { opacity: .75; }
-          ${at + 11}% { opacity: 0; translate: var(--drift, 0px); }
-          ${at + 12}%, 90% { opacity: 0; translate: calc(var(--drift, 0px) * -1); }
+          ${at + 11}% { opacity: 0; transform: translateX(var(--drift, 0px)); }
+          ${at + 12}%, 90% { opacity: 0; transform: translateX(calc(var(--drift, 0px) * -1)); }
           95% { opacity: .8; }
-          100% { opacity: 0; translate: var(--drift, 0px); }
+          100% { opacity: 0; transform: translateX(var(--drift, 0px)); }
         }`;
         mill.style.animation = `mill-in-${i} 120s infinite`;
         fog.style.animation = `mill-fog-${i} 120s infinite`;
@@ -2284,10 +2292,11 @@
       const usual = innerHeight * (innerWidth / innerHeight <= .75 ? .4 : .55);
       const room = (innerHeight - circle.bottom - scrollY - 24) / rise;
       scene.style.setProperty('--q-height', `${Math.max(innerHeight * .15, Math.min(usual, room))}px`);
-      scene.querySelector('.quixote-fields').setAttribute('viewBox', `0 0 ${width} 420`);
-      scene.querySelector('.hill-far').setAttribute('d', pathFor(far));
-      scene.querySelector('.hill-mid').setAttribute('d', pathFor(midHill(width)));
-      scene.querySelector('.hill-lines').setAttribute('transform', `scale(${width / 1440} 1)`);
+      const paint = (selector, name, value) => scene.querySelectorAll(selector).forEach(element => element.setAttribute(name, value));
+      paint('.quixote-fields', 'viewBox', `0 0 ${width} 420`);
+      paint('.hill-far', 'd', pathFor(far));
+      paint('.hill-mid', 'd', pathFor(midHill(width)));
+      paint('.hill-lines', 'transform', `scale(${width / 1440} 1)`);
 
       const count = Math.min(8, Math.max(3, Math.round(innerWidth / 420)));
       if (count !== mills.length) buildMills(count);

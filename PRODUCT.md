@@ -35,8 +35,9 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Give the copied script playful, theme-specific console messages.
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
+- Every theme, existing and new, must stay light enough to leave running on a modest machine; the rules are in `AGENTS.md`.
 - Provide remembered settings to hide help text, session counter, usage totals, date and scenery/effects independently. Keep essential controls and error messages available; hiding counters must not stop tracking.
-- Show the app version in About Stillwake within settings. The current version is 1.7.0, maintained in `index.html`.
+- Show the app version in About Stillwake within settings. The current version is 1.7.1, maintained in `index.html`.
 - Provide an accessible Save wallpaper camera icon in the top-right corner: locally export a PNG at the current viewport size and display pixel density, preserving the scene's current colors, visible artwork and animation poses, but excluding all text, dates, clocks, controls and the popup. Respect hidden scenery, require no capture permission or upload, and report export failures visibly without changing wake-lock or display settings.
 
 ## Brand Commitments
