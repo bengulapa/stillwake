@@ -53,7 +53,7 @@
   .orb b { display: none; }
   .ripples { position: absolute; inset: 0; pointer-events: none; }
   html[data-theme="pond"] .ripples { filter: url(#wobble); transform: scaleY(.82); }
-  .themes { display: flex; font-size: 14px; letter-spacing: .1em; color: var(--muted); }
+  .themes { display: flex; flex-wrap: wrap; justify-content: center; font-size: 14px; letter-spacing: .1em; color: var(--muted); }
   .themes button, #motion {
     min-width: 44px; min-height: 44px; background: none; border: 0; padding: 10px 12px; color: var(--muted); font: inherit; letter-spacing: inherit;
     cursor: pointer; text-transform: lowercase;
@@ -131,14 +131,14 @@
   /* Passing visitors and a quiet night sky. */
   #wildlife { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
   #hours-stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; }
-  html[data-theme="hours"] body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars { opacity: var(--h-stars, 0); }
+  html:is([data-theme="hours"], [data-theme="alto"]) body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars { opacity: var(--h-stars, 0); }
   html[data-theme="hours"] #wildlife { opacity: var(--h-birds, 1); }
   .sky-star {
     position: absolute; width: var(--size); height: var(--size); border-radius: 50%;
     background: #f4eddb; opacity: .2; animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
     animation-play-state: paused;
   }
-  html[data-theme="hours"] body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars.night .sky-star { animation-play-state: running; }
+  html:is([data-theme="hours"], [data-theme="alto"]) body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars.night .sky-star { animation-play-state: running; }
   @keyframes twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .48; } }
   .koi, .bird { position: absolute; left: 0; top: 0; overflow: visible; }
   .koi { width: 84px; height: 36px; margin: -18px 0 0 -42px; }
@@ -181,13 +181,13 @@
   html[data-theme="moon"] body.on #toggle:hover { background: rgba(36,28,18,.06); }
   html[data-theme="moon"] #pebble .art-pond { display: none; }
   html[data-theme="moon"] #pebble .art-moon { display: block; }
-  /* Hours: palette follows the local time; the script sets the --h-* variables. */
-  html[data-theme="hours"] body {
+  /* Time-based skies share palette, contrast and sun-position variables. */
+  html:is([data-theme="hours"], [data-theme="alto"]) body {
     --ink: var(--h-ink, #fff); --muted: var(--ink); --accent: var(--ink); --bg2: var(--h-bg2, #01015e);
     color-scheme: var(--h-scheme, dark);
     background: linear-gradient(180deg, var(--h-bg1, #000), var(--h-bg2, #01015e)) fixed;
   }
-  html[data-theme="hours"] body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
+  html:is([data-theme="hours"], [data-theme="alto"]) body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
   html[data-theme="hours"] body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background:
@@ -197,20 +197,50 @@
       radial-gradient(ellipse 85% 26% at 90% 106%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%),
       radial-gradient(ellipse 110% 34% at 45% 112%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%);
   }
-  html[data-theme="hours"] body.on { --accent: var(--ink); }
-  html[data-theme="hours"] #toggle { background: var(--h-control); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
-  html[data-theme="hours"] #toggle:hover, html[data-theme="hours"] body.on #toggle { background: var(--h-control); }
+  html:is([data-theme="hours"], [data-theme="alto"]) body.on { --accent: var(--ink); }
+  html:is([data-theme="hours"], [data-theme="alto"]) #toggle { background: var(--h-control); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  html:is([data-theme="hours"], [data-theme="alto"]) #toggle:hover,
+  html:is([data-theme="hours"], [data-theme="alto"]) body.on #toggle { background: var(--h-control); }
   html[data-theme="hours"] #pebble .art-pond { display: none; }
   html[data-theme="hours"] #pebble .art-hours { display: block; }
   html[data-theme="hours"] #pebble.plink::after { display: none; }
   #pebble .art-hours { display: none; }
+  /* Alto: original sandstone silhouettes and wind-cut dunes, never game artwork. */
+  #alto-scene { display: none; position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  html[data-theme="alto"] #alto-scene { display: block; }
+  html[data-theme="alto"] body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--a-sun, var(--h-glow)) 0 28px, transparent 30px),
+      radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow), transparent 180px);
+  }
+  .alto-dunes { position: absolute; inset: auto 0 0; width: 100%; height: 54%; }
+  .alto-far { fill: var(--a-far); }
+  .alto-mid { fill: var(--a-mid); }
+  .alto-near { fill: var(--a-near); }
+  .alto-ridge { fill: none; stroke: var(--h-glow); stroke-width: 1.5; opacity: .35; }
+  .alto-wind { fill: none; stroke: var(--h-glow); stroke-width: 1; opacity: .18; }
+  #alto-surfer {
+    position: absolute; left: 0; top: 0; width: 48px; height: 48px;
+    transform-origin: 24px 39px; opacity: 0; transition: opacity 1.2s;
+  }
+  html[data-theme="alto"] body.on:not(.hidden-page) #alto-surfer { opacity: .8; }
+  @media (max-height: 740px) { #alto-surfer { display: none; } }
+  .alto-monument {
+    position: absolute; right: clamp(12px, 9vw, 160px); bottom: 32%;
+    width: clamp(72px, 14vw, 180px); height: auto;
+  }
+  html[data-theme="alto"] .orb i { display: none; }
+  html[data-theme="alto"] #pebble .art-pond { display: none; }
+  #pebble .art-alto { display: none; }
+  html[data-theme="alto"] #pebble .art-alto { display: block; }
   /* Sits exactly over the sun or moon drawn by body::after. */
   #sky-preview {
     display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
     width: 68px; height: 68px; margin: -34px 0 0 -34px; padding: 0;
     background: none; border: 0; border-radius: 50%; cursor: pointer;
   }
-  html[data-theme="hours"] #sky-preview { display: block; }
+  html:is([data-theme="hours"], [data-theme="alto"]) #sky-preview { display: block; }
   #sky-preview:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
   html[data-theme="hours"] #pebble.plink .art-hours { animation: turn 1s ease-in-out; }
   @keyframes turn { from { transform: rotate(0); } to { transform: rotate(180deg); } }
@@ -223,6 +253,13 @@
   body[data-motion="still"] #pebble.plink::after, html[data-theme="zen"] body[data-motion="still"] #pebble.plink .art-zen,
   html[data-theme="hours"] body[data-motion="still"] #pebble.plink .art-hours { animation: none; }
   @media (max-width: 420px) { .controls { padding-inline-start: 0; justify-content: start; gap: 0; } #status { margin-top: 20px; } }
+  @media (max-width: 600px) {
+    .controls { grid-column: 1 / -1; grid-row: 2; padding: 0; flex-direction: column; gap: 0; }
+    .themes button { padding-inline: 8px; }
+    #motion { align-self: stretch; margin-inline: 64px; }
+    #pebble { grid-column: 2; grid-row: 2; align-self: end; }
+    .alto-monument { width: 88px; right: 12px; bottom: 39%; }
+  }
   @media (max-height: 540px) { header { padding-block: 0 8px; } #clock { font-size: 36px; } main { padding-block: 12px; } .orb { width: 200px; height: 200px; } #toggle, html[data-theme="pond"] .orb b { inset: 42px; } #status { margin-top: 16px; } }
 
   #settings {
@@ -259,7 +296,7 @@
   body[data-show-scenery="false"] .moon-scene, body[data-show-scenery="false"] .orb i,
   body[data-show-scenery="false"] .ripples, body[data-show-scenery="false"] #wildlife,
   body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
-  body[data-show-scenery="false"] #sky-preview { display: none; }
+  body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene { display: none; }
   html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
     color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
   }
@@ -270,7 +307,35 @@
 <div id="touch-ripples" aria-hidden="true"></div>
 <div id="wildlife" aria-hidden="true"></div>
 <div id="hours-stars" aria-hidden="true"></div>
-<button type="button" id="sky-preview" aria-label="Preview a full day of hours" aria-pressed="false"></button>
+<div id="alto-scene" aria-hidden="true">
+  <svg class="alto-monument" viewBox="0 0 160 220">
+    <path class="alto-far" d="M13 220 25 159 23 77 39 71 44 24 61 18 70 8 95 11 106 27 119 30 123 83 138 94 147 220Z"/>
+    <path class="alto-mid" d="M76 10 95 11 106 27 119 30 123 83 138 94 147 220 102 220 92 106 81 67Z"/>
+    <path class="alto-ridge" d="M44 24 72 27M25 106 79 103M31 154 91 158M105 38 108 76"/>
+    <path class="alto-near" d="M0 220 15 202 48 208 74 199 103 206 137 198 160 220Z"/>
+  </svg>
+  <svg class="alto-dunes" viewBox="0 0 1440 650" preserveAspectRatio="none">
+    <path class="alto-far" d="M0 186 90 156 179 162 218 147 260 109 292 107 316 72 346 74 377 112 413 118 464 158 557 179 679 154 750 172 843 181 893 156 920 157 940 124 985 114 1008 92 1067 100 1107 153 1178 174 1265 163 1328 146 1440 186V650H0Z"/>
+    <path class="alto-mid" d="M-100 305C40 312 118 276 214 205C270 165 303 173 324 205C359 263 428 306 545 309C619 311 676 256 765 242C850 229 908 244 991 270C1093 302 1157 314 1240 267C1338 215 1408 176 1540 214V650H-100Z"/>
+    <path class="alto-ridge" d="M-100 305C40 312 118 276 214 205C270 165 303 173 324 205C359 263 428 306 545 309C619 311 676 256 765 242C850 229 908 244 991 270C1093 302 1157 314 1240 267C1338 215 1408 176 1540 214"/>
+    <path class="alto-wind" d="M245 212C295 230 316 278 393 301M294 248C327 282 361 303 411 317M1260 275C1314 246 1382 223 1448 225"/>
+    <path class="alto-near" d="M-100 438C-18 430 85 355 216 365C266 369 287 413 363 430C471 455 554 380 670 390C725 394 738 426 796 438C874 453 915 403 1004 348C1071 306 1115 318 1159 339C1230 390 1253 450 1365 448C1435 445 1484 399 1540 389V650H-100Z"/>
+    <path id="alto-trail" class="alto-ridge" d="M-100 438C-18 430 85 355 216 365C266 369 287 413 363 430C471 455 554 380 670 390C725 394 738 426 796 438C874 453 915 403 1004 348C1071 306 1115 318 1159 339C1230 390 1253 450 1365 448C1435 445 1484 399 1540 389"/>
+    <path class="alto-wind" d="M679 406C729 409 747 446 806 462M711 431C751 455 779 474 831 474M1178 379C1217 410 1261 467 1333 473"/>
+  </svg>
+  <svg id="alto-surfer" viewBox="0 0 64 64">
+    <g style="fill: var(--ink); opacity: .2">
+      <circle cx="5" cy="54" r="1"/><circle cx="10" cy="58" r=".8"/><circle cx="15" cy="55" r="1.2"/>
+    </g>
+    <g fill="none" style="stroke: var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="35" cy="16" r="4" style="fill: var(--ink)" stroke="none"/>
+      <path d="M32 23 35 33 29 40 26 48M35 33 43 42 35 49M32 25 43 23M32 26 23 30"/>
+      <path d="M16 52Q31 56 49 50" stroke-width="3.5"/>
+      <path d="M31 22Q22 18 14 22T5 22" stroke-width="1.5"/>
+    </g>
+  </svg>
+</div>
+<button type="button" id="sky-preview" aria-label="Preview a full day of sky colors" aria-pressed="false"></button>
 <header>
   <div id="clock">--:--</div>
   <div id="date"></div>
@@ -330,7 +395,7 @@
   <div class="stats" id="stats">Today: 0 min | This Week: 0 hr 0 min</div>
   <div class="controls">
     <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button>
+      <button type="button" data-theme="pond">pond</button><button type="button" data-theme="zen">zen</button><button type="button" data-theme="moon">moon</button><button type="button" data-theme="hours">hours</button><button type="button" data-theme="alto">alto</button>
     </div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
@@ -366,6 +431,10 @@
     <path d="M26 13h12c-1 3-4 5-6 8-2-3-5-5-6-8ZM24 36c1-4 5-6 8-7 3 1 7 3 8 7Z" style="fill: var(--ink); fill-opacity: .35"/>
     <path d="M19 6h26M19 38h26" style="stroke: var(--ink); stroke-opacity: .6" stroke-width="2.5" stroke-linecap="round"/>
   </svg>
+  <svg class="art-alto" viewBox="0 0 64 44" aria-hidden="true">
+    <circle cx="46" cy="12" r="6" style="fill: var(--h-glow); stroke: var(--ink); stroke-opacity: .5"/>
+    <path d="M5 31C18 33 21 17 35 22S47 37 60 28M5 37C22 40 32 27 45 32S53 40 60 36" fill="none" style="stroke: var(--ink); stroke-opacity: .65" stroke-width="2" stroke-linecap="round"/>
+  </svg>
 </button>
   <dialog id="settings" aria-labelledby="settings-title">
     <div class="settings-body">
@@ -393,7 +462,7 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.0.0</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.1.0</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
     </div>
@@ -502,6 +571,43 @@
   const stars = document.getElementById('hours-stars');
   const random = (min, max) => min + Math.random() * (max - min);
   let wildlifeTheme = null, wildlifeTimer = null;
+  const surfer = document.getElementById('alto-surfer');
+  const surfTrail = document.getElementById('alto-trail');
+  const dunes = document.querySelector('.alto-dunes');
+  const surfLength = surfTrail.getTotalLength();
+  let surfFrame = null, surfLast = null, surfProgress = .28;
+
+  function paintSurfer() {
+    const bounds = dunes.getBoundingClientRect();
+    const distance = surfProgress * surfLength;
+    const point = surfTrail.getPointAtLength(distance);
+    const before = surfTrail.getPointAtLength(Math.max(0, distance - 2));
+    const after = surfTrail.getPointAtLength(Math.min(surfLength, distance + 2));
+    const scaleX = bounds.width / 1440, scaleY = bounds.height / 650;
+    const angle = Math.atan2((after.y - before.y) * scaleY, (after.x - before.x) * scaleX);
+    surfer.style.transform = `translate(${bounds.left + point.x * scaleX - 24}px,${bounds.top + point.y * scaleY - 39}px) rotate(${angle}rad)`;
+  }
+
+  function stepSurfer(now) {
+    if (surfLast !== null) surfProgress = (surfProgress + Math.max(0, now - surfLast) / 72000) % 1;
+    surfLast = now;
+    paintSurfer();
+    surfFrame = requestAnimationFrame(stepSurfer);
+  }
+
+  function syncSurfer() {
+    const visible = wakeLock && innerHeight > 740 && document.documentElement.dataset.theme === 'alto' &&
+      !document.hidden && document.body.dataset.showScenery !== 'false';
+    if (visible) paintSurfer();
+    if (visible && document.body.dataset.motion === 'gentle') {
+      if (surfFrame === null) surfFrame = requestAnimationFrame(stepSurfer);
+    } else {
+      cancelAnimationFrame(surfFrame);
+      surfFrame = null;
+      surfLast = null;
+    }
+  }
+  window.addEventListener('resize', syncSurfer);
 
   // Moves an element along a gentle wave from one side of the window to the other.
   function cross(el, { y, wave, duration, delay = 0, heading, leftward = Math.random() < .5 }) {
@@ -574,14 +680,14 @@
     }
   }
 
-  // Visitors only appear while awake with motion on, in a visible pond or hours theme.
   function syncWildlife(now = new Date()) {
+    syncSurfer();
     const theme = document.documentElement.dataset.theme;
     const enabled = wakeLock && !document.hidden && document.body.dataset.motion === 'gentle' &&
       document.body.dataset.showScenery !== 'false';
     const night = now.getHours() < 6 || now.getHours() >= 19;
     stars.classList.toggle('night', night);
-    if (enabled && theme === 'hours') {
+    if (enabled && (theme === 'hours' || theme === 'alto')) {
       if (!stars.childElementCount) {
         for (let i = 0; i < 32; i++) {
           const star = document.createElement('i');
@@ -729,6 +835,21 @@
     [21.5, '#000000', '#01015e', '#161672'],
     [24, '#000000', '#01015e', '#161672']
   ];
+  const ALTO = [
+    [0, '#182335', '#25354a', '#35445d'],
+    [5, '#182335', '#25354a', '#35445d'],
+    [5.5, '#756650', '#756650', '#756650'],
+    [6, '#d8b98b', '#d8b98b', '#d8b98b'],
+    [7, '#efcf95', '#f7dfae', '#fff0c4'],
+    [9, '#c5dbe0', '#ead7ba', '#ecdfc5'],
+    [15.5, '#c5dbe0', '#ead7ba', '#ecdfc5'],
+    [17, '#dfb78f', '#eac39c', '#f3d5b0'],
+    [18, '#bf977a', '#bf977a', '#bf977a'],
+    [18.5, '#7c6868', '#7c6868', '#7c6868'],
+    [19, '#55475d', '#615166', '#65576b'],
+    [20.5, '#182335', '#25354a', '#35445d'],
+    [24, '#182335', '#25354a', '#35445d']
+  ];
   const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const luminance = color => color.map(v => v / 255)
     .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
@@ -739,16 +860,29 @@
     t = Math.max(0, Math.min(1, t));
     return t * t * (3 - 2 * t);
   };
-  function applyHours(now) {
+  function applySky(now) {
+    const alto = document.documentElement.dataset.theme === 'alto';
+    const palette = alto ? ALTO : HOURS;
     const h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600 + now.getMilliseconds() / 36e5;
-    const i = HOURS.findIndex((p, k) => h < HOURS[k + 1][0]);
-    const a = HOURS[i], b = HOURS[i + 1], t = smooth((h - a[0]) / (b[0] - a[0]));
-    const colors = ['bg1', 'bg2', 'glow'].map((name, k) => {
+    const i = palette.findIndex((p, k) => h < palette[k + 1][0]);
+    const a = palette[i], b = palette[i + 1], t = smooth((h - a[0]) / (b[0] - a[0]));
+    const sky = ['bg1', 'bg2', 'glow'].map((name, k) => {
       const from = rgb(a[k + 1]), to = rgb(b[k + 1]);
       const color = from.map((v, c) => v + (to[c] - v) * t);
       document.body.style.setProperty(`--h-${name}`, `rgb(${color.join(',')})`);
-      return luminance(color);
+      return color;
     });
+    const colors = sky.map(luminance);
+    if (alto) {
+      // Dune depth recedes near twilight so the footer remains readable as the ink changes.
+      const depth = smooth((Math.max((Math.min(...colors) + .05) / .05,
+        1.05 / (Math.max(...colors) + .05)) - 4.5) / 6);
+      ['far', 'mid', 'near'].forEach((name, k) => {
+        const color = sky[1].map(v => v * (1 - [.05, .14, .28][k] * depth));
+        document.body.style.setProperty(`--a-${name}`, `rgb(${color.join(',')})`);
+        colors.push(luminance(color));
+      });
+    }
     // Bright hours need dark text: keep whichever contrasts better with the whole background.
     const blackContrast = (Math.min(...colors) + .05) / .05;
     const whiteContrast = 1.05 / (Math.max(...colors) + .05);
@@ -762,6 +896,11 @@
     // Fade the hills through neutral as the readable foreground changes.
     const shade = smooth(Math.abs(blackContrast - whiteContrast) / 4);
     document.body.style.setProperty('--h-shade', dark ? `rgba(255,255,255,${.3 * shade})` : `rgba(0,0,0,${.16 * shade})`);
+    if (alto) {
+      const sunlight = rgb('#fff0c4');
+      const sun = sky[2].map((v, k) => v + (sunlight[k] - v) * (dark ? shade : 0));
+      document.body.style.setProperty('--a-sun', `rgb(${sun.join(',')})`);
+    }
     const starlight = h < 6 ? 1 - smooth(h - 5) : smooth(h - 19);
     document.body.style.setProperty('--h-stars', starlight);
     document.body.style.setProperty('--h-birds', smooth(h - 6) * (1 - smooth(h - 18)));
@@ -772,7 +911,7 @@
     document.body.style.setProperty('--h-sun-y', `${44 - Math.sin(travelled * Math.PI) * 30}%`);
     syncWildlife(now);
   }
-  // Easter egg: clicking the hours sun or moon plays one full day, then returns to real time.
+  // Easter egg: clicking a time-based sky's sun or moon previews one full day.
   const PREVIEW_MS = 48000;
   const skyBtn = document.getElementById('sky-preview');
   let preview = null;
@@ -783,7 +922,7 @@
   }
   function paintTime() {
     const n = shownTime();
-    applyHours(n);
+    applySky(n);
     clockEl.textContent = n.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     dateEl.textContent = n.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
   }
@@ -856,6 +995,12 @@
       ok: 'The sand has turned. A keep-alive script is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The sand got stuck. Copy it by hand:',
       label: 'An hourglass: open settings', title: 'Open settings'
+    },
+    alto: {
+      script: MAKE_SCRIPT('The dunes drift on. Still awake beneath the desert sky at $(Get-Date -Format T)'),
+      ok: 'A desert breeze is in your clipboard. Paste it into Windows PowerShell.',
+      fail: 'The breeze slipped away. Copy it by hand:',
+      label: 'A dune: open settings', title: 'Open settings'
     }
   };
   const copyFor = () => COPY_TEXT[document.documentElement.dataset.theme] || COPY_TEXT.pond;
@@ -944,6 +1089,7 @@
     clearTouchRipples();
     stopPreview();
     document.documentElement.dataset.theme = t;
+    paintTime();
     themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
     const c = copyFor();
     pebble.setAttribute('aria-label', c.label); pebble.title = c.title;
@@ -955,7 +1101,7 @@
     saveSetting('nosleep-theme', b.dataset.theme);
   }));
   const saved = readSetting('nosleep-theme');
-  setTheme(['pond', 'zen', 'moon', 'hours'].includes(saved) ? saved : 'pond');
+  setTheme(['pond', 'zen', 'moon', 'hours', 'alto'].includes(saved) ? saved : 'pond');
 
   const motionBtn = document.getElementById('motion');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

@@ -30,13 +30,13 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Unsupported Screen Wake Lock environments receive an explicit error. The unverified video fallback has been removed rather than claiming playback guarantees protection.
 - Browser visibility, permissions, power conditions and organization policies can affect wake-lock behavior. No policy override is guaranteed.
 - Display local current time and date, acquired session time, and locally stored daily and weekly usage totals. Split acquired intervals at local midnight and save periodically; storage failures do not prevent stopping.
-- Preserve selectable pond, zen, moon and hours themes and remember the selection locally.
-- Open a floating settings popup through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon and an hourglass for hours. Place the PowerShell keep-alive script copy action and manual-copy fallback inside settings. Keep keyboard focus inside while open; Close, Escape or clicking outside dismisses it and returns focus to the object.
+- Preserve selectable pond, zen, moon, hours and alto themes and remember the selection locally.
+- Open a floating settings popup through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon, an hourglass for hours and a dune for alto. Place the PowerShell keep-alive script copy action and manual-copy fallback inside settings. Keep keyboard focus inside while open; Close, Escape or clicking outside dismisses it and returns focus to the object.
 - Give the copied script playful, theme-specific console messages.
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
 - Provide remembered settings to hide help text, session counter, usage totals, date and scenery/effects independently. Keep essential controls and error messages available; hiding counters must not stop tracking.
-- Show the app version in About Stillwake within settings. The initial numbered version is 1.0.0, maintained in `index.html`.
+- Show the app version in About Stillwake within settings. The current version is 1.1.0, maintained in `index.html`.
 
 ## Brand Commitments
 
@@ -52,7 +52,7 @@ Hours theme: colors follow the local time of day, and its settings object is an 
 
 Morning transitions from soft amber at sunrise into honey-gold light, then eases into the established blue daytime sky by 9 AM. Keep the warmth gentle rather than bright or distracting.
 
-Hours preview easter egg: clicking the sun or moon in hours plays a full 24 hours in 48 seconds, then returns to real time. Clicking again or changing theme ends it early. Session time and stats stay on real time.
+Hours and Alto preview easter egg: clicking the sun or moon plays a full 24 hours in 48 seconds, then returns to real time. Clicking again or changing theme ends it early. Session time and stats stay on real time.
 
 Passing wildlife: while awake with motion enabled, faint koi glide through pond and small flocks of birds cross the hours sky during the day at random intervals. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
 
@@ -61,6 +61,8 @@ Hours colors ease continuously between palette stops with second-level precision
 Hours text prefers warm charcoal or ivory when normal-text contrast is at least 4.5:1 across the sky and glow colors; otherwise use black or white. Other themes retain their established cool pond text and warm zen/moon text. Dusk uses a close copper palette to preserve readable text through the light-to-dark transition.
 
 Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.
+
+Alto is an original desert theme inspired by the atmosphere of Alto's Odyssey, not a reproduction of its artwork. Layer asymmetric wind-cut dunes, unequal crests, steep slip faces and distant sandstone silhouettes below an open sky. Follow local time through golden sunrise, dusty blue and sand daylight, warm sunset, plum dusk and indigo night. A small sand surfer is an acquired-state cue: it follows the foreground ridge slowly while a wake lock is held and motion is enabled, freezes in place in Stillness, and disappears at rest or when scenery is hidden. Pause its motion on hidden pages. Omit the surfer on windows at most 740px high so it cannot cross the help text or counters; keep the awake button's acquired-state feedback. Faint stars may twinkle at night while awake with motion enabled. The dune-shaped settings button provides the same controls, About and a desert-themed PowerShell copy action. Hiding scenery removes the landscape without stopping time or tracking. Include dune colors in the readable-ink calculation; dune depth recedes through twilight.
 
 The confirmed product name is Stillwake: "still awake," with the calm feeling of stillness.
 
