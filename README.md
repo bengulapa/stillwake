@@ -2,9 +2,13 @@
 
 A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote and umwelt themes.
 
+**Use it online:** <https://bengulapa.github.io/stillwake/>
+
+The story and reasoning behind each theme is in [the theme field notes](docs/README.md).
+
 ## Use
 
-Open `index.html` in a supported browser and press **rest** to request a screen wake lock. The button reads **awake** only while a lock is held. Keep the page visible; browsers can release the lock when the page is hidden or power conditions change.
+Open the online page, or `index.html` from a copy of this repository, in a supported browser and press **rest** to request a screen wake lock. The button reads **awake** only while a lock is held. Keep the page visible; browsers can release the lock when the page is hidden or power conditions change.
 
 **Stillness on** pauses decorative motion without releasing the wake lock. **Stillness off** enables gentle animation. The default follows the system's reduced-motion preference.
 
@@ -53,8 +57,9 @@ The script requires FullLanguage mode and permitted `WScript.Shell` COM automati
 - `index.html`: page markup and SVG artwork.
 - `styles.css`: all styles.
 - `app.js`: all behaviour. Scripts stay out of the HTML so the page can run under a Chrome extension's content security policy.
-
-Keep these three files and `favicon.svg` together.
+- `favicon.svg`: tab icon. Keep it with the three files above.
+- `docs/`: field notes for each theme.
+- `AGENTS.md`: theme performance rules.
 - `PRODUCT.md`: product purpose, requirements and open decisions.
 - `audit.md`: historical technical audit, annotated with the subsequent implementation pass.
 
