@@ -48,7 +48,7 @@ Confirmed: pond is still at rest and has continuous, subtle, organic ripples whi
 
 Clicking or tapping non-control areas in pond adds a short-lived ripple and a small koi at that location, including at rest. The fish drifts gently for seven seconds. Each new tap replaces the previous fish and any passing koi to prevent collisions; automatic visits wait while a tap koi is visible. Stillness uses a brief static ring and fish instead of motion. Effects are bounded, respect hidden scenery, and are cleared on theme changes or when the page is hidden.
 
-Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
+Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. The lit shape is today's lunar phase, calculated offline from the device date (never location or the preview hour), drawn northern-hemisphere style, with faint earthshine and an accessible phase name. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
 
 Hours theme: colors follow the local time of day, and its settings object is an hourglass that turns over when clicked. The user rejected an earlier chat-bubble design.
 

@@ -6,7 +6,7 @@ Nine quiet places to leave a screen awake. Each page says what you see, why it i
 |---|---|---|---|
 | [Pond](pond.md) | Still water at night | Rings spread and koi pass | A pebble |
 | [Zen](zen.md) | Three rings in an empty room | The rings breathe | A singing bowl |
-| [Moon](moon.md) | A dark sky | The moon rises into light behind clouds | A star |
+| [Moon](moon.md) | A dark sky | Tonight's phase fills with light behind clouds | A star |
 | [Hours](hours.md) | The sky at your time of day | Birds by day, stars by night | An hourglass |
 | [Alto](alto.md) | A desert of wind-cut dunes | A sand surfer rides the ridge | A dune |
 | [Sea](sea.md) | Seaglass water | The ripple grows into swells | A seashell |

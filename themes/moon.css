@@ -29,6 +29,10 @@ html[data-theme="moon"] #toggle { background: transparent; transition: backgroun
 html[data-theme="moon"] #toggle:hover { background: rgba(238,226,201,.08); }
 html[data-theme="moon"] body.on #toggle { color: #241c12; }
 html[data-theme="moon"] body.on #toggle:hover { background: rgba(36,28,18,.06); }
+/* When the middle of the disc is in shadow, light lettering on a soft dark patch reads over both halves. */
+html[data-theme="moon"] body.on[data-moon-center="shade"]:not([data-show-scenery="false"]) #toggle {
+  color: var(--ink); background: radial-gradient(48px 22px, rgba(28,23,15,.75) 55%, transparent);
+}
 html[data-theme="moon"] #pebble .art-moon { display: block; }
 html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
   color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
