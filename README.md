@@ -14,7 +14,11 @@ While awake with stillness off, faint koi glide through Pond and small flocks of
 
 In Pond, click or tap outside the controls to drop a ripple, even at rest. With stillness on (including the reduced-motion default), a brief static ring appears instead. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
 
-Hours shifts its colors with the local time of day (navy night, yellow morning, sky-blue noon, orange-to-red sunset, plum dusk), easing continuously between them, with a sun or moon that crosses the sky and soft hills below. Text switches between black and white to stay readable. Its copy object is an hourglass that turns over when clicked.
+Hours shifts its colors with the local time of day (navy night, yellow morning, sky-blue noon, orange-to-red sunset, plum dusk), easing continuously between them, with a sun or moon that crosses the sky and soft hills below. Text switches between light and dark to stay readable. Its settings button is an hourglass that turns over when clicked.
+
+Click the theme's rock, bowl, star or hourglass to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
+
+Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
 
 The page displays local time, acquired session time, and locally saved daily and weekly totals. No installation or build step is required.
 
@@ -28,7 +32,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Click the pond's rock, the zen theme's singing bowl, the moon theme's star or the hours theme's hourglass to copy a PowerShell keep-alive script. If copying is blocked, the script appears inline for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star or the hours theme's hourglass, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 

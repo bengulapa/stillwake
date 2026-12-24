@@ -31,10 +31,12 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Browser visibility, permissions, power conditions and organization policies can affect wake-lock behavior. No policy override is guaranteed.
 - Display local current time and date, acquired session time, and locally stored daily and weekly usage totals. Split acquired intervals at local midnight and save periodically; storage failures do not prevent stopping.
 - Preserve selectable pond, zen, moon and hours themes and remember the selection locally.
-- Copy a PowerShell keep-alive script through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon and an hourglass for hours.
+- Open a floating settings popup through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon and an hourglass for hours. Place the PowerShell keep-alive script copy action and manual-copy fallback inside settings. Keep keyboard focus inside while open; Close, Escape or clicking outside dismisses it and returns focus to the object.
 - Give the copied script playful, theme-specific console messages.
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
+- Provide remembered settings to hide help text, session counter, usage totals, date and scenery/effects independently. Keep essential controls and error messages available; hiding counters must not stop tracking.
+- Show the app version in About Stillwake within settings. The initial numbered version is 1.0.0, maintained in `index.html`.
 
 ## Brand Commitments
 
@@ -46,7 +48,7 @@ Clicking or tapping non-control areas in pond adds a short-lived ripple at that 
 
 Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
 
-Hours theme: colors follow the local time of day, and its copy object is an hourglass that turns over when clicked. The user rejected an earlier chat-bubble design.
+Hours theme: colors follow the local time of day, and its settings object is an hourglass that turns over when clicked. The user rejected an earlier chat-bubble design.
 
 Morning transitions from soft amber at sunrise into honey-gold light, then eases into the established blue daytime sky by 9 AM. Keep the warmth gentle rather than bright or distracting.
 
@@ -55,6 +57,8 @@ Hours preview easter egg: clicking the sun or moon in hours plays a full 24 hour
 Passing wildlife: while awake with motion enabled, faint koi glide through pond and small flocks of birds cross the hours sky during the day at random intervals. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
 
 Hours colors ease continuously between palette stops with second-level precision, including during the preview. Hills fade through neutral when the readable text color changes, avoiding a sudden change in the landscape.
+
+Hours text prefers warm charcoal or ivory when normal-text contrast is at least 4.5:1 across the sky and glow colors; otherwise use black or white. Other themes retain their established cool pond text and warm zen/moon text. Dusk uses a close copper palette to preserve readable text through the light-to-dark transition.
 
 Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.
 

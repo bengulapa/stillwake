@@ -68,7 +68,7 @@
   #manual-copy label { display: block; margin-block: 8px; }
   #script-text { width: 100%; min-height: 11em; padding: 12px; color: var(--ink); background: var(--bg2); border: 1px solid var(--accent); font: 14px/1.5 Consolas, monospace; }
 
-  /* Pebble: copies the keep-alive script */
+  /* Theme-specific settings button. */
   #pebble {
     position: relative; z-index: 2; width: 64px; height: 44px; padding: 0;
     background: none; border: 0; cursor: pointer; transition: transform .6s cubic-bezier(.2,.8,.3,1);
@@ -184,6 +184,7 @@
   /* Hours: palette follows the local time; the script sets the --h-* variables. */
   html[data-theme="hours"] body {
     --ink: var(--h-ink, #fff); --muted: var(--ink); --accent: var(--ink); --bg2: var(--h-bg2, #01015e);
+    color-scheme: var(--h-scheme, dark);
     background: linear-gradient(180deg, var(--h-bg1, #000), var(--h-bg2, #01015e)) fixed;
   }
   html[data-theme="hours"] body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
@@ -197,8 +198,8 @@
       radial-gradient(ellipse 110% 34% at 45% 112%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%);
   }
   html[data-theme="hours"] body.on { --accent: var(--ink); }
-  html[data-theme="hours"] #toggle { background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
-  html[data-theme="hours"] body.on #toggle { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+  html[data-theme="hours"] #toggle { background: var(--h-control); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+  html[data-theme="hours"] #toggle:hover, html[data-theme="hours"] body.on #toggle { background: var(--h-control); }
   html[data-theme="hours"] #pebble .art-pond { display: none; }
   html[data-theme="hours"] #pebble .art-hours { display: block; }
   html[data-theme="hours"] #pebble.plink::after { display: none; }
@@ -223,6 +224,45 @@
   html[data-theme="hours"] body[data-motion="still"] #pebble.plink .art-hours { animation: none; }
   @media (max-width: 420px) { .controls { padding-inline-start: 0; justify-content: start; gap: 0; } #status { margin-top: 20px; } }
   @media (max-height: 540px) { header { padding-block: 0 8px; } #clock { font-size: 36px; } main { padding-block: 12px; } .orb { width: 200px; height: 200px; } #toggle, html[data-theme="pond"] .orb b { inset: 42px; } #status { margin-top: 16px; } }
+
+  #settings {
+    position: fixed; inset: 0; width: min(calc(100vw - 32px), 360px);
+    max-height: calc(100vh - 48px); max-height: calc(100svh - 48px);
+    margin: auto; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain;
+    background: var(--bg2); color: var(--ink); font: inherit; letter-spacing: normal;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  }
+  #settings::backdrop { background: rgba(0,0,0,.35); }
+  #settings summary { min-height: 44px; padding: 12px; cursor: pointer; color: var(--ink); }
+  #settings summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .settings-body { padding: 8px 16px 16px; text-align: start; background: var(--bg2); border: 1px solid var(--accent); }
+  .settings-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  #settings h2 { font-size: 18px; font-weight: normal; margin: 0; }
+  #settings button { min-height: 44px; padding: 10px 12px; border: 1px solid var(--accent); background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  #settings button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .settings-heading #close-settings { border: 0; }
+  #settings fieldset { border: 0; padding: 0; margin: 8px 0; }
+  #settings legend { padding: 0; margin-bottom: 4px; }
+  #settings label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+  #settings input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); flex: none; }
+  #settings p { line-height: 1.5; overflow-wrap: anywhere; margin: 8px 0; }
+  #settings .settings-note { font-size: 13px; }
+  #about summary { padding-inline: 0; }
+  #toast:empty, #settings-notice:empty { display: none; }
+  body[data-show-help="false"] #status:not(.is-error) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; min-height: 0;
+  }
+  body[data-show-timer="false"] #timer, body[data-show-stats="false"] #stats,
+  body[data-show-date="false"] #date { display: none; }
+  body[data-show-scenery="false"]::after,
+  body[data-show-scenery="false"] .moon-scene, body[data-show-scenery="false"] .orb i,
+  body[data-show-scenery="false"] .ripples, body[data-show-scenery="false"] #wildlife,
+  body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
+  body[data-show-scenery="false"] #sky-preview { display: none; }
+  html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
+    color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
+  }
   @media (forced-colors: active) { #pebble { border: 1px solid ButtonText; border-radius: 6px; } #toggle { border: 1px solid ButtonText; } }
 </style>
 </head>
@@ -294,7 +334,7 @@
     </div>
     <button id="motion" type="button" aria-pressed="true">stillness on</button>
   </div>
-<button id="pebble" type="button" aria-label="A pebble: copy the keep-alive script" title="Pick up a pebble">
+<button id="pebble" type="button" aria-label="A pebble: open settings" title="Open settings" aria-expanded="false" aria-controls="settings" aria-haspopup="dialog">
   <svg class="art-pond" viewBox="0 0 64 44" aria-hidden="true">
     <defs>
       <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
@@ -327,12 +367,37 @@
     <path d="M19 6h26M19 38h26" style="stroke: var(--ink); stroke-opacity: .6" stroke-width="2.5" stroke-linecap="round"/>
   </svg>
 </button>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <details id="manual-copy" hidden>
-    <summary>Copy the script by hand</summary>
-    <label for="script-text">Windows PowerShell script. Select the text and copy it; stop the script with Ctrl+C.</label>
-    <textarea id="script-text" readonly spellcheck="false"></textarea>
-  </details>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="settings-body">
+      <div class="settings-heading">
+        <h2 id="settings-title">Settings</h2>
+        <button id="close-settings" type="button" aria-label="Close settings">close</button>
+      </div>
+      <fieldset>
+        <legend>Show on screen</legend>
+        <label><input type="checkbox" data-display="help" checked>Help text</label>
+        <label><input type="checkbox" data-display="timer" checked>Session counter</label>
+        <label><input type="checkbox" data-display="stats" checked>Usage totals</label>
+        <label><input type="checkbox" data-display="date" checked>Date</label>
+        <label><input type="checkbox" data-display="scenery" checked>Scenery &amp; effects</label>
+      </fieldset>
+      <p id="settings-notice" class="settings-note" role="status" aria-live="polite"></p>
+      <p class="settings-note">Hiding items does not stop the wake lock or usage tracking. Errors remain visible.</p>
+      <button id="copy-script" type="button" aria-describedby="copy-hint">Copy keep-alive script</button>
+      <p id="copy-hint" class="settings-note">For Windows PowerShell. Stop the script with Ctrl+C.</p>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <details id="manual-copy" hidden>
+        <summary>Copy the script by hand</summary>
+        <label for="script-text">Windows PowerShell script. Select the text and copy it; stop the script with Ctrl+C.</label>
+        <textarea id="script-text" readonly spellcheck="false"></textarea>
+      </details>
+      <details id="about">
+        <summary>About Stillwake</summary>
+        <p><strong>Stillwake <span id="app-version">1.0.0</span></strong></p>
+        <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
+      </details>
+    </div>
+  </dialog>
 </footer>
 <script>
 (() => {
@@ -361,6 +426,7 @@
     try { localStorage.setItem(key, value); }
     catch (error) {
       notice.textContent = `Could not save locally. Keep-awake controls still work. ${message(error)}`;
+      document.getElementById('settings-notice').textContent = notice.textContent;
     }
   }
 
@@ -427,6 +493,7 @@
       pending ? 'Asking the browser to stay awake. Tap to cancel.' :
       requested ? 'Wake lock paused or released. Return to this tab or tap to retry.' :
       'Tap to keep the screen awake');
+    statusEl.classList.toggle('is-error', Boolean(failure || (requested && !held && !pending && !releasing)));
     syncWildlife();
     update();
   }
@@ -468,8 +535,9 @@
        <path d="M22 18C32 10 50 7 68 11q13 3 13 7t-13 7C50 29 32 26 22 18Z" fill="${body}"/>
        <path d="M60 11q8 4 5 9-8 2-12-3 1-6 7-6ZM38 14q8 0 9 6-7 5-13 0Z" fill="${patch}"/>`);
     koi.style.opacity = random(.32, .46);
-    // Lanes run through open water, between the date and button or the timer and stats.
-    const [above, below] = Math.random() < .5 ? [dateEl, btn.parentElement] : [timerEl, statsEl];
+    // Use persistent anchors so hiding the date or counters does not shift the koi lanes.
+    const [above, below] = Math.random() < .5 ?
+      [document.querySelector('header'), btn.parentElement] : [btn.closest('main'), document.querySelector('footer')];
     const y = (above.getBoundingClientRect().bottom + below.getBoundingClientRect().top) / 2;
     cross(koi, { y, wave: random(5, 12), duration: random(32000, 46000), heading: true });
   }
@@ -509,7 +577,8 @@
   // Visitors only appear while awake with motion on, in a visible pond or hours theme.
   function syncWildlife(now = new Date()) {
     const theme = document.documentElement.dataset.theme;
-    const enabled = wakeLock && !document.hidden && document.body.dataset.motion === 'gentle';
+    const enabled = wakeLock && !document.hidden && document.body.dataset.motion === 'gentle' &&
+      document.body.dataset.showScenery !== 'false';
     const night = now.getHours() < 6 || now.getHours() >= 19;
     stars.classList.toggle('night', night);
     if (enabled && theme === 'hours') {
@@ -654,7 +723,7 @@
     [15.5, '#60baef', '#ccf4fe', '#d1f0df'],
     [16.5, '#fbe5b4', '#f3c6a0', '#fff4d6'],
     [17.5, '#f5c08e', '#e59c90', '#ffdfb0'],
-    [18.2, '#a46753', '#a26756', '#a96852'],
+    [18.2, '#a26756', '#a26756', '#a26756'],
     [18.7, '#9c4f4a', '#623250', '#a85c4e'],
     [20, '#4f385c', '#2a2342', '#6d4a70'],
     [21.5, '#000000', '#01015e', '#161672'],
@@ -664,6 +733,8 @@
   const luminance = color => color.map(v => v / 255)
     .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
     .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+  const charcoal = '#26231d', ivory = '#fff8ee';
+  const charcoalLight = luminance(rgb(charcoal)), ivoryLight = luminance(rgb(ivory));
   const smooth = t => {
     t = Math.max(0, Math.min(1, t));
     return t * t * (3 - 2 * t);
@@ -682,7 +753,12 @@
     const blackContrast = (Math.min(...colors) + .05) / .05;
     const whiteContrast = 1.05 / (Math.max(...colors) + .05);
     const dark = blackContrast > whiteContrast;
-    document.body.style.setProperty('--h-ink', dark ? '#000' : '#fff');
+    const softContrast = dark ? (Math.min(...colors) + .05) / (charcoalLight + .05) :
+      (ivoryLight + .05) / (Math.max(...colors) + .05);
+    const ink = softContrast >= 4.5 ? (dark ? charcoal : ivory) : (dark ? '#000' : '#fff');
+    document.body.style.setProperty('--h-ink', ink);
+    document.body.style.setProperty('--h-scheme', dark ? 'light' : 'dark');
+    document.body.style.setProperty('--h-control', dark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.06)');
     // Fade the hills through neutral as the readable foreground changes.
     const shade = smooth(Math.abs(blackContrast - whiteContrast) / 4);
     document.body.style.setProperty('--h-shade', dark ? `rgba(255,255,255,${.3 * shade})` : `rgba(0,0,0,${.16 * shade})`);
@@ -761,54 +837,82 @@
       script: MAKE_SCRIPT('*plink* a ripple crossed the pond at $(Get-Date -Format T), still awake'),
       ok: 'Plink. A ripple is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The pebble slipped. Copy it by hand:',
-      label: 'A pebble: copy the keep-alive script', title: 'Pick up a pebble'
+      label: 'A pebble: open settings', title: 'Open settings'
     },
     zen: {
       script: MAKE_SCRIPT('*ding* breathe in, breathe out. Still awake at $(Get-Date -Format T)'),
       ok: 'Ding. A calm breath is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The bowl fell silent. Copy it by hand:',
-      label: 'A singing bowl: copy the keep-alive script', title: 'Strike the bowl'
+      label: 'A singing bowl: open settings', title: 'Open settings'
     },
     moon: {
       script: MAKE_SCRIPT('A star keeps watch in the warm moonlight at $(Get-Date -Format T), still awake'),
       ok: 'A little starlight is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The star slipped behind a cloud. Copy it by hand:',
-      label: 'A star: copy the keep-alive script', title: 'Catch a little starlight'
+      label: 'A star: open settings', title: 'Open settings'
     },
     hours: {
       script: MAKE_SCRIPT('The hours drift by. Still awake at $(Get-Date -Format T)'),
       ok: 'The sand has turned. A keep-alive script is in your clipboard. Paste it into Windows PowerShell.',
       fail: 'The sand got stuck. Copy it by hand:',
-      label: 'An hourglass: copy the keep-alive script', title: 'Turn the hourglass'
+      label: 'An hourglass: open settings', title: 'Open settings'
     }
   };
   const copyFor = () => COPY_TEXT[document.documentElement.dataset.theme] || COPY_TEXT.pond;
   const pebble = document.getElementById('pebble');
+  const settings = document.getElementById('settings');
+  const copyScript = document.getElementById('copy-script');
   const toast = document.getElementById('toast');
   const manualCopy = document.getElementById('manual-copy');
   const scriptText = document.getElementById('script-text');
   let toastTimer = null;
-  pebble.addEventListener('click', async () => {
+  function setSettingsOpen(open) {
+    if (open) {
+      document.getElementById('settings-notice').textContent = notice.textContent;
+      settings.showModal();
+    } else settings.close();
+    pebble.setAttribute('aria-expanded', String(open));
+  }
+  pebble.addEventListener('click', () => {
+    setSettingsOpen(!settings.open);
+    pebble.classList.remove('plink');
+    requestAnimationFrame(() => pebble.classList.add('plink'));
+  });
+  document.getElementById('close-settings').addEventListener('click', () => setSettingsOpen(false));
+  settings.addEventListener('close', () => {
+    pebble.setAttribute('aria-expanded', 'false');
+    pebble.focus();
+  });
+  settings.addEventListener('click', event => {
+    if (event.target === settings) {
+      const bounds = settings.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) setSettingsOpen(false);
+    }
+  });
+  copyScript.addEventListener('click', async () => {
     const c = copyFor();
-    pebble.disabled = true;
+    copyScript.disabled = true;
+    copyScript.setAttribute('aria-busy', 'true');
     clearTimeout(toastTimer);
     try {
       if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard access is unavailable.');
       await navigator.clipboard.writeText(c.script);
       manualCopy.hidden = true;
       toast.textContent = c.ok;
-      pebble.classList.remove('plink');
-      requestAnimationFrame(() => pebble.classList.add('plink'));
       toastTimer = setTimeout(() => { toast.textContent = ''; }, 8000);
     } catch (error) {
       toast.textContent = `${c.fail} Your browser blocked automatic copying. ${message(error)}`;
       manualCopy.hidden = false;
       manualCopy.open = true;
       scriptText.value = c.script;
-      scriptText.focus();
-      scriptText.select();
+      if (settings.open) {
+        scriptText.focus();
+        scriptText.select();
+      }
     } finally {
-      pebble.disabled = false;
+      copyScript.disabled = false;
+      copyScript.setAttribute('aria-busy', 'false');
     }
   });
 
@@ -823,9 +927,9 @@
     touchRipples.forEach((timeout, ripple) => removeTouchRipple(ripple));
   }
   document.addEventListener('click', event => {
-    if (document.documentElement.dataset.theme !== 'pond' || document.hidden ||
+    if (document.documentElement.dataset.theme !== 'pond' || document.hidden || document.body.dataset.showScenery === 'false' ||
         event.button !== 0 || event.detail === 0 || !(event.target instanceof Element) ||
-        event.target.closest('button, a, input, textarea, select, label, summary, details, form, [role="button"], [role="link"], [contenteditable], #manual-copy, .controls')) return;
+        event.target.closest('button, a, input, textarea, select, label, summary, details, dialog, form, [role="button"], [role="link"], [contenteditable], #manual-copy, .controls')) return;
     if (touchRipples.size >= 8) removeTouchRipple(touchRipples.keys().next().value);
     const ripple = document.createElement('span');
     ripple.className = 'touch-ripple';
@@ -873,6 +977,23 @@
   });
   reducedMotion.addEventListener('change', renderMotion);
   renderMotion();
+  const displayOptions = document.querySelectorAll('#settings input[data-display]');
+  function renderDisplay(option) {
+    document.body.setAttribute(`data-show-${option.dataset.display}`, String(option.checked));
+    if (option.dataset.display === 'scenery') {
+      clearTouchRipples();
+      if (!option.checked) stopPreview();
+      syncWildlife(shownTime());
+    }
+  }
+  displayOptions.forEach(option => {
+    option.checked = readSetting(`nosleep-show-${option.dataset.display}`) !== 'false';
+    renderDisplay(option);
+    option.addEventListener('change', () => {
+      renderDisplay(option);
+      saveSetting(`nosleep-show-${option.dataset.display}`, String(option.checked));
+    });
+  });
   scheduleUpdates();
   renderState();
 })();
