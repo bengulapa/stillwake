@@ -12,7 +12,7 @@ Open the online page, or `index.html` from a copy of this repository, in a suppo
 
 **Stillness on** pauses decorative motion without releasing the wake lock. **Stillness off** enables gentle animation. The default follows the system's reduced-motion preference.
 
-Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake. Stillness freezes the clouds, and the selected theme is remembered locally.
+Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake; the moon shows today's lunar phase, calculated offline and drawn as seen from the northern hemisphere. Stillness freezes the clouds, and the selected theme is remembered locally.
 
 While awake with stillness off, small koi of varied sizes, colors and markings occasionally glide through Pond. Only one visits at a time, in a lane clear of text and controls. Wildlife waits 18–32 seconds before its first visit; later koi visits are 75–110 seconds apart and bird flocks 80–140 seconds apart. Small flocks of birds cross the Hours sky during the day. At night, a few softly twinkling stars replace the birds, fading in at dusk and out at dawn. Stillness, resting, switching theme or hiding the page removes them.
 

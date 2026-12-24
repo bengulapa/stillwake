@@ -1,4 +1,44 @@
-// Moon: a warm moon that lights while awake, with drifting clouds.
+// Moon: a warm moon in tonight's phase that lights while awake, with drifting clouds.
+(() => {
+const NAMES = ['New moon', 'Waxing crescent moon', 'First quarter moon', 'Waxing gibbous moon',
+  'Full moon', 'Waning gibbous moon', 'Last quarter moon', 'Waning crescent moon'];
+let drawnHour = null;
+
+// Degrees the Moon has moved ahead of the Sun: 0 new, 90 first quarter, 180 full, 270 last quarter.
+// Mean motions plus the largest periodic terms (Meeus, Astronomical Algorithms, ch. 48), good to about a degree.
+function elongation(date) {
+  const rad = Math.PI / 180;
+  const centuries = (date.getTime() / 864e5 - 10957.5) / 36525; // since 1 January 2000, noon UTC
+  const mean = (297.8501921 + 445267.1114034 * centuries) * rad;
+  const sun = (357.5291092 + 35999.0502909 * centuries) * rad;
+  const moon = (134.9633964 + 477198.8675055 * centuries) * rad;
+  const degrees = mean / rad + 6.289 * Math.sin(moon) - 2.1 * Math.sin(sun) + 1.274 * Math.sin(2 * mean - moon) +
+    .658 * Math.sin(2 * mean) + .214 * Math.sin(2 * moon) + .11 * Math.sin(mean);
+  return (degrees % 360 + 360) % 360;
+}
+
+function drawPhase() {
+  // The real date, never state.now: previewing another hour must not change the phase.
+  const date = new Date();
+  const hour = Math.floor(date.getTime() / 36e5);
+  if (hour === drawnHour) return;
+  drawnHour = hour;
+  const angle = elongation(date);
+  const quarter = Math.round(angle / 90);
+  // The four exact phases keep their names for about a day.
+  const name = Math.abs(angle - quarter * 90) <= 6 ? NAMES[quarter % 4 * 2] : NAMES[Math.floor(angle / 90) * 2 + 1];
+  // As seen from the northern hemisphere: a waxing moon is lit on the right.
+  const waxing = angle < 180, cos = Math.cos(angle * Math.PI / 180);
+  // The lit limb is a half circle; the terminator is half an ellipse bulging towards or away from it.
+  document.getElementById('moon-lit-shape').setAttribute('d',
+    `M220 70A80 80 0 0 ${waxing ? 1 : 0} 220 230A${(80 * Math.abs(cos)).toFixed(2)} 80 0 0 ${waxing === cos > 0 ? 0 : 1} 220 70Z`);
+  document.getElementById('moon-surface').setAttribute('cx', waxing ? '68%' : '32%');
+  document.getElementById('moon-edge').setAttribute('transform', waxing ? 'matrix(-1 0 0 1 440 0)' : '');
+  document.getElementById('moon-view').setAttribute('aria-label', name);
+  // The button's dark lettering only reads when light covers the middle of the disc.
+  document.body.dataset.moonCenter = cos < -.45 ? 'lit' : 'shade';
+}
+
 Stillwake.theme('moon', {
   copy: {
     line: 'A star keeps watch in the warm moonlight at $(Get-Date -Format T), still awake',
@@ -6,9 +46,13 @@ Stillwake.theme('moon', {
     fail: 'The star slipped behind a cloud. Copy it by hand:',
     label: 'A star: open settings'
   },
+  sync({ active, hidden, scenery }) {
+    if (active && !hidden && scenery) drawPhase();
+  },
   markup: {
-    orb: `<svg class="moon-scene scene" viewBox="0 0 440 300" aria-hidden="true">
+    orb: `<svg id="moon-view" class="moon-scene scene" viewBox="0 0 440 300" role="img">
         <defs>
+          <clipPath id="moon-lit"><path id="moon-lit-shape"/></clipPath>
           <radialGradient id="moon-wash">
             <stop stop-color="#e8bd6d" stop-opacity=".16"/><stop offset="1" stop-color="#e8bd6d" stop-opacity="0"/>
           </radialGradient>
@@ -21,14 +65,17 @@ Stillwake.theme('moon', {
         </defs>
         <ellipse class="moonlight" cx="220" cy="150" rx="210" ry="148" fill="url(#moon-wash)"/>
         <circle cx="220" cy="150" r="80" fill="#3c3528"/>
-        <g class="moon-face">
+        <g class="moonlight">
+          <circle cx="220" cy="150" r="79.5" fill="#e7c884" fill-opacity=".08" stroke="#e7c884" stroke-opacity=".3"/>
+        </g>
+        <g class="moon-face" clip-path="url(#moon-lit)">
           <circle cx="220" cy="150" r="80" fill="url(#moon-surface)"/>
           <g fill="#80602e" opacity=".14">
             <ellipse cx="187" cy="115" rx="20" ry="26" transform="rotate(25 187 115)"/>
             <ellipse cx="239" cy="183" rx="27" ry="18" transform="rotate(-30 239 183)"/>
             <circle cx="252" cy="109" r="12"/><circle cx="191" cy="191" r="9"/>
           </g>
-          <path d="M197 76a80 80 0 0 0-51 63" fill="none" stroke="#ffe8b4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+          <path id="moon-edge" d="M197 76a80 80 0 0 0-51 63" fill="none" stroke="#ffe8b4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
         </g>
       </svg>
       <div class="moon-scene moon-clouds scene" aria-hidden="true">
@@ -40,3 +87,4 @@ Stillwake.theme('moon', {
     </svg>`
   }
 });
+})();
