@@ -327,19 +327,34 @@
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background: radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow) 0 26px, transparent 28px);
   }
-  #umwelt-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-  html[data-theme="umwelt"] #umwelt-scene { display: block; }
-  .umwelt-contours { position: absolute; inset: auto 0 0; width: 100%; height: var(--u-horizon, 46%); transform: scaleY(var(--u-scale, 1)); transform-origin: bottom; }
-  .umwelt-lines { fill: none; stroke: var(--h-glow); stroke-width: var(--u-stroke, 1.7); opacity: .65; transform-box: view-box; animation: sense 48s ease-in-out infinite; animation-play-state: paused; }
-  html[data-theme="umwelt"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .umwelt-lines { animation-play-state: running; }
-  @keyframes sense {
-    0%, 100% { transform: translateX(var(--u-offset, 0px)); }
-    50% { transform: translateX(calc(var(--u-offset, 0px) + 20px)); }
+  /* The field is quietest behind the clock and circle so they stay readable. */
+  #umwelt-field {
+    display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0,0,0,.22) 35%, #000 100%);
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0,0,0,.22) 35%, #000 100%);
   }
-  #environment-settings { display: none; }
-  html[data-theme="umwelt"] #environment-settings { display: block; }
+  html[data-theme="umwelt"] #umwelt-field { display: block; }
+  html[data-theme="umwelt"] footer { text-shadow: 0 0 4px var(--h-bg1), 0 0 10px var(--h-bg1); }
+  /* The easter egg: a half-hidden eye that opens the story of this world. */
+  #umwelt-eye {
+    display: none; position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left));
+    z-index: 2; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: var(--ink);
+    cursor: pointer; opacity: .35; transition: opacity .3s;
+  }
+  html[data-theme="umwelt"] #umwelt-eye { display: block; }
+  #umwelt-eye svg { width: 24px; height: 24px; display: block; overflow: visible; }
+  #umwelt-eye:is(:hover, :focus-visible) { opacity: 1; }
+  #umwelt-eye:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+  body[data-motion="gentle"] #umwelt-eye svg { animation: blink 9s infinite; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
   .environment-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  #settings button[hidden] { display: none; }
+  :is(#settings, #umwelt-lore) button[hidden] { display: none; }
+  #umwelt-lore a { color: inherit; }
+  #lore-creature { font-style: italic; }
+  #lore-eyes button[aria-pressed="true"] { background: var(--ink); color: var(--bg2); }
+  #lore-signals { margin: 16px 0; font-size: 13px; line-height: 1.45; }
+  #lore-signals dt { margin-top: 10px; font-size: 14px; }
+  #lore-signals dd { margin: 0; font-style: italic; }
   /* Sits exactly over the sun or moon drawn by body::after. */
   #sky-preview {
     display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
@@ -368,28 +383,28 @@
   }
   @media (max-height: 540px) { header { padding-block: 0 8px; } #clock { font-size: 36px; } main { padding-block: 12px; } .orb { width: 200px; height: 200px; } #toggle, html[data-theme="pond"] .orb b { inset: 42px; } #status { margin-top: 16px; } }
 
-  #settings {
+  :is(#settings, #umwelt-lore) {
     position: fixed; inset: 0; width: min(calc(100vw - 32px), 360px);
     max-height: calc(100vh - 48px); max-height: calc(100svh - 48px);
     margin: auto; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain;
     background: var(--bg2); color: var(--ink); font: inherit; letter-spacing: normal;
     box-shadow: 0 12px 40px rgba(0,0,0,.25);
   }
-  #settings::backdrop { background: rgba(0,0,0,.35); }
+  :is(#settings, #umwelt-lore)::backdrop { background: rgba(0,0,0,.35); }
   #settings summary { min-height: 44px; padding: 12px; cursor: pointer; color: var(--ink); }
   #settings summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
   .settings-body { padding: 8px 16px 16px; text-align: start; background: var(--bg2); border: 1px solid var(--accent); }
   .settings-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  #settings h2 { font-size: 18px; font-weight: normal; margin: 0; }
-  #settings button { min-height: 44px; padding: 10px 12px; border: 1px solid var(--accent); background: none; color: var(--ink); font: inherit; cursor: pointer; }
-  #settings button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-  .settings-heading #close-settings { border: 0; }
-  #settings fieldset { border: 0; padding: 0; margin: 8px 0; }
-  #settings legend { padding: 0; margin-bottom: 4px; }
+  :is(#settings, #umwelt-lore) h2 { font-size: 18px; font-weight: normal; margin: 0; }
+  :is(#settings, #umwelt-lore) button { min-height: 44px; padding: 10px 12px; border: 1px solid var(--accent); background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  :is(#settings, #umwelt-lore) button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .settings-heading :is(#close-settings, #close-lore) { border: 0; }
+  :is(#settings, #umwelt-lore) fieldset { border: 0; padding: 0; margin: 8px 0; }
+  :is(#settings, #umwelt-lore) legend { padding: 0; margin-bottom: 4px; }
   #settings label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
   #settings input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); flex: none; }
-  #settings p { line-height: 1.5; overflow-wrap: anywhere; margin: 8px 0; }
-  #settings .settings-note { font-size: 13px; }
+  :is(#settings, #umwelt-lore) p { line-height: 1.5; overflow-wrap: anywhere; margin: 8px 0; }
+  :is(#settings, #umwelt-lore) .settings-note { font-size: 13px; }
   #about summary { padding-inline: 0; }
   #toast:empty, #settings-notice:empty, #wallpaper-status:empty { display: none; }
   body[data-show-help="false"] #status:not(.is-error) {
@@ -404,7 +419,7 @@
   body[data-show-scenery="false"] #hours-stars, body[data-show-scenery="false"] #touch-ripples,
   body[data-show-scenery="false"] #sky-preview, body[data-show-scenery="false"] #alto-scene,
   body[data-show-scenery="false"] #sea-scene, body[data-show-scenery="false"] #quixote-scene,
-  body[data-show-scenery="false"] #umwelt-scene { display: none; }
+  body[data-show-scenery="false"] #umwelt-field { display: none; }
   html[data-theme="moon"] body[data-show-scenery="false"] #toggle {
     color: var(--ink); border: 1px solid var(--accent); transition: background 1.5s;
   }
@@ -415,15 +430,13 @@
 <div id="touch-ripples" aria-hidden="true"></div>
 <div id="wildlife" aria-hidden="true"></div>
 <div id="hours-stars" aria-hidden="true"></div>
-<div id="umwelt-scene" aria-hidden="true">
-  <svg class="umwelt-contours" viewBox="0 0 1440 500" preserveAspectRatio="none">
-    <g class="umwelt-lines">
-      <path d="M-100 482C174 119 607 96 852 339S1218 648 1540 243"/>
-      <path d="M-100 540C182 169 566 166 817 384S1269 700 1540 308"/>
-      <path d="M-100 596C190 233 529 235 785 428S1305 755 1540 372"/>
-    </g>
+<canvas id="umwelt-field" aria-hidden="true"></canvas>
+<button id="umwelt-eye" type="button" aria-label="Whose eyes are these?" title="Whose eyes are these?" aria-haspopup="dialog" aria-controls="umwelt-lore">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M1 12Q12 1 23 12Q12 23 1 12Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="12" cy="12" r="4" fill="currentColor"/>
   </svg>
-</div>
+</button>
 <div id="quixote-scene" aria-hidden="true">
   <svg class="quixote-fields" viewBox="0 0 1440 420" preserveAspectRatio="none">
     <path class="hill-far" style="fill:var(--q-far)"/>
@@ -651,17 +664,6 @@
         <label><input type="checkbox" data-display="date" checked>Date</label>
         <label><input type="checkbox" data-display="scenery" checked>Scenery &amp; effects</label>
       </fieldset>
-      <fieldset id="environment-settings">
-        <legend>Your environment</legend>
-        <p id="environment-summary" class="settings-note"></p>
-        <p class="settings-note">Time sets the sky, browser family tints it, OS shapes the contours, and display type sets their scale. Time zone or optional approximate location shapes the horizon. This is an abstract scene, not a map or weather report.</p>
-        <p class="settings-note">Environment and location details are not saved or sent by Stillwake. Location is optional and used only for this tab.</p>
-        <div class="environment-actions">
-          <button id="use-location" type="button" aria-describedby="location-note">Use approximate location</button>
-          <button id="forget-location" type="button" hidden>Forget location</button>
-        </div>
-        <p id="location-note" class="settings-note" role="status" aria-live="polite">Using time zone, not location.</p>
-      </fieldset>
       <p id="settings-notice" class="settings-note" role="status" aria-live="polite"></p>
       <p class="settings-note">Hiding items does not stop the wake lock or usage tracking. Errors remain visible.</p>
       <button id="copy-script" type="button" aria-describedby="copy-hint">Copy keep-alive script</button>
@@ -674,9 +676,38 @@
       </details>
       <details id="about">
         <summary>About Stillwake</summary>
-        <p><strong>Stillwake <span id="app-version">1.6.4</span></strong></p>
+        <p><strong>Stillwake <span id="app-version">1.7.0</span></strong></p>
         <p>A calm place to keep your screen awake. Keep this tab visible; the browser can release its wake lock.</p>
       </details>
+    </div>
+  </dialog>
+  <dialog id="umwelt-lore" aria-labelledby="lore-title">
+    <div class="settings-body">
+      <div class="settings-heading">
+        <h2 id="lore-title">You found the eye</h2>
+        <button id="close-lore" type="button" aria-label="Close">close</button>
+      </div>
+      <p>Every creature lives in its own world, made only of what it can sense. This one is made from yours. Open it somewhere else and it won't be the same.</p>
+      <p id="lore-creature"></p>
+      <fieldset>
+        <legend>Borrow other eyes</legend>
+        <div class="environment-actions" id="lore-eyes">
+          <button type="button" data-creature="">mine</button>
+          <button type="button" data-creature="bee">bee</button>
+          <button type="button" data-creature="snake">snake</button>
+          <button type="button" data-creature="bat">bat</button>
+          <button type="button" data-creature="octopus">octopus</button>
+          <button type="button" data-creature="tick">tick</button>
+        </div>
+      </fieldset>
+      <dl id="lore-signals"></dl>
+      <div class="environment-actions">
+        <button id="use-location" type="button" aria-describedby="location-note">Use approximate location</button>
+        <button id="forget-location" type="button" hidden>Forget location</button>
+      </div>
+      <p id="location-note" class="settings-note" role="status" aria-live="polite">Using time zone, not location.</p>
+      <p class="settings-note">Nothing here is saved or sent by Stillwake. Location is optional and used only for this tab.</p>
+      <p class="settings-note">An imagined world, not a map or weather report. Inspired by <a href="https://xkcd.com/1037/" target="_blank" rel="noopener">xkcd 1037, “Umwelt”</a>.</p>
     </div>
   </dialog>
   <p id="wallpaper-status" role="status" aria-live="polite"></p>
@@ -925,6 +956,7 @@
 
   function syncWildlife(now = new Date()) {
     syncSurfer();
+    sense.sync();
     const theme = document.documentElement.dataset.theme;
     const enabled = wakeLock && !document.hidden && document.body.dataset.motion === 'gentle' &&
       document.body.dataset.showScenery !== 'false';
@@ -1067,9 +1099,18 @@
   const BROWSER_TINT = {
     Edge: [-7, 3, 5], Firefox: [7, -1, -5], Chromium: [2, 4, -3], Safari: [-4, 2, 6], Other: [0, 0, 0]
   };
-  const OS_CONTOUR = {
-    Windows: [-28, 1.7], macOS: [18, 1.4], Linux: [-45, 2], Android: [32, 1.5], iOS: [0, 1.3], Other: [0, 1.6]
+  const OS_HUE = { Windows: 192, macOS: 18, Linux: 42, Android: 112, iOS: 332, Other: 265 };
+  const OS_HUE_NAME = { Windows: 'lagoon blue', macOS: 'apricot', Linux: 'amber', Android: 'leaf green', iOS: 'rose', Other: 'violet' };
+  const DAY_TEMPO = [.75, 1.2, 1.1, 1, 1, .9, .8];
+  const CREATURES = {
+    bee: { name: 'a bee', from: 'Chromium browsers', senses: 'Compound eyes and ultraviolet. The air is a lattice of facets, and flowers wear targets only you can see.' },
+    snake: { name: 'a pit viper', from: 'Firefox', senses: 'Heat pits. Colour means warmth, and every body that passes glows and leaves a trail.' },
+    bat: { name: 'a bat', from: 'Safari', senses: 'Echolocation. The cave is nearly blank until a call comes back; shapes exist while the echo passes.' },
+    octopus: { name: 'an octopus', from: 'Edge', senses: 'Arms that think and skin that sees. Tentacles feel their way while spots of colour bloom and fade.' },
+    tick: { name: 'a tick', from: 'every other browser', senses: 'The classic umwelt: only warmth, a whiff of butyric acid and the brush of fur.' }
   };
+  const creatureFor = browser => ({ Chromium: 'bee', Firefox: 'snake', Safari: 'bat', Edge: 'octopus' })[browser] || 'tick';
+  let borrowedCreature = null;
   let environment = null, approximateLocation = null, locationPending = false, locationRevision = 0;
   const locationButton = document.getElementById('use-location');
   const forgetButton = document.getElementById('forget-location');
@@ -1085,20 +1126,531 @@
     environment = { browser, os, zone: Intl.DateTimeFormat().resolvedOptions().timeZone };
     return environment;
   }
-  function renderEnvironment() {
-    const env = currentEnvironment();
-    const device = navigator.maxTouchPoints > 0 ? 'touch display' : innerWidth < 700 ? 'compact window' : 'desktop window';
-    const zoneShift = [...(env.zone || '')].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 31 - 15;
-    const [shift, stroke] = OS_CONTOUR[env.os];
-    document.body.style.setProperty('--u-offset', `${shift + zoneShift + (approximateLocation?.longitude || 0) / 6}px`);
-    document.body.style.setProperty('--u-stroke', stroke);
-    document.body.style.setProperty('--u-horizon', `${41 + Math.abs(approximateLocation?.latitude ?? 30) * .11}%`);
-    document.body.style.setProperty('--u-scale', device === 'touch display' ? 1.14 : device === 'compact window' ? 1.08 : 1);
-    const region = approximateLocation ? Math.abs(approximateLocation.latitude) < 25 ? 'equatorial region' :
-      Math.abs(approximateLocation.latitude) < 60 ? 'temperate region' : 'polar region' : 'time-zone horizon';
-    document.getElementById('environment-summary').textContent =
-      `${env.os} / ${env.browser} / ${device} / ${env.zone || 'time zone unavailable'} / ${region}`;
-  }
+  // Umwelt: one generative world, perceived through the senses of whichever creature your browser makes you.
+  // Every variable of the visitor moves something; nothing here is stored or sent.
+  const sense = (() => {
+    const canvas = document.getElementById('umwelt-field');
+    const ctx = canvas.getContext('2d');
+    const eye = document.getElementById('umwelt-eye');
+    const lore = document.getElementById('umwelt-lore');
+    const TAU = Math.PI * 2;
+    const between = (min, max) => min + Math.random() * (max - min);
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const pointer = { x: 0, y: 0, at: -1e9 };
+    const MAX_PIXELS = 2.1e6;
+    let items = null, itemsKey = '', comb = null, pulses = [], frame = null, last = 0, clock = 0, W = 0, H = 0, loreKey = '';
+
+    const visible = () => document.documentElement.dataset.theme === 'umwelt' && !document.hidden &&
+      document.body.dataset.showScenery !== 'false';
+
+    function signals() {
+      const env = currentEnvironment();
+      const now = shownTime();
+      const offset = -now.getTimezoneOffset() / 60;
+      const latitude = approximateLocation ? Math.abs(approximateLocation.latitude) : 30;
+      const display = navigator.maxTouchPoints > 0 ? 'touch' : innerWidth < 700 ? 'compact' : 'desktop';
+      const awake = document.body.classList.contains('on');
+      return {
+        env, now, offset, latitude, display, awake,
+        creature: borrowedCreature || creatureFor(env.browser),
+        // Latitude turns the system's hue around the colour wheel.
+        hue: OS_HUE[env.os] + (latitude - 30) * .8,
+        flow: offset / 12 * Math.PI + (approximateLocation?.longitude || 0) / 180,
+        size: display === 'touch' ? 1.25 : display === 'compact' ? 1.1 : 1,
+        tempo: DAY_TEMPO[now.getDay()] * (awake ? 1 : .35),
+        growth: 1 + Math.min(1, sessionMs / 12e5) * .5,
+        area: clamp(innerWidth * innerHeight / 126e4, .35, 1.8),
+        dark: document.body.style.getPropertyValue('--h-scheme') === 'dark'
+      };
+    }
+
+    function seed(s) {
+      const many = n => Math.ceil(n * 1.8 * 1.5);
+      const points = (n, extra) => Array.from({ length: many(n) }, () => ({
+        u: Math.random(), v: Math.random(), phase: between(0, TAU), rate: between(.6, 1.4), ...extra?.()
+      }));
+      if (s.creature === 'bee') return { flowers: points(7, () => ({ r: between(26, 62), petals: Math.floor(between(5, 9)) })) };
+      if (s.creature === 'snake') {
+        return {
+          prey: points(9, () => ({ r: between(70, 170) })),
+          snakes: Array.from({ length: 3 }, () => {
+            const x = between(0, W), y = between(H * .15, H * .9), a = between(0, TAU);
+            return { a, phase: between(0, TAU), body: Array.from({ length: 70 }, (_, i) =>
+              [x - Math.cos(a) * i * 5, y - Math.sin(a) * i * 5 + Math.sin(i / 6) * 12]) };
+          })
+        };
+      }
+      if (s.creature === 'bat') return { dots: points(230), bats: points(2) };
+      if (s.creature === 'octopus') {
+        return {
+          arms: Array.from({ length: 9 }, (_, i) => ({ u: (i + .5) / 9 + between(-.03, .03), length: between(.3, .62), phase: between(0, TAU) })),
+          spots: points(60, () => ({ r: between(3, 13) }))
+        };
+      }
+      return { scent: points(90), hairs: points(70) };
+    }
+
+    const paint = s => (shift, alpha, light = 0) =>
+      `hsla(${(s.hue + shift + 360) % 360}, ${s.dark ? 95 : 70}%, ${clamp((s.dark ? 64 : 32) + light, 8, 90)}%, ${clamp(alpha * (s.dark ? 1.4 : 1.15) * (s.awake ? 1 : .65), 0, 1)})`;
+    const circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU); };
+    function glow(x, y, r, inner, outer) {
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, r);
+      gradient.addColorStop(0, inner);
+      gradient.addColorStop(1, outer);
+      ctx.fillStyle = gradient;
+      circle(x, y, r);
+      ctx.fill();
+    }
+    // Thermal vision: white-hot cores cooling through red to the system's own hue.
+    // Painted once and stamped, because large gradients are costly to redraw every frame.
+    let heat = null, heatEdge = '';
+    function heatSprite(edge) {
+      if (edge === heatEdge) return heat;
+      heatEdge = edge;
+      heat = document.createElement('canvas');
+      heat.width = heat.height = 256;
+      const g = heat.getContext('2d');
+      const gradient = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      gradient.addColorStop(0, 'hsl(52,100%,72%)');
+      gradient.addColorStop(.22, 'hsla(24,100%,56%,.75)');
+      gradient.addColorStop(.45, 'hsla(330,90%,50%,.4)');
+      gradient.addColorStop(1, edge);
+      g.fillStyle = gradient;
+      g.fillRect(0, 0, 256, 256);
+      return heat;
+    }
+    // How strongly the pointer holds attention: full while moving, gone after a few seconds.
+    const attention = () => clamp(1 - (performance.now() - pointer.at - 1500) / 3000, 0, 1);
+
+    const WORLDS = {
+      bee(s, c, t, count) {
+        // Cells grow with the screen so their number stays manageable.
+        const r = 26 * s.size * clamp(Math.sqrt(W * H / 1.3e6), 1, 2.2), width = r * Math.sqrt(3), focus = attention();
+        const key = `${W} ${H} ${r} ${c(0, .1)} ${ctx.canvas.width}`;
+        if (comb?.key !== key) {
+          const lines = new Path2D();
+          comb = { key, layer: document.createElement('canvas'), cells: [] };
+          for (let row = 0, y = 0; y < H + r; row++, y += r * 1.5) {
+            for (let x = row % 2 ? width / 2 : 0; x < W + width; x += width) {
+              const cell = new Path2D();
+              for (let k = 0; k < 6; k++) {
+                const a = Math.PI / 6 + k * Math.PI / 3;
+                cell.lineTo(x + (r - 2) * Math.cos(a), y + (r - 2) * Math.sin(a));
+              }
+              cell.closePath();
+              lines.addPath(cell);
+              comb.cells.push({ x, y, path: cell });
+            }
+          }
+          comb.layer.width = ctx.canvas.width;
+          comb.layer.height = ctx.canvas.height;
+          const g = comb.layer.getContext('2d');
+          g.setTransform(ctx.getTransform());
+          g.strokeStyle = c(0, .1);
+          g.stroke(lines);
+        }
+        ctx.drawImage(comb.layer, 0, 0, W, H);
+        ctx.lineWidth = 1;
+        // Cells of similar brightness share one fill, which is far cheaper than filling each alone.
+        const bands = Array.from({ length: 6 }, () => new Path2D());
+        comb.cells.forEach(cell => {
+          const wave = Math.sin((cell.x * Math.cos(s.flow) + cell.y * Math.sin(s.flow)) / 120 - t * 1.6);
+          const near = focus && focus * clamp(1 - Math.hypot(cell.x - pointer.x, cell.y - pointer.y) / 190, 0, 1);
+          if (near > .02) {
+            ctx.strokeStyle = c(0, near * .35);
+            ctx.stroke(cell.path);
+            ctx.fillStyle = c(wave * 50 + near * 90, Math.max(0, wave) ** 3 * .13 + near * .25);
+            ctx.fill(cell.path);
+          } else if (wave > .45) bands[Math.min(5, Math.floor((wave - .45) / .55 * 6))].addPath(cell.path);
+        });
+        bands.forEach((band, i) => {
+          const wave = .45 + (i + .5) * .55 / 6;
+          ctx.fillStyle = c(wave * 50, wave ** 3 * .13);
+          ctx.fill(band);
+        });
+        items.flowers.slice(0, count(7)).forEach(f => {
+          const x = f.u * W + Math.cos(s.flow) * Math.sin(t * .12 * f.rate + f.phase) * 40;
+          const y = f.v * H + Math.sin(t * .3 * f.rate + f.phase) * 14;
+          const size = f.r * s.size * (1 + .06 * Math.sin(t * 2 + f.phase));
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(t * .1 * f.rate);
+          ctx.fillStyle = c(75, .26, 6);
+          for (let p = 0; p < f.petals; p++) {
+            ctx.rotate(TAU / f.petals);
+            ctx.beginPath();
+            ctx.ellipse(size * .62, 0, size * .48, size * .2, 0, 0, TAU);
+            ctx.fill();
+          }
+          // The ultraviolet nectar guide.
+          [[.46, 190, .22], [.3, 0, .45], [.14, 190, .7]].forEach(([k, shift, alpha]) => {
+            ctx.fillStyle = c(shift, alpha);
+            circle(0, 0, size * k);
+            ctx.fill();
+          });
+          ctx.restore();
+        });
+        // A waggle dance points at where the sun is on your clock.
+        const hour = s.now.getHours() + s.now.getMinutes() / 60;
+        const sun = (hour / 24) * TAU + Math.PI / 2;
+        const home = [W * (W > 700 ? .83 : .76), H * .7], reach = 70 * s.size;
+        const dance = k => {
+          const q = (t * .55 - k * .07 + TAU * 9) % TAU;
+          const along = Math.sin(q) * reach, across = Math.sin(2 * q) * reach * .35 + Math.sin(q * 14) * 3;
+          return [home[0] + along * Math.cos(sun) - across * Math.sin(sun), home[1] + along * Math.sin(sun) + across * Math.cos(sun)];
+        };
+        ctx.fillStyle = c(40, .8, 8);
+        for (let k = 1; k < 34; k++) {
+          ctx.globalAlpha = 1 - k / 34;
+          circle(...dance(k), 3 - k * .06);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        const [bx, by] = dance(0), [px, py] = dance(1);
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(Math.atan2(by - py, bx - px));
+        ctx.scale(1.5 * s.size, 1.5 * s.size);
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        [-1, 1].forEach(side => {
+          ctx.beginPath();
+          ctx.ellipse(-1, side * (6 + Math.sin(t * 40) * 2), 4, 6, side * .5, 0, TAU);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#f6c343';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 9, 5.5, 0, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = '#2a2116';
+        ctx.fillRect(-4, -5, 2.5, 10);
+        ctx.fillRect(1, -5.5, 2.5, 11);
+        circle(8, 0, 3.2);
+        ctx.fill();
+        ctx.restore();
+        pulses.forEach(p => {
+          ctx.lineWidth = 2;
+          for (let k = 0; k < 6; k++) {
+            const a = k * Math.PI / 3 + p.age;
+            ctx.strokeStyle = c(180, .7 * (1 - p.age / 2.5));
+            circle(p.x + Math.cos(a) * p.age * 34, p.y + Math.sin(a) * p.age * 34, 9);
+            ctx.stroke();
+          }
+        });
+      },
+      snake(s, c, t, count, dt) {
+        items.prey.slice(0, count(9)).forEach((p, i) => {
+          const x = ((p.u + Math.cos(s.flow) * t * .008 * p.rate) % 1 + 1) % 1 * (W + 200) - 100 + Math.sin(t * p.rate + p.phase) * 30;
+          const y = p.v * H + Math.cos(t * .7 * p.rate + p.phase) * 28;
+          const beat = 1 + .12 * Math.sin(t * 5 * p.rate + p.phase);
+          const r = p.r * s.size * beat;
+          ctx.globalAlpha = (i % 3 ? .75 : .5) * (s.awake ? 1 : .65) * (s.dark ? 1 : .7);
+          ctx.drawImage(heatSprite(c(0, 0)), x - r, y - r, r * 2, r * 2);
+        });
+        ctx.globalAlpha = 1;
+        const focus = attention();
+        items.snakes.slice(0, Math.min(3, count(2))).forEach((snake, n) => {
+          const [hx, hy] = snake.body[0];
+          if (dt) {
+            const goal = focus && n === 0 ? [pointer.x, pointer.y] :
+              [W * (.5 + .46 * Math.sin(t * .09 + snake.phase)), H * (.5 + .42 * Math.cos(t * .13 + snake.phase * 2))];
+            const want = Math.atan2(goal[1] - hy, goal[0] - hx);
+            snake.a += Math.atan2(Math.sin(want - snake.a), Math.cos(want - snake.a)) * dt * 1.4;
+            const heading = snake.a + Math.sin(t * 5 + snake.phase) * .8;
+            snake.body.unshift([hx + Math.cos(heading) * dt * 70, hy + Math.sin(heading) * dt * 70]);
+            // Keep a fixed body length however fast the frames arrive.
+            let length = 0, end = 1;
+            while (end < snake.body.length && length < 340) {
+              length += Math.hypot(snake.body[end][0] - snake.body[end - 1][0], snake.body[end][1] - snake.body[end - 1][1]);
+              end++;
+            }
+            snake.body.length = end;
+          }
+          snake.body.forEach(([x, y], i) => {
+            const along = i / snake.body.length;
+            ctx.fillStyle = `hsla(${(380 - along * 160) % 360},95%,${s.dark ? 58 : 40}%,${(.18 + (1 - along) * .4) * (s.awake ? 1 : .65)})`;
+            circle(x, y, (3 + (1 - along) * 10) * s.size);
+            ctx.fill();
+          });
+          const [x, y] = snake.body[0];
+          if (Math.sin(t * 7 + n * 2) > .4) {
+            ctx.strokeStyle = c(120, .8);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            const tip = [x + Math.cos(snake.a) * 26, y + Math.sin(snake.a) * 26];
+            ctx.moveTo(x, y);
+            ctx.lineTo(...tip);
+            [-.6, .6].forEach(fork => {
+              ctx.moveTo(...tip);
+              ctx.lineTo(tip[0] + Math.cos(snake.a + fork) * 7, tip[1] + Math.sin(snake.a + fork) * 7);
+            });
+            ctx.stroke();
+          }
+        });
+        pulses.forEach(p => glow(p.x, p.y, 40 + p.age * 80, c(75, .7 * (1 - p.age / 2.5), 12), c(0, 0)));
+      },
+      bat(s, c, t, count) {
+        const bats = items.bats.slice(0, 2).map((b, i) => [
+          W * (.5 + .42 * Math.sin(t * .17 * b.rate + b.phase)),
+          H * (.5 + .38 * Math.sin(t * .29 * b.rate + i * 2))
+        ]);
+        const reach = Math.hypot(W, H) * .6;
+        const rings = bats.map(([x, y], i) => ({ x, y, r: (t * .34 + i * .5) % 1 * reach, strength: 1 - (t * .34 + i * .5) % 1 }));
+        pulses.forEach(p => rings.push({ x: p.x, y: p.y, r: p.age * reach * .45, strength: 1 - p.age / 2.5 }));
+        const focus = attention();
+        if (focus) rings.push({ x: pointer.x, y: pointer.y, r: (t * 1.1) % 1 * 240, strength: focus * (1 - (t * 1.1) % 1) });
+        ctx.lineWidth = 1.5;
+        rings.forEach(ring => {
+          for (let k = 0; k < 3; k++) {
+            ctx.strokeStyle = c(k * 18, .55 * ring.strength / (k + 1));
+            circle(ring.x, ring.y, ring.r - k * 16);
+            ctx.stroke();
+          }
+        });
+        items.dots.slice(0, count(230)).forEach(d => {
+          // Stalactites above, stalagmites below, moths between.
+          const cave = d.v < .36 ? Math.pow(d.v / .36, 2) * .3 : d.v > .64 ? 1 - Math.pow((1 - d.v) / .36, 2) * .3 : null;
+          const x = d.u * W + (cave === null ? Math.sin(t * d.rate + d.phase) * 24 : 0);
+          const y = cave === null ? d.v * H + Math.cos(t * 1.7 * d.rate + d.phase) * 16 : cave * H;
+          let echo = 0;
+          rings.forEach(ring => {
+            const gap = ring.r - Math.hypot(x - ring.x, y - ring.y);
+            if (gap > -10) echo = Math.max(echo, ring.strength * Math.exp(-Math.max(0, gap) / 110));
+          });
+          ctx.fillStyle = c(cave === null ? 140 : 0, .14 + echo * .85, echo * 18);
+          circle(x, y, (1.8 + echo * 4) * s.size);
+          ctx.fill();
+          if (cave !== null && echo > .12) {
+            ctx.strokeStyle = c(0, echo * .4);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, d.v < .5 ? 0 : H);
+            ctx.stroke();
+          }
+        });
+        bats.forEach(([x, y], i) => {
+          const flap = Math.sin(t * 13 + i * 2) * 9;
+          const k = 1.3 * s.size;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(k, k);
+          ctx.fillStyle = c(20, .8);
+          ctx.beginPath();
+          ctx.moveTo(0, -3);
+          ctx.quadraticCurveTo(10, -10 - flap, 24, -flap);
+          ctx.quadraticCurveTo(15, 0, 13, 5);
+          ctx.quadraticCurveTo(9, 1, 3, 5);
+          ctx.lineTo(0, 7);
+          ctx.lineTo(-3, 5);
+          ctx.quadraticCurveTo(-9, 1, -13, 5);
+          ctx.quadraticCurveTo(-15, 0, -24, -flap);
+          ctx.quadraticCurveTo(-10, -10 - flap, 0, -3);
+          ctx.fill();
+          ctx.restore();
+        });
+      },
+      octopus(s, c, t, count) {
+        const focus = attention();
+        items.spots.slice(0, count(60)).forEach(spot => {
+          const bloom = Math.max(0, Math.sin(t * .8 * spot.rate + spot.u * 9 + spot.v * 6 + s.flow));
+          const r = spot.r * s.size * (.4 + bloom * 1.6);
+          ctx.fillStyle = c(spot.phase * 16, .12 + bloom * .22);
+          circle(spot.u * W, spot.v * H, r);
+          ctx.fill();
+        });
+        items.arms.forEach((arm, n) => {
+          let x = arm.u * W, y = H + 20;
+          let a = -Math.PI / 2 + (arm.u - .5) * .9;
+          const reach = H * arm.length * s.growth * (s.display === 'compact' ? .8 : 1);
+          const joints = 44, step = reach / joints;
+          for (let i = 0; i < joints; i++) {
+            const k = i / joints;
+            a += Math.sin(t * .9 + arm.phase - i * .2) * .085 + Math.cos(s.flow) * .006 + k * k * .12 * (n % 2 ? 1 : -1);
+            if (focus) {
+              const want = Math.atan2(pointer.y - y, pointer.x - x);
+              a += Math.atan2(Math.sin(want - a), Math.cos(want - a)) * .09 * k * focus;
+            }
+            x += Math.cos(a) * step;
+            y += Math.sin(a) * step;
+            const r = (1 - k) * 17 * s.size + 2;
+            ctx.fillStyle = c(n * 13 - 40 + k * 90, .2 + .16 * k);
+            circle(x, y, r);
+            ctx.fill();
+            if (i % 3 === 0) {
+              ctx.fillStyle = c(160, .45, 14);
+              circle(x + Math.sin(a) * r * .55, y - Math.cos(a) * r * .55, r * .22);
+              ctx.fill();
+            }
+          }
+        });
+        pulses.forEach(p => {
+          for (let k = 0; k < 14; k++) {
+            const a = k * 2.4, d = p.age * (24 + k * 6);
+            glow(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, 18 + p.age * 22, c(k * 9 - 60, .55 * (1 - p.age / 2.5)), c(0, 0));
+          }
+        });
+      },
+      tick(s, c, t, count) {
+        const focus = attention();
+        // Warmth: a host wanders past.
+        const x = W * (.5 + .4 * Math.sin(t * .07 + s.flow)), y = H * (.62 + .08 * Math.sin(t * .4));
+        // Heat stays orange on every system.
+        const ember = alpha => `hsla(28,95%,${s.dark ? 60 : 45}%,${alpha * (s.awake ? 1 : .65)})`;
+        glow(x, y, 250 * s.size * (1 + .05 * Math.sin(t * 7)), ember(.5), ember(0));
+        // Scent: butyric acid drifting off it.
+        items.scent.slice(0, count(90)).forEach((p, i) => {
+          const age = (t * .09 * p.rate + p.u) % 1;
+          const px = x + Math.cos(s.flow) * age * 340 + Math.sin(p.phase + t + i) * 60 * age + (p.v - .5) * 90;
+          const py = y - age * H * .55 + Math.cos(p.phase + t * .7) * 30 * age;
+          ctx.fillStyle = c(60, .6 * Math.sin(age * Math.PI));
+          circle(px, py, (2 + age * 4) * s.size);
+          ctx.fill();
+        });
+        // Touch: the fur below bends to whatever brushes it.
+        ctx.lineCap = 'round';
+        items.hairs.slice(0, count(70)).forEach(h => {
+          const bx = h.u * W, length = (60 + h.v * 150) * s.growth;
+          const brush = focus * clamp(1 - Math.abs(bx - pointer.x) / 160, 0, 1) * (pointer.y > H * .55 ? 1 : .3);
+          const warm = clamp(1 - Math.abs(bx - x) / 260, 0, 1);
+          const bend = Math.sin(t * h.rate + h.phase) * 18 + brush * (bx < pointer.x ? -90 : 90);
+          ctx.strokeStyle = warm > .25 ? ember(.24 + warm * .4 + brush * .3) : c(0, .24 + brush * .3);
+          ctx.lineWidth = 1.5 + h.v * 2;
+          ctx.beginPath();
+          ctx.moveTo(bx, H + 4);
+          ctx.quadraticCurveTo(bx + bend * .2, H - length * .65, bx + bend, H - length);
+          ctx.stroke();
+        });
+        pulses.forEach(p => {
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = ember(.9 * (1 - p.age / 2.5));
+          circle(p.x, p.y, p.age * 90);
+          ctx.stroke();
+        });
+      }
+    };
+
+    function draw(s, dt, full = false) {
+      const width = innerWidth, height = innerHeight;
+      // The art is soft, so large screens are drawn smaller and scaled up to stay light.
+      const dpr = full ? devicePixelRatio || 1 :
+        Math.min(1.5, devicePixelRatio || 1, Math.sqrt(MAX_PIXELS / (width * height)));
+      if (width !== W || height !== H || canvas.width !== Math.round(width * dpr)) {
+        W = width; H = height;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      const key = `${s.creature} ${W} ${H}`;
+      if (key !== itemsKey) { items = seed(s); itemsKey = key; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'butt';
+      WORLDS[s.creature](s, paint(s), clock, n => Math.round(n * s.area * s.growth), dt);
+    }
+
+    function step(now) {
+      frame = requestAnimationFrame(step);
+      // Resting moves so slowly that half the frames are enough.
+      if (now - last < (document.body.classList.contains('on') ? 40 : 80)) return;
+      const elapsed = Math.min(.1, (now - last) / 1000);
+      last = now;
+      const s = signals();
+      const dt = elapsed * s.tempo;
+      clock += dt;
+      pulses = pulses.filter(p => (p.age += elapsed) < 2.5);
+      draw(s, dt);
+    }
+
+    function renderLore(s) {
+      if (!lore.open) return;
+      const creature = CREATURES[s.creature];
+      const offset = `UTC${s.offset < 0 ? '−' : '+'}${Math.abs(s.offset)}`;
+      const region = !approximateLocation ? 'not shared' : s.latitude < 25 ? 'near the equator' : s.latitude < 60 ? 'temperate' : 'polar';
+      const rows = [
+        ['Browser', s.env.browser, `gives you the senses of ${CREATURES[creatureFor(s.env.browser)].name}`],
+        ['System', s.env.os, `tints the world ${OS_HUE_NAME[s.env.os]}`],
+        ['Clock', s.now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), s.creature === 'bee' ? 'lights the sky and aims the waggle dance' : 'lights the sky'],
+        ['Day', s.now.toLocaleDateString([], { weekday: 'long' }), `sets the pace at ${DAY_TEMPO[s.now.getDay()]}×`],
+        ['Time zone', `${s.env.zone || 'unknown'} (${offset})`, 'steers the currents'],
+        ['Place', region, 'shifts the colours'],
+        ['Window', `${innerWidth} × ${innerHeight}`, 'decides how many things live here'],
+        ['Display', s.display, 'sets how large they loom'],
+        ['Attention', 'your pointer', 'stirs the creature’s senses; tap empty space to disturb it'],
+        ['Wakefulness', s.awake ? 'awake' : 'resting', s.awake ? 'quickens and brightens the world' : 'slows it to a dream'],
+        ['Time here', `${Math.floor(sessionMs / 60000)} min awake`, 'the world grows as you stay (up to 20 minutes)']
+      ];
+      const key = JSON.stringify([rows, s.creature]);
+      if (key === loreKey) return;
+      loreKey = key;
+      document.getElementById('lore-creature').textContent =
+        `${borrowedCreature ? 'You are borrowing the eyes of' : 'You see as'} ${creature.name}. ${creature.senses}`;
+      document.getElementById('lore-signals').replaceChildren(...rows.flatMap(([label, value, effect]) => {
+        const term = document.createElement('dt'), detail = document.createElement('dd');
+        term.textContent = `${label}: ${value}`;
+        detail.textContent = effect;
+        return [term, detail];
+      }));
+      lore.querySelectorAll('[data-creature]').forEach(button => {
+        button.setAttribute('aria-pressed', String((button.dataset.creature || null) === borrowedCreature));
+      });
+    }
+
+    function sync() {
+      const shown = visible();
+      const animate = shown && document.body.dataset.motion === 'gentle';
+      if (!animate) {
+        cancelAnimationFrame(frame);
+        frame = null;
+        pulses = [];
+      }
+      if (!shown) return;
+      const s = signals();
+      renderLore(s);
+      if (animate) {
+        if (frame === null) { last = performance.now(); frame = requestAnimationFrame(step); }
+        if (!itemsKey) draw(s, 0);
+      } else {
+        clock = 7;
+        draw(s, 0);
+      }
+    }
+
+    eye.addEventListener('click', () => {
+      lore.showModal();
+      loreKey = '';
+      renderLore(signals());
+      eye.setAttribute('aria-expanded', 'true');
+    });
+    document.getElementById('close-lore').addEventListener('click', () => lore.close());
+    lore.addEventListener('close', () => {
+      eye.setAttribute('aria-expanded', 'false');
+      eye.focus();
+    });
+    lore.addEventListener('click', event => {
+      const choice = event.target.closest?.('[data-creature]');
+      if (choice) {
+        borrowedCreature = choice.dataset.creature || null;
+        sync();
+      } else if (event.target === lore) {
+        const bounds = lore.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) lore.close();
+      }
+    });
+    addEventListener('pointermove', event => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.at = performance.now();
+    }, { passive: true });
+    addEventListener('resize', () => sync());
+    document.addEventListener('click', event => {
+      if (frame === null || event.button !== 0 || event.detail === 0 || !(event.target instanceof Element) ||
+          event.target.closest(NOT_EMPTY_SPACE)) return;
+      pulses.push({ x: event.clientX, y: event.clientY, age: 0 });
+      if (pulses.length > 6) pulses.shift();
+    });
+    // A saved wallpaper is drawn once at the display's full density.
+    const redraw = full => { if (visible()) draw(signals(), 0, full); };
+    return { sync, redraw };
+  })();
   function renderLocationControls() {
     locationButton.disabled = locationPending;
     locationButton.setAttribute('aria-busy', String(locationPending));
@@ -1147,8 +1699,8 @@
     [24, '#182335', '#25354a', '#35445d']
   ];
   const UMWELT = [
-    [0, '#162d36', '#2b4246', '#354d4d'],
-    [5, '#162d36', '#2b4246', '#354d4d'],
+    [0, '#070b18', '#10162b', '#1c2342'],
+    [5, '#070b18', '#10162b', '#1c2342'],
     [5.5, '#726d63', '#726d63', '#726d63'],
     [6, '#cdbb9c', '#cdbb9c', '#cdbb9c'],
     [7, '#e0d4bc', '#e8dbc4', '#f2e7d2'],
@@ -1156,9 +1708,9 @@
     [16, '#c5d2c6', '#d8e0cf', '#e2e8d8'],
     [18, '#aaa68e', '#aaa68e', '#aaa68e'],
     [18.5, '#7e8170', '#7e8170', '#7e8170'],
-    [19, '#4b5d60', '#4b5d60', '#4b5d60'],
-    [20.5, '#162d36', '#2b4246', '#354d4d'],
-    [24, '#162d36', '#2b4246', '#354d4d']
+    [19, '#2a3050', '#2a3050', '#2a3050'],
+    [20.5, '#070b18', '#10162b', '#1c2342'],
+    [24, '#070b18', '#10162b', '#1c2342']
   ];
   const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const luminance = color => color.map(v => v / 255)
@@ -1175,7 +1727,6 @@
     const alto = theme === 'alto', umwelt = theme === 'umwelt';
     const palette = alto ? ALTO : umwelt ? UMWELT : HOURS;
     const tint = umwelt ? BROWSER_TINT[currentEnvironment().browser] : [0, 0, 0];
-    if (umwelt) renderEnvironment();
     const h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600 + now.getMilliseconds() / 36e5;
     const i = palette.findIndex((p, k) => h < palette[k + 1][0]);
     const a = palette[i], b = palette[i + 1], t = smooth((h - a[0]) / (b[0] - a[0]));
@@ -1403,7 +1954,7 @@
     }
   });
   function wallpaperSnapshot() {
-    const excluded = 'header, footer, #toggle, #status, #timer, #notice, #sky-preview, #save-wallpaper, noscript, script, animate, animateTransform';
+    const excluded = 'header, footer, #toggle, #status, #timer, #notice, #sky-preview, #save-wallpaper, #umwelt-eye, noscript, script, animate, animateTransform';
     const localStyle = value => value.replace(/url\(["']?[^)"']*#([^)"']+)["']?\)/g, 'url(#$1)');
     function readStyle(source, pseudo) {
       source.getBoundingClientRect();
@@ -1436,7 +1987,10 @@
       }
     }
     function copyScene(source) {
-      const clone = source.cloneNode(false);
+      // Cloning a canvas drops its pixels, so carry them across as an image.
+      const painted = source.localName === 'canvas' && source.width > 0;
+      const clone = painted ? document.createElement('img') : source.cloneNode(false);
+      if (painted) clone.src = source.toDataURL();
       const style = styles.get(source);
       freezeStyle(clone, style.self);
       // Keep the occupied layout, but never serialize interface text or controls.
@@ -1491,7 +2045,13 @@
     wallpaperStatus.textContent = 'Preparing your wallpaper...';
     try {
       await new Promise(resolve => requestAnimationFrame(resolve));
-      const snapshot = wallpaperSnapshot();
+      sense.redraw(true);
+      let snapshot;
+      try {
+        snapshot = wallpaperSnapshot();
+      } finally {
+        sense.redraw(false);
+      }
       const theme = document.documentElement.dataset.theme;
       const image = new Image();
       image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(snapshot.svg)}`;
@@ -1603,10 +2163,11 @@
     touchRipples.forEach((timeout, ripple) => removeTouchRipple(ripple));
     removeTouchKoi();
   }
+  const NOT_EMPTY_SPACE = 'button, a, input, textarea, select, label, summary, details, dialog, form, [role="button"], [role="link"], [contenteditable], #manual-copy, .controls';
   document.addEventListener('click', event => {
     if (document.documentElement.dataset.theme !== 'pond' || document.hidden || document.body.dataset.showScenery === 'false' ||
         event.button !== 0 || event.detail === 0 || !(event.target instanceof Element) ||
-        event.target.closest('button, a, input, textarea, select, label, summary, details, dialog, form, [role="button"], [role="link"], [contenteditable], #manual-copy, .controls')) return;
+        event.target.closest(NOT_EMPTY_SPACE)) return;
     if (touchRipples.size >= 8) removeTouchRipple(touchRipples.keys().next().value);
     const ripple = document.createElement('span');
     ripple.className = 'touch-ripple';
