@@ -30,13 +30,14 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Unsupported Screen Wake Lock environments receive an explicit error. The unverified video fallback has been removed rather than claiming playback guarantees protection.
 - Browser visibility, permissions, power conditions and organization policies can affect wake-lock behavior. No policy override is guaranteed.
 - Display local current time and date, acquired session time, and locally stored daily and weekly usage totals. Split acquired intervals at local midnight and save periodically; storage failures do not prevent stopping.
-- Preserve selectable pond, zen, moon, hours and alto themes and remember the selection locally.
-- Open a floating settings popup through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon, an hourglass for hours and a dune for alto. Place the PowerShell keep-alive script copy action and manual-copy fallback inside settings. Keep keyboard focus inside while open; Close, Escape or clicking outside dismisses it and returns focus to the object.
+- Preserve selectable pond, zen, moon, hours, alto, sea, quixote and umwelt themes and remember the selection locally.
+- Open a floating settings popup through theme-specific objects: a rock for pond, a singing bowl for zen, a star for moon, an hourglass for hours a dune for alto, a seashell for sea, a windmill for quixote and a lens for umwelt. Place the PowerShell keep-alive script copy action and manual-copy fallback inside settings. Keep keyboard focus inside while open; Close, Escape or clicking outside dismisses it and returns focus to the object.
 - Give the copied script playful, theme-specific console messages.
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
 - Provide remembered settings to hide help text, session counter, usage totals, date and scenery/effects independently. Keep essential controls and error messages available; hiding counters must not stop tracking.
-- Show the app version in About Stillwake within settings. The current version is 1.1.0, maintained in `index.html`.
+- Show the app version in About Stillwake within settings. The current version is 1.5.0, maintained in `index.html`.
+- Provide an accessible Save wallpaper camera icon in the top-right corner: locally export a PNG at the current viewport size and display pixel density, preserving the scene's current colors, visible artwork and animation poses, but excluding all text, dates, clocks, controls and the popup. Respect hidden scenery, require no capture permission or upload, and report export failures visibly without changing wake-lock or display settings.
 
 ## Brand Commitments
 
@@ -44,7 +45,7 @@ Confirmed: calm, zen-like, playful in small details, and not distracting. Preser
 
 Confirmed: pond is still at rest and has continuous, subtle, organic ripples while awake when motion is enabled. Retain the previous zen design as an alternative theme.
 
-Clicking or tapping non-control areas in pond adds a short-lived ripple at that location, including at rest. Stillness uses brief static feedback instead of expansion. Effects are bounded and cleared on theme changes or when the page is hidden.
+Clicking or tapping non-control areas in pond adds a short-lived ripple and a small koi at that location, including at rest. The fish drifts gently for seven seconds. Each new tap replaces the previous fish and any passing koi to prevent collisions; automatic visits wait while a tap koi is visible. Stillness uses a brief static ring and fish instead of motion. Effects are bounded, respect hidden scenery, and are cleared on theme changes or when the page is hidden.
 
 Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
 
@@ -52,9 +53,9 @@ Hours theme: colors follow the local time of day, and its settings object is an 
 
 Morning transitions from soft amber at sunrise into honey-gold light, then eases into the established blue daytime sky by 9 AM. Keep the warmth gentle rather than bright or distracting.
 
-Hours and Alto preview easter egg: clicking the sun or moon plays a full 24 hours in 48 seconds, then returns to real time. Clicking again or changing theme ends it early. Session time and stats stay on real time.
+Hours, Alto and Umwelt preview easter egg: clicking the sun or moon plays a full 24 hours in 48 seconds, then returns to real time. Clicking again or changing theme ends it early. Session time and stats stay on real time.
 
-Passing wildlife: while awake with motion enabled, faint koi glide through pond and small flocks of birds cross the hours sky during the day at random intervals. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
+Passing wildlife: while awake with motion enabled, smaller koi vary in size (32–54px), muted colors and markings. Allow only one koi at a time to prevent collisions; choose lanes with clearance from text and controls, and skip visits when space is too tight. Use continuous headings, slow tail strokes, and smooth fading. Wait 18–32 seconds before the first wildlife visit, then 75–110 seconds between koi visits and 80–140 seconds between bird flocks. Small flocks cross the hours sky only during the day. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
 
 Hours colors ease continuously between palette stops with second-level precision, including during the preview. Hills fade through neutral when the readable text color changes, avoiding a sudden change in the landscape.
 
@@ -63,6 +64,12 @@ Hours text prefers warm charcoal or ivory when normal-text contrast is at least 
 Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.
 
 Alto is an original desert theme inspired by the atmosphere of Alto's Odyssey, not a reproduction of its artwork. Layer asymmetric wind-cut dunes, unequal crests, steep slip faces and distant sandstone silhouettes below an open sky. Follow local time through golden sunrise, dusty blue and sand daylight, warm sunset, plum dusk and indigo night. A small sand surfer is an acquired-state cue: it follows the foreground ridge slowly while a wake lock is held and motion is enabled, freezes in place in Stillness, and disappears at rest or when scenery is hidden. Pause its motion on hidden pages. Omit the surfer on windows at most 740px high so it cannot cross the help text or counters; keep the awake button's acquired-state feedback. Faint stars may twinkle at night while awake with motion enabled. The dune-shaped settings button provides the same controls, About and a desert-themed PowerShell copy action. Hiding scenery removes the landscape without stopping time or tracking. Include dune colors in the readable-ink calculation; dune depth recedes through twilight.
+
+Sea uses a restrained seaglass palette and three seamless water layers. A calm ripple moves at rest when motion is enabled; an acquired wake lock smoothly increases the swell over six seconds. Stillness, hidden pages, other themes and hidden scenery pause the waves. Keep the wake-lock controls independent of the animation.
+
+Quixote is an open, sunlit plain with a small original windmill in the distance. Its four lattice sails rotate around their fixed hub only while a wake lock is held, motion is enabled and scenery is visible. Resting and Stillness pause the sails in place; hidden pages and other themes also pause them. Keep the windmill away from the central controls.
+
+Umwelt is an abstract environment-responsive scene, not a map or weather report. Local time shapes its sky, browser family gently tints it, OS varies its contours, display type changes scale, and time zone or optional coarse location shapes the horizon. Show these inputs in Settings. Read only broad browser/OS/display hints, not hardware identifiers, model details or fingerprinting APIs. Never use IP lookup, external APIs or automatic location prompts. Request location only from the explicit Settings button; round latitude to 5-degree and longitude to 15-degree buckets immediately and retain only these in memory for the tab. Never save or send environment/location details. Provide cancel, forget, denial, invalid-location and unavailable-browser states. Ignore late responses after cancellation or theme change; reload clears location. Stillness and hidden scenery pause contour motion independently of the wake lock. Keep contrast-aware ink and the sky preview.
 
 The confirmed product name is Stillwake: "still awake," with the calm feeling of stillness.
 
