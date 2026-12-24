@@ -56,10 +56,12 @@ The script requires FullLanguage mode and permitted `WScript.Shell` COM automati
 
 ## Project files
 
-- `index.html`: page markup and SVG artwork.
-- `styles.css`: all styles.
-- `app.js`: all behaviour. Scripts stay out of the HTML so the page can run under a Chrome extension's content security policy.
-- `favicon.svg`: tab icon. Keep it with the three files above.
+- `index.html`: the shared page, plus one stylesheet and script tag per file.
+- `app.js`: the wake lock, timer, settings, wallpaper export and theme switching. Scripts stay out of the HTML so the page can run under a Chrome extension's content security policy.
+- `styles.css` and `states.css`: shared page styles, and the rules that override every theme.
+- `themes/`: one script and stylesheet per theme. See [Adding a theme](docs/adding-a-theme.md).
+- `shared/`: the time-of-day sky and passing wildlife, used by several themes.
+- `favicon.svg`: tab icon. Keep it with the files above.
 - `docs/`: field notes for each theme.
 - `AGENTS.md`: theme performance rules.
 - `PRODUCT.md`: product purpose, requirements and open decisions.

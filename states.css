@@ -1,0 +1,24 @@
+/* Rules that must win over any theme: Stillness, hidden pages, small screens and hidden elements.
+   Loaded last. */
+body[data-motion="still"] .orb i { animation: none; will-change: auto; }
+body.hidden-page .orb i { animation-play-state: paused; will-change: auto; }
+body[data-motion="still"] *, body[data-motion="still"] *::after, body[data-motion="still"]::before { transition: none; }
+body[data-motion="still"] #pebble.plink::after { animation: none; }
+@media (max-width: 420px) { .controls { padding-inline-start: 0; justify-content: start; gap: 0; } #status { margin-top: 20px; } }
+@media (max-width: 600px) {
+  .controls { grid-column: 1 / -1; grid-row: 2; padding: 0; flex-direction: column; gap: 0; }
+  .themes button { padding-inline: 8px; }
+  #motion { align-self: stretch; margin-inline: 64px; }
+  #pebble { grid-column: 2; grid-row: 2; align-self: end; }
+}
+@media (max-height: 540px) { header { padding-block: 0 8px; } #clock { font-size: 36px; } main { padding-block: 12px; } .orb { width: 200px; height: 200px; } #toggle { inset: 42px; } #status { margin-top: 16px; } }
+body[data-show-help="false"] #status:not(.is-error) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; min-height: 0;
+}
+body[data-show-timer="false"] #timer, body[data-show-stats="false"] #stats,
+body[data-show-date="false"] #date { display: none; }
+/* Themes mark their scenery with class="scene". */
+body[data-show-scenery="false"]::after { display: none; }
+body[data-show-scenery="false"] :is(.scene, .orb i, #wildlife, #hours-stars, #sky-preview) { display: none !important; }
+@media (forced-colors: active) { #pebble { border: 1px solid ButtonText; border-radius: 6px; } #toggle { border: 1px solid ButtonText; } }

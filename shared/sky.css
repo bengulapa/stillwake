@@ -1,0 +1,31 @@
+/* Time-based skies share palette, contrast and sun-position variables.
+   html[data-sky] is set for any theme with a `sky`, html[data-stars] for any with `stars`. */
+html[data-sky] body {
+  --ink: var(--h-ink, #fff); --muted: var(--ink); --accent: var(--ink); --bg2: var(--h-bg2, #01015e);
+  color-scheme: var(--h-scheme, dark);
+  background: linear-gradient(180deg, var(--h-bg1, #000), var(--h-bg2, #01015e)) fixed;
+}
+html[data-sky] body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
+html[data-sky] body.on { --accent: var(--ink); }
+html[data-sky] #toggle { background: var(--h-control); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+html[data-sky] #toggle:hover,
+html[data-sky] body.on #toggle { background: var(--h-control); }
+/* Sits exactly over the sun or moon drawn by the theme's body::after. */
+#sky-preview {
+  display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
+  width: 68px; height: 68px; margin: -34px 0 0 -34px; padding: 0;
+  background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+html[data-sky] #sky-preview { display: block; }
+#sky-preview:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+/* A quiet night sky. */
+#hours-stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; }
+html[data-stars] body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars { opacity: var(--h-stars, 0); }
+.sky-star {
+  position: absolute; width: var(--size); height: var(--size); border-radius: 50%;
+  background: #f4eddb; opacity: .2; animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+  animation-play-state: paused;
+}
+html[data-stars] body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars.night .sky-star { animation-play-state: running; }
+@keyframes twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .48; } }

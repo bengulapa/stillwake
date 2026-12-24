@@ -1,0 +1,15 @@
+html[data-theme="hours"] #wildlife { opacity: var(--h-birds, 1); }
+html[data-theme="hours"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow, #161672) 0 34px, transparent 36px),
+    radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow, #161672), transparent 220px),
+    radial-gradient(ellipse 75% 20% at 12% 103%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%),
+    radial-gradient(ellipse 85% 26% at 90% 106%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%),
+    radial-gradient(ellipse 110% 34% at 45% 112%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%);
+}
+html[data-theme="hours"] #pebble .art-hours { display: block; }
+html[data-theme="hours"] #pebble.plink::after { display: none; }
+html[data-theme="hours"] #pebble.plink .art-hours { animation: turn 1s ease-in-out; }
+@keyframes turn { from { transform: rotate(0); } to { transform: rotate(180deg); } }
+html[data-theme="hours"] body[data-motion="still"] #pebble.plink .art-hours { animation: none; }

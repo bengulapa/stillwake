@@ -1,0 +1,33 @@
+html[data-theme="umwelt"] .orb i { display: none; }
+html[data-theme="umwelt"] #pebble .art-umwelt { display: block; }
+html[data-theme="umwelt"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow) 0 26px, transparent 28px);
+}
+/* The field is quietest behind the clock and circle so they stay readable. */
+#umwelt-field {
+  display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0,0,0,.22) 35%, #000 100%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(0,0,0,.22) 35%, #000 100%);
+}
+html[data-theme="umwelt"] #umwelt-field { display: block; }
+html[data-theme="umwelt"] footer { text-shadow: 0 0 4px var(--h-bg1), 0 0 10px var(--h-bg1); }
+/* The easter egg: a half-hidden eye that opens the story of this world. */
+#umwelt-eye {
+  display: none; position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left));
+  z-index: 2; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: var(--ink);
+  cursor: pointer; opacity: .35; transition: opacity .3s;
+}
+html[data-theme="umwelt"] #umwelt-eye { display: block; }
+#umwelt-eye svg { width: 24px; height: 24px; display: block; overflow: visible; }
+#umwelt-eye:is(:hover, :focus-visible) { opacity: 1; }
+#umwelt-eye:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+body[data-motion="gentle"] #umwelt-eye svg { animation: blink 9s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.environment-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#umwelt-lore a { color: inherit; }
+#lore-creature { font-style: italic; }
+#lore-eyes button[aria-pressed="true"] { background: var(--ink); color: var(--bg2); }
+#lore-signals { margin: 16px 0; font-size: 13px; line-height: 1.45; }
+#lore-signals dt { margin-top: 10px; font-size: 14px; }
+#lore-signals dd { margin: 0; font-style: italic; }
