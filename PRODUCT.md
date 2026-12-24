@@ -48,6 +48,14 @@ Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An
 
 Hours theme: colors follow the local time of day, and its copy object is an hourglass that turns over when clicked. The user rejected an earlier chat-bubble design.
 
+Morning transitions from soft amber at sunrise into honey-gold light, then eases into the established blue daytime sky by 9 AM. Keep the warmth gentle rather than bright or distracting.
+
+Hours preview easter egg: clicking the sun or moon in hours plays a full 24 hours in 48 seconds, then returns to real time. Clicking again or changing theme ends it early. Session time and stats stay on real time.
+
+Passing wildlife: while awake with motion enabled, faint koi glide through pond and small flocks of birds cross the hours sky during the day at random intervals. At night, a sparse field of softly twinkling stars replaces the birds, fading in between 7 and 8 PM and out between 5 and 6 AM. They stay low-contrast, behind text and controls, and are absent at rest, in stillness and on hidden pages.
+
+Hours colors ease continuously between palette stops with second-level precision, including during the preview. Hills fade through neutral when the readable text color changes, avoiding a sudden change in the landscape.
+
 Decorative motion is independently controllable and remembered locally. By default, respect the system's reduced-motion preference; an explicit opt-in enables gentle motion. A static ring and the actual acquired-state color change preserve feedback without animation.
 
 The confirmed product name is Stillwake: "still awake," with the calm feeling of stillness.

@@ -128,6 +128,23 @@
     from { transform: translate(-50%, -50%) scale(.3); opacity: .5; }
     to { transform: translate(-50%, -50%) scale(3); opacity: 0; }
   }
+  /* Passing visitors and a quiet night sky. */
+  #wildlife { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  #hours-stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; }
+  html[data-theme="hours"] body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars { opacity: var(--h-stars, 0); }
+  html[data-theme="hours"] #wildlife { opacity: var(--h-birds, 1); }
+  .sky-star {
+    position: absolute; width: var(--size); height: var(--size); border-radius: 50%;
+    background: #f4eddb; opacity: .2; animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+    animation-play-state: paused;
+  }
+  html[data-theme="hours"] body.on[data-motion="gentle"]:not(.hidden-page) #hours-stars.night .sky-star { animation-play-state: running; }
+  @keyframes twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .48; } }
+  .koi, .bird { position: absolute; left: 0; top: 0; overflow: visible; }
+  .koi { width: 84px; height: 36px; margin: -18px 0 0 -42px; }
+  .koi .tail { transform-origin: 24px 18px; animation: swish 1.6s ease-in-out infinite alternate; }
+  @keyframes swish { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+  .bird { height: auto; fill: var(--ink); }
   html[data-theme="pond"] #toggle {
     background: rgba(160,205,210,.05); border: 1px solid rgba(160,205,210,.18);
   }
@@ -166,15 +183,15 @@
   html[data-theme="moon"] #pebble .art-moon { display: block; }
   /* Hours: palette follows the local time; the script sets the --h-* variables. */
   html[data-theme="hours"] body {
-    --ink: var(--h-ink, #fff); --muted: var(--ink); --accent: var(--ink); --bg2: var(--h-bg2, #171a30);
-    background: linear-gradient(180deg, var(--h-bg1, #252a4a), var(--h-bg2, #171a30)) fixed;
+    --ink: var(--h-ink, #fff); --muted: var(--ink); --accent: var(--ink); --bg2: var(--h-bg2, #01015e);
+    background: linear-gradient(180deg, var(--h-bg1, #000), var(--h-bg2, #01015e)) fixed;
   }
-  html[data-theme="hours"] body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #3b4272), transparent 70%); }
+  html[data-theme="hours"] body::before { background: radial-gradient(ellipse at 50% 45%, var(--h-glow, #161672), transparent 70%); }
   html[data-theme="hours"] body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background:
-      radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow, #3b4272) 0 34px, transparent 36px),
-      radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow, #3b4272), transparent 220px),
+      radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow, #161672) 0 34px, transparent 36px),
+      radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--h-glow, #161672), transparent 220px),
       radial-gradient(ellipse 75% 20% at 12% 103%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%),
       radial-gradient(ellipse 85% 26% at 90% 106%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%),
       radial-gradient(ellipse 110% 34% at 45% 112%, var(--h-shade, rgba(0,0,0,.16)) 98%, transparent 100%);
@@ -186,6 +203,14 @@
   html[data-theme="hours"] #pebble .art-hours { display: block; }
   html[data-theme="hours"] #pebble.plink::after { display: none; }
   #pebble .art-hours { display: none; }
+  /* Sits exactly over the sun or moon drawn by body::after. */
+  #sky-preview {
+    display: none; position: fixed; left: var(--h-sun-x, 50%); top: var(--h-sun-y, 20%); z-index: 2;
+    width: 68px; height: 68px; margin: -34px 0 0 -34px; padding: 0;
+    background: none; border: 0; border-radius: 50%; cursor: pointer;
+  }
+  html[data-theme="hours"] #sky-preview { display: block; }
+  #sky-preview:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
   html[data-theme="hours"] #pebble.plink .art-hours { animation: turn 1s ease-in-out; }
   @keyframes turn { from { transform: rotate(0); } to { transform: rotate(180deg); } }
   body[data-motion="still"] .orb i, html[data-theme="pond"] body[data-motion="still"] .orb b {
@@ -203,6 +228,9 @@
 </head>
 <body>
 <div id="touch-ripples" aria-hidden="true"></div>
+<div id="wildlife" aria-hidden="true"></div>
+<div id="hours-stars" aria-hidden="true"></div>
+<button type="button" id="sky-preview" aria-label="Preview a full day of hours" aria-pressed="false"></button>
 <header>
   <div id="clock">--:--</div>
   <div id="date"></div>
@@ -399,7 +427,116 @@
       pending ? 'Asking the browser to stay awake. Tap to cancel.' :
       requested ? 'Wake lock paused or released. Return to this tab or tap to retry.' :
       'Tap to keep the screen awake');
+    syncWildlife();
     update();
+  }
+
+  const wildlife = document.getElementById('wildlife');
+  const stars = document.getElementById('hours-stars');
+  const random = (min, max) => min + Math.random() * (max - min);
+  let wildlifeTheme = null, wildlifeTimer = null;
+
+  // Moves an element along a gentle wave from one side of the window to the other.
+  function cross(el, { y, wave, duration, delay = 0, heading, leftward = Math.random() < .5 }) {
+    const width = innerWidth + 240;
+    const phase = random(0, Math.PI * 2);
+    const at = t => [(leftward ? 1 - t : t) * width - 120, y + Math.sin(phase + t * Math.PI * 2) * wave];
+    const frames = Array.from({ length: 25 }, (_, i) => {
+      const [x, top] = at(i / 24);
+      const [nextX, nextTop] = at(i / 24 + .01);
+      const angle = heading ? Math.atan2(nextTop - top, nextX - x) : 0;
+      return { transform: `translate(${x}px, ${top}px) rotate(${angle}rad)` };
+    });
+    wildlife.append(el);
+    el.animate(frames, { duration, delay, fill: 'both' }).onfinish = () => el.remove();
+  }
+
+  function creature(className, viewBox, markup) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.setAttribute('class', className);
+    el.setAttribute('viewBox', viewBox);
+    el.innerHTML = markup;
+    return el;
+  }
+
+  function addKoi() {
+    if (wildlife.childElementCount >= 2) return;
+    const [body, patch] = Math.random() < .5 ? ['#d98a5b', '#f0dcc4'] : ['#cfdcda', '#d98a5b'];
+    const koi = creature('koi', '0 0 84 36',
+      `<path class="tail" d="M26 18C18 16 12 9 3 7q7 11 0 22c9-2 15-9 23-11Z" fill="${body}"/>
+       <path d="M54 11q-8-10-17-8 3 7 9 10ZM54 25q-8 10-17 8 3-7 9-10Z" fill="${body}" opacity=".7"/>
+       <path d="M22 18C32 10 50 7 68 11q13 3 13 7t-13 7C50 29 32 26 22 18Z" fill="${body}"/>
+       <path d="M60 11q8 4 5 9-8 2-12-3 1-6 7-6ZM38 14q8 0 9 6-7 5-13 0Z" fill="${patch}"/>`);
+    koi.style.opacity = random(.32, .46);
+    // Lanes run through open water, between the date and button or the timer and stats.
+    const [above, below] = Math.random() < .5 ? [dateEl, btn.parentElement] : [timerEl, statsEl];
+    const y = (above.getBoundingClientRect().bottom + below.getBoundingClientRect().top) / 2;
+    cross(koi, { y, wave: random(5, 12), duration: random(32000, 46000), heading: true });
+  }
+
+  // Wing shapes through one beat: raised, stretched on the downstroke, lowered, folded on the way up.
+  const [UP, LEVEL, DOWN, FOLD, GLIDE] = [
+    'M31 20C30 12 25 4 14 1C19 8 19 15 19 21Z',
+    'M31 20C29 17 22 15 6 15C13 19 17 21 19 21Z',
+    'M31 20C30 27 25 35 15 39C18 32 18 26 19 21Z',
+    'M31 20C29 16 24 15 12 21C16 21 18 21 19 21Z',
+    'M31 20C30 16 23 10 8 9C14 15 17 19 19 21Z'
+  ];
+  // Three beats, then a short glide.
+  const BEATS = [UP, LEVEL, DOWN, FOLD, UP, LEVEL, DOWN, FOLD, UP, LEVEL, DOWN, FOLD, UP, GLIDE, GLIDE, UP].join(';');
+  const BEAT_TIMES = [0, .06, .12, .18, .24, .3, .36, .42, .48, .54, .6, .66, .72, .79, .94, 1].join(';');
+
+  function addFlock() {
+    const y = innerHeight * random(.1, .36);
+    const duration = random(15000, 22000);
+    const count = Math.floor(random(2, 6));
+    const leftward = Math.random() < .5;
+    for (let i = 0; i < count; i++) {
+      const begin = -random(0, 3);
+      const wing = `<path d="${UP}"><animate attributeName="d" values="${BEATS}" keyTimes="${BEAT_TIMES}" dur="3s" begin="${begin}s" repeatCount="indefinite"/></path>`;
+      const bird = creature('bird', '0 0 48 40',
+        `<g${leftward ? ' transform="matrix(-1 0 0 1 48 0)"' : ''}>
+           <g transform="translate(4 -1)" opacity=".55">${wing}</g>
+           <path d="M4 17L16 19C22 17 30 16 35 18C38 16 42 17 42 20L47 21L41 22C36 25 24 25 16 22L4 24L9 20.5Z"/>
+           ${wing}
+         </g>`);
+      bird.style.width = `${random(30, 40)}px`;
+      bird.style.opacity = random(.4, .6);
+      cross(bird, { y: y + random(-28, 28), wave: random(8, 20), duration: duration + random(-900, 900), delay: i * random(250, 600), leftward });
+    }
+  }
+
+  // Visitors only appear while awake with motion on, in a visible pond or hours theme.
+  function syncWildlife(now = new Date()) {
+    const theme = document.documentElement.dataset.theme;
+    const enabled = wakeLock && !document.hidden && document.body.dataset.motion === 'gentle';
+    const night = now.getHours() < 6 || now.getHours() >= 19;
+    stars.classList.toggle('night', night);
+    if (enabled && theme === 'hours') {
+      if (!stars.childElementCount) {
+        for (let i = 0; i < 32; i++) {
+          const star = document.createElement('i');
+          star.className = 'sky-star';
+          star.style.left = `${random(3, 97)}%`;
+          star.style.top = `${random(3, 62)}%`;
+          star.style.setProperty('--size', `${random(1, 2.4)}px`);
+          star.style.setProperty('--duration', `${random(5, 11)}s`);
+          star.style.setProperty('--delay', `${-random(0, 11)}s`);
+          stars.append(star);
+        }
+      }
+    } else stars.replaceChildren();
+    const active = enabled && (theme === 'pond' || (theme === 'hours' && !night)) ? theme : null;
+    if (active === wildlifeTheme) return;
+    wildlifeTheme = active;
+    clearTimeout(wildlifeTimer);
+    wildlife.replaceChildren();
+    if (!active) return;
+    const visit = () => {
+      if (active === 'pond') addKoi(); else addFlock();
+      wildlifeTimer = setTimeout(visit, active === 'pond' ? random(9000, 18000) : random(22000, 45000));
+    };
+    wildlifeTimer = setTimeout(visit, 1200);
   }
 
   async function acquire() {
@@ -506,53 +643,95 @@
   const clockEl = document.getElementById('clock');
   const dateEl = document.getElementById('date');
   // [hour, top, bottom, awake glow]
+  // Day and night are sampled from screenshots of Messenger's "Our Places" theme.
   const HOURS = [
-    [0, '#252a4a', '#171a30', '#3b4272'],
-    [5, '#252a4a', '#171a30', '#3b4272'],
-    [6, '#a46753', '#a26756', '#a96852'],
-    [7, '#fcefc0', '#f6cfb0', '#fffbe4'],
-    [10, '#fdf3c6', '#f3dfae', '#fffcea'],
-    [12, '#d0e6f7', '#cbe8dc', '#f3faff'],
-    [14, '#d0e6f7', '#cbe8dc', '#f3faff'],
-    [16, '#fbe5b4', '#f3c6a0', '#fff4d6'],
+    [0, '#000000', '#01015e', '#161672'],
+    [5, '#000000', '#01015e', '#161672'],
+    [5.5, '#77613d', '#77613d', '#77613d'],
+    [6, '#dbac58', '#e0af5e', '#e3b363'],
+    [7, '#f5d58a', '#ffe6aa', '#fff2c7'],
+    [9, '#60baef', '#ccf4fe', '#d1f0df'],
+    [15.5, '#60baef', '#ccf4fe', '#d1f0df'],
+    [16.5, '#fbe5b4', '#f3c6a0', '#fff4d6'],
     [17.5, '#f5c08e', '#e59c90', '#ffdfb0'],
     [18.2, '#a46753', '#a26756', '#a96852'],
     [18.7, '#9c4f4a', '#623250', '#a85c4e'],
     [20, '#4f385c', '#2a2342', '#6d4a70'],
-    [21.5, '#252a4a', '#171a30', '#3b4272'],
-    [24, '#252a4a', '#171a30', '#3b4272']
+    [21.5, '#000000', '#01015e', '#161672'],
+    [24, '#000000', '#01015e', '#161672']
   ];
   const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const luminance = color => color.map(v => v / 255)
     .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
     .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+  const smooth = t => {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * (3 - 2 * t);
+  };
   function applyHours(now) {
-    const h = now.getHours() + now.getMinutes() / 60;
+    const h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600 + now.getMilliseconds() / 36e5;
     const i = HOURS.findIndex((p, k) => h < HOURS[k + 1][0]);
-    const a = HOURS[i], b = HOURS[i + 1], t = (h - a[0]) / (b[0] - a[0]);
+    const a = HOURS[i], b = HOURS[i + 1], t = smooth((h - a[0]) / (b[0] - a[0]));
     const colors = ['bg1', 'bg2', 'glow'].map((name, k) => {
       const from = rgb(a[k + 1]), to = rgb(b[k + 1]);
-      const color = from.map((v, c) => Math.round(v + (to[c] - v) * t));
+      const color = from.map((v, c) => v + (to[c] - v) * t);
       document.body.style.setProperty(`--h-${name}`, `rgb(${color.join(',')})`);
       return luminance(color);
     });
     // Bright hours need dark text: keep whichever contrasts better with the whole background.
-    const dark = (Math.min(...colors) + .05) / .05 > 1.05 / (Math.max(...colors) + .05);
+    const blackContrast = (Math.min(...colors) + .05) / .05;
+    const whiteContrast = 1.05 / (Math.max(...colors) + .05);
+    const dark = blackContrast > whiteContrast;
     document.body.style.setProperty('--h-ink', dark ? '#000' : '#fff');
-    // Hills only ever push the background away from the text color.
-    document.body.style.setProperty('--h-shade', dark ? 'rgba(255,255,255,.3)' : 'rgba(0,0,0,.16)');
+    // Fade the hills through neutral as the readable foreground changes.
+    const shade = smooth(Math.abs(blackContrast - whiteContrast) / 4);
+    document.body.style.setProperty('--h-shade', dark ? `rgba(255,255,255,${.3 * shade})` : `rgba(0,0,0,${.16 * shade})`);
+    const starlight = h < 6 ? 1 - smooth(h - 5) : smooth(h - 19);
+    document.body.style.setProperty('--h-stars', starlight);
+    document.body.style.setProperty('--h-birds', smooth(h - 6) * (1 - smooth(h - 18)));
     // The sun (6:00 to 19:00), then the moon, arcs from left to right.
     const day = h >= 6 && h < 19;
     const travelled = day ? (h - 6) / 13 : ((h + 5) % 24) / 11;
     document.body.style.setProperty('--h-sun-x', `${8 + travelled * 84}%`);
     document.body.style.setProperty('--h-sun-y', `${44 - Math.sin(travelled * Math.PI) * 30}%`);
+    syncWildlife(now);
   }
-  function update() {
-    checkpoint();
-    const n = new Date();
+  // Easter egg: clicking the hours sun or moon plays one full day, then returns to real time.
+  const PREVIEW_MS = 48000;
+  const skyBtn = document.getElementById('sky-preview');
+  let preview = null;
+  function shownTime() {
+    if (!preview) return new Date();
+    const progress = Math.min(1, (performance.now() - preview.began) / PREVIEW_MS);
+    return new Date(preview.from + progress * 864e5);
+  }
+  function paintTime() {
+    const n = shownTime();
     applyHours(n);
     clockEl.textContent = n.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     dateEl.textContent = n.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+  function stepPreview() {
+    if (performance.now() - preview.began >= PREVIEW_MS) return stopPreview();
+    paintTime();
+    preview.frame = requestAnimationFrame(stepPreview);
+  }
+  function stopPreview() {
+    if (!preview) return;
+    cancelAnimationFrame(preview.frame);
+    preview = null;
+    skyBtn.setAttribute('aria-pressed', 'false');
+    paintTime();
+  }
+  skyBtn.addEventListener('click', () => {
+    if (preview) return stopPreview();
+    preview = { from: Date.now(), began: performance.now() };
+    skyBtn.setAttribute('aria-pressed', 'true');
+    stepPreview();
+  });
+  function update() {
+    checkpoint();
+    paintTime();
     const seconds = Math.floor(sessionMs / 1000);
     timerEl.textContent = `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
     renderStats();
@@ -659,11 +838,13 @@
   const themeBtns = document.querySelectorAll('.themes button');
   function setTheme(t) {
     clearTouchRipples();
+    stopPreview();
     document.documentElement.dataset.theme = t;
     themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
     const c = copyFor();
     pebble.setAttribute('aria-label', c.label); pebble.title = c.title;
     if (!manualCopy.hidden) scriptText.value = c.script;
+    syncWildlife();
   }
   themeBtns.forEach(b => b.addEventListener('click', () => {
     setTheme(b.dataset.theme);
@@ -683,6 +864,7 @@
     motionBtn.textContent = enabled ? 'stillness off' : 'stillness on';
     motionBtn.setAttribute('aria-pressed', String(!enabled));
     motionBtn.setAttribute('aria-label', enabled ? 'Enable stillness: pause decorative motion' : 'Disable stillness: enable gentle decorative motion');
+    syncWildlife();
   }
   motionBtn.addEventListener('click', () => {
     motionChoice = document.body.dataset.motion === 'gentle' ? 'off' : 'on';

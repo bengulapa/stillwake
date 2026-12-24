@@ -10,9 +10,11 @@ Open `index.html` in a supported browser and press **rest** to request a screen 
 
 Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds while awake. Stillness freezes the clouds, and the selected theme is remembered locally.
 
+While awake with stillness off, faint koi glide through Pond and small flocks of birds occasionally cross the Hours sky during the day. At night, a few softly twinkling stars replace the birds, fading in at dusk and out at dawn. Stillness, resting, switching theme or hiding the page removes them.
+
 In Pond, click or tap outside the controls to drop a ripple, even at rest. With stillness on (including the reduced-motion default), a brief static ring appears instead. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
 
-Hours shifts its colors with the local time of day (navy night, yellow morning, sky-blue noon, orange-to-red sunset, plum dusk), blending smoothly between them, with a sun or moon that crosses the sky and soft hills below. Text switches between black and white to stay readable. Its copy object is an hourglass that turns over when clicked.
+Hours shifts its colors with the local time of day (navy night, yellow morning, sky-blue noon, orange-to-red sunset, plum dusk), easing continuously between them, with a sun or moon that crosses the sky and soft hills below. Text switches between black and white to stay readable. Its copy object is an hourglass that turns over when clicked.
 
 The page displays local time, acquired session time, and locally saved daily and weekly totals. No installation or build step is required.
 
