@@ -36,7 +36,8 @@ On Windows, a separate PowerShell terminal can run the optional script copied fr
 - Provide an inline, keyboard-accessible manual-copy area when clipboard access fails. The theme-specific copy paths have passed isolated tests; actual platform clipboard permissions remain environment-dependent.
 - Do not require installation to use the standalone page.
 - Provide remembered settings to hide help text, session counter, usage totals, date and scenery/effects independently. Keep essential controls and error messages available; hiding counters must not stop tracking.
-- Show the app version in About Stillwake within settings. The current version is 1.4.0, maintained in `index.html`.
+- Show the app version in About Stillwake within settings. The current version is 1.5.0, maintained in `index.html`.
+- Provide an accessible Save wallpaper camera icon in the top-right corner: locally export a PNG at the current viewport size and display pixel density, preserving the scene's current colors, visible artwork and animation poses, but excluding all text, dates, clocks, controls and the popup. Respect hidden scenery, require no capture permission or upload, and report export failures visibly without changing wake-lock or display settings.
 
 ## Brand Commitments
 
@@ -44,7 +45,7 @@ Confirmed: calm, zen-like, playful in small details, and not distracting. Preser
 
 Confirmed: pond is still at rest and has continuous, subtle, organic ripples while awake when motion is enabled. Retain the previous zen design as an alternative theme.
 
-Clicking or tapping non-control areas in pond adds a short-lived ripple at that location, including at rest. Stillness uses brief static feedback instead of expansion. Effects are bounded and cleared on theme changes or when the page is hidden.
+Clicking or tapping non-control areas in pond adds a short-lived ripple and a small koi at that location, including at rest. The fish drifts gently for seven seconds. Each new tap replaces the previous fish and any passing koi to prevent collisions; automatic visits wait while a tap koi is visible. Stillness uses a brief static ring and fish instead of motion. Effects are bounded, respect hidden scenery, and are cleared on theme changes or when the page is hidden.
 
 Confirmed: moon is a dim, quiet night scene at rest, with warm readable text. An acquired wake lock brings soft honey-yellow moonlight and slow, low-contrast drifting clouds when motion is enabled. Avoid a cold blue cast or neon UI glow. Clouds stay behind controls; stillness pauses their drift independently of the wake lock.
 

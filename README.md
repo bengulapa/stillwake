@@ -12,7 +12,7 @@ Moon is dim at rest, with warm honey-yellow moonlight and slowly drifting clouds
 
 While awake with stillness off, small koi of varied sizes, colors and markings occasionally glide through Pond. Only one visits at a time, in a lane clear of text and controls. Wildlife waits 18–32 seconds before its first visit; later koi visits are 75–110 seconds apart and bird flocks 80–140 seconds apart. Small flocks of birds cross the Hours sky during the day. At night, a few softly twinkling stars replace the birds, fading in at dusk and out at dawn. Stillness, resting, switching theme or hiding the page removes them.
 
-In Pond, click or tap outside the controls to drop a ripple, even at rest. With stillness on (including the reduced-motion default), a brief static ring appears instead. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
+In Pond, click or tap outside the controls to drop a ripple and reveal a small koi at that spot, even at rest. The koi drifts gently for seven seconds; another tap replaces it, keeping only one fish visible. With stillness on (including the reduced-motion default), a brief static ring and koi appear instead. Hiding scenery disables both effects. Moon clouds drift only while a wake lock is held and stillness is off; hidden pages pause decorative motion.
 
 Hours shifts its colors with the local time of day (navy night, yellow morning, sky-blue noon, orange-to-red sunset, plum dusk), easing continuously between them, with a sun or moon that crosses the sky and soft hills below. Text switches between light and dark to stay readable. Its settings button is an hourglass that turns over when clicked.
 
@@ -27,6 +27,8 @@ Umwelt is an abstract view of your surroundings, not a map or weather report. Lo
 Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill or lens to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
+
+Click the **camera icon in the top-right corner** to download a PNG of the current scene, without the clock, date, text, buttons or popup. The translucent icon brightens gently on hover or keyboard focus, revealing a tooltip; Escape dismisses it. The export preserves the current colors and visible scenery, including the current animation frame, at the window's size and display pixel density. Hidden scenery stays hidden. The image is generated locally; no screen-sharing permission or upload is needed.
 
 The page displays local time, acquired session time, and locally saved daily and weekly totals. No installation or build step is required.
 
