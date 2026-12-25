@@ -1,6 +1,6 @@
 # Stillwake: theme field notes
 
-Ten quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
+Eleven quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
 
 | Theme | The place | When awake | Settings object |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Ten quiet places to leave a screen awake. Each page says what you see, why it is
 | [Umwelt](umwelt.md) | Your screen as a creature senses it | The creature's world quickens | A lens |
 | [Makahiya](makahiya.md) | A carpet of shy leaves | A breeze rises and the blooms open | A little makahiya plant |
 | [Satoyama](satoyama.md) | A spring village on old silk | Colour blooms and the packhorse climbs | A thatched farmhouse |
+| [Zhuangzi](zhuangzi.md) | An ink-wash dusk and a sleeping scholar | A jade butterfly appears and the sleeper fades | A butterfly |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 
