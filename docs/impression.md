@@ -18,9 +18,9 @@ It redraws the composition of Claude Monet's *Impression, Sunrise* (*Impression,
 
 **The sun:** small, low and left of centre, with a broken orange path below it.
 
-**The boats:** three rowboats with figures, growing paler with distance.
+**The boats:** three different rowboats with figures: a broad skiff, a narrow punt and a small tilted dinghy, growing paler with distance.
 
-**Waking:** the sun sharpens and warms, its light catches the cloud, and the reflection begins to shimmer while the boats rock.
+**Waking:** the sun sharpens and warms, its light catches the cloud, broken waves travel across the water, and the reflection begins to shimmer while the boats rock.
 
 ## Try this
 
@@ -33,7 +33,7 @@ It redraws the composition of Claude Monet's *Impression, Sunrise* (*Impression,
 - **One warm thing.** Everything else is kept cool, which lets a small disc carry the whole picture.
 - **Room for the clock.** The sun sits to the side of the button, and the dark boats stay in the water.
 - **Brighter means awake.** The brighter sun appears only while a wake lock is really held.
-- **Cheap to leave running.** The painting is made once. Motion is three still reflections fading into one another, two drifting banks of mist and three small rocking boats.
+- **Cheap to leave running.** The painting is made once. Motion is three still reflections fading into one another, two drifting banks of mist, two wave bands and three small rocking boats.
 
 ## Tidbits
 
