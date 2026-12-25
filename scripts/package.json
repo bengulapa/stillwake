@@ -1,0 +1,11 @@
+{
+  "name": "stillwake-dev-tools",
+  "private": true,
+  "description": "Development-only tools. Nothing here is loaded by the page or needed to host it.",
+  "scripts": {
+    "measure": "node measure-theme.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

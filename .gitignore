@@ -2,3 +2,5 @@
 Thumbs.db
 Desktop.ini
 audit.md
+node_modules/
+.*.png
