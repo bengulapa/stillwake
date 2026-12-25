@@ -40,7 +40,7 @@ body.on #toggle { background: rgba(168,205,180,.14); }
 #timer { margin-top: 10px; font-size: 22px; letter-spacing: .15em; font-variant-numeric: tabular-nums; color: var(--muted); }
 #notice { color: var(--muted); font-size: 14px; max-width: 32em; margin: 12px auto 0; overflow-wrap: anywhere; }
 #notice:empty { display: none; }
-footer { width: 100%; max-width: 880px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 8px; align-items: center; text-align: center; font-size: 14px; letter-spacing: .06em; }
+footer { width: 100%; max-width: 1200px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 8px; align-items: center; text-align: center; font-size: 14px; letter-spacing: .06em; }
 .stats { grid-column: 1 / -1; color: var(--muted); overflow-wrap: anywhere; }
 .controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px; padding-inline-start: 64px; }
 .themes { display: flex; flex-wrap: wrap; justify-content: center; font-size: 14px; letter-spacing: .1em; color: var(--muted); }
