@@ -39,7 +39,7 @@ Past critiques were about the same things, so check them first:
 
 ## Validate
 
-Run `scripts\check.ps1` for the syntax and whitespace checks. Then follow the "Measuring a theme in a browser" recipe in `AGENTS.md`: rest and awake, gentle and still motion, scenery hidden, hidden page, theme switch, wallpaper export, and CPU at 1440 x 900 with 4x throttle (under about 5%). Report the number.
+Run `scripts\check.ps1` for the syntax and whitespace checks. Then run `node scripts\measure-theme.mjs <name> --shots` (after `npm install` in `scripts/` once) for the state, motion and CPU checks, and follow the "Measuring a theme in a browser" recipe in `AGENTS.md`: rest and awake, gentle and still motion, scenery hidden, hidden page, theme switch, wallpaper export, and CPU at 1440 x 900 with 4x throttle (under about 5%). Report the number.
 
 ## Git
 

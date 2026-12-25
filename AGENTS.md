@@ -20,6 +20,8 @@ Run `scripts\check.ps1` for the syntax and whitespace checks. The `new-stillwake
 
 ## Measuring a theme in a browser
 
+Quickest: `cd scripts; npm install` once, then `node measure-theme.mjs <theme> [--shots]`. It uses the installed Chrome or Edge and checks rest, awake, Stillness, hidden scenery, a hidden page, a theme switch and CPU at 4x throttle. It is development-only: Pages serves the site unchanged and `node_modules` is ignored. The manual recipe follows for anything it does not cover.
+
 Test from `file:///C:/dev/study/stillwake/index.html`; `python -m http.server` is unreliable in the background here. With Playwright (`browser_run_code_unsafe`):
 
 - Before load, `addInitScript` to call `localStorage.clear()`, set `localStorage['nosleep-theme']` to the theme name, and mock `navigator.wakeLock` (`request` resolving to an object with `release` and `addEventListener`). Clear storage each run, or a saved Stillness setting silently stops all motion.
