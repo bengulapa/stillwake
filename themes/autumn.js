@@ -146,9 +146,11 @@
 
   // The wings are a second element so they can shimmer on their own.
   function dragonfly(body, dark, wing, vein, tail = 190) {
-    const wings = side => `<g${side ? ' transform="translate(0 90) scale(1 -1)"' : ''} fill="${wing}" stroke="${vein}" stroke-width=".8" stroke-linejoin="round">
-        <path d="M48 40C40 22 52 6 82 3C92 5 80 28 60 40Z"/><path d="M58 40C62 24 84 12 112 14C116 20 90 36 66 42Z"/>
-        <path d="M50 38C58 22 70 10 84 5M62 38C72 26 90 18 110 15" fill="none" stroke-opacity=".6"/>
+
+    const wings = side => `<g${side ? ' transform="translate(0 90) scale(1 -1)"' : ''} fill="${wing}" stroke="${vein}" stroke-width=".9" stroke-linejoin="round">
+        <path d="M54 41C54 30 60 14 72 1C77 9 70 28 61 42Z"/><path d="M62 41C66 28 78 14 96 4C98 12 84 30 70 43Z"/>
+        <path d="M57 40C60 28 66 14 72 3M66 40C72 28 84 15 95 6" fill="none" stroke-opacity=".75"/>
+        <path d="M70 10L73 7M92 8L95 6" stroke="${dark}" stroke-width="2"/>
       </g>`;
     let rings = '';
     for (let k = 0; k < 8; k++) rings += `M${72 + k * ((tail - 80) / 8)} 42.8v4.6`;
@@ -195,9 +197,9 @@
     <rect x="5" y="86" width="30" height="32" rx="3" fill="#b83a2a" fill-opacity=".85"/><path d="M12 94H28V110H12ZM12 102H28" stroke="#efe6cb" stroke-width="2.2" fill="none"/>
   </svg>`;
 
-  const red = dragonfly('#c8432f', '#7d2418', 'rgba(224,128,116,.34)', '#c5584a', 188);
-  const blue = dragonfly('#8a9aa0', '#4f5f66', 'rgba(196,212,226,.5)', '#8fa0b2', 174);
-  const orange = dragonfly('#d08a45', '#8a5424', 'rgba(224,176,108,.4)', '#c98c4a', 182);
+  const red = dragonfly('#c8432f', '#7d2418', 'rgba(238,150,118,.5)', '#a8402e', 188);
+  const blue = dragonfly('#8a9aa0', '#4f5f66', 'rgba(192,198,228,.55)', '#7f8aa8', 174);
+  const orange = dragonfly('#d08a45', '#8a5424', 'rgba(228,176,102,.5)', '#a87238', 182);
 
   app.theme('autumn', {
     copy: {
@@ -214,7 +216,7 @@
         <div class="ea-sway ea-sway-1 ea-m"><svg viewBox="0 0 260 570">${tall(7, 128, 15, -10, true)}</svg></div>
         <div class="ea-sway ea-sway-2 ea-m"><svg viewBox="0 0 260 570">${tall(6, 130, 17, 80, false)}</svg></div>
         <div class="ea-sway ea-sway-3 ea-m"><svg viewBox="0 0 260 570">${tall(8, 126, 13, 0, false)}</svg></div>
-        <div class="ea-lotus"><svg viewBox="0 0 560 348">${lotus()}</svg><div class="ea-frog ea-m"><svg viewBox="0 0 120 90">${frog}</svg></div></div>
+        <div class="ea-lotus"><svg viewBox="0 0 560 348">${lotus()}</svg><div class="ea-frog ea-m"><svg viewBox="0 0 120 90"><ellipse cx="62" cy="77" rx="54" ry="5" fill="#1f2a26" fill-opacity=".3"/>${frog}</svg></div></div>
         <div class="ea-ground"></div>
         <div class="ea-hopper ea-hopper-a ea-m">${hopper('#c9a45c', '#dcc384', '#8a6a34')}</div>
         <div class="ea-hopper ea-hopper-katydid ea-m">${hopper('#7fa443', '#95bd55', '#5c7a2c')}</div>

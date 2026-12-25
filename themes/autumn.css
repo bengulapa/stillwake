@@ -42,7 +42,7 @@ html[data-theme="autumn"] #autumn-scene { display: block; }
 .ea-sway-3 { left: 50vw; height: clamp(240px, 68vh, 700px); }
 .ea-lotus { right: 3vw; bottom: calc(var(--ea-ground) * .75); width: min(46vw, 70vh, 680px); aspect-ratio: 560 / 348; }
 .ea-lotus > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ea-frog { left: 36%; top: 31%; width: 20%; aspect-ratio: 120 / 90; transform-origin: 50% 100%; }
+.ea-frog { left: 39%; top: 54%; width: 19%; aspect-ratio: 120 / 90; transform-origin: 50% 100%; }
 .ea-frog svg { width: 100%; height: 100%; }
 
 /* The ground is a soft wash of paper that the plants dissolve into, so the footer rests on something quiet. */
@@ -50,7 +50,7 @@ html[data-theme="autumn"] #autumn-scene { display: block; }
 
 .ea-hopper { width: clamp(70px, 9vw, 150px); aspect-ratio: 194 / 90; bottom: calc(var(--ea-ground) * .4); transform-origin: 50% 100%; }
 .ea-hopper-a { left: 1.5vw; width: clamp(60px, 7vw, 120px); }
-.ea-hopper-katydid { left: 8vw; width: clamp(70px, 8vw, 135px); }
+.ea-hopper-katydid { left: 8vw; width: clamp(70px, 8vw, 135px); }
 
 .ea-moth { left: 26vw; top: 27vh; width: clamp(56px, 6.5vw, 104px); aspect-ratio: 120 / 90; }
 .ea-flap { width: 100%; height: 100%; }
@@ -136,7 +136,7 @@ html[data-theme="autumn"] body.on[data-motion="gentle"]:not(.hidden-page):not([d
   .ea-sway-2 { left: 44vw; height: 30vh; }
   .ea-sway-3 { left: 64vw; height: 34vh; }
   .ea-lotus { right: -10vw; width: 80vw; }
-  .ea-frog { top: 42%; left: 40%; }
+  .ea-frog { top: 54%; left: 42%; }
   .ea-hopper-a { left: 3vw; width: 20vw; }
   .ea-hopper-katydid { left: 24vw; width: 22vw; }
   .ea-moth { left: 6vw; top: 22vh; width: 15vw; }

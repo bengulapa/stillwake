@@ -8,6 +8,8 @@ Cream paper, a few tall grasses and a lot of small, watchful creatures. A frog s
 
 **Is anyone in a hurry?** Not here.
 
+*Inspired by* [*Early Autumn*](https://en.wikipedia.org/wiki/Qian_Xuan), a Yuan-dynasty handscroll by [Qian Xuan](https://en.wikipedia.org/wiki/Qian_Xuan). This is an original drawing in its spirit, not a copy of the painting.
+
 ## What you see
 
 **The paper:** warm cream, with faint ochre stains along the top edge like an old scroll.
@@ -16,11 +18,11 @@ Cream paper, a few tall grasses and a lot of small, watchful creatures. A frog s
 
 **The lotus:** a ragged grey-green leaf, folded over a paler, older one the colour of straw. The frog sits on it.
 
-**The air:** a red, a pale blue and an orange dragonfly, a dark moth and a bee.
+**The air:** a red, a pale blue and an orange dragonfly, as in the scroll, each with long, narrow, swept wings and a slender body, a dark moth and a bee.
 
 **The ground:** a tan grasshopper and a green katydid in the lower left margin. The grass fades into paper there, so the page's own links stay legible.
 
-**The seals:** small red marks at the right edge. They are abstract blocks, not characters.
+**The seals:** three small red squares down the right edge. On the real scroll, red seal impressions from the artist and later collectors mark the margins. These stand in for them as abstract blocks, not characters, and carry no meaning.
 
 **Waking:** a golden light fills the paper. The grasses sway, the dragonflies hover and dart, the moth flutters, the bee wanders and the grasshopper hops.
 
