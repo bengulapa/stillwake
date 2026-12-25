@@ -36,18 +36,45 @@
   }
   const trace = line => line.map(([x, y], i) => `${i ? 'L' : 'M'}${n(x)} ${n(y)}`).join('');
 
-  // One mountain mass: a wash that dissolves downwards, dry strokes down its face and dots of trees on top.
+  // A small tree in the Song manner: a crab-claw bare tree with dotted leaf clusters, or a pine with drooping tiers.
+  function plant(r, x, y) {
+    const h = r(16, 34);
+    let bare = '', leaves = '';
+    if (r(0, 1) < .42) {
+      bare = `M${n(x)} ${n(y)}q${n(r(-3, 3))} ${n(-h * .5)} ${n(r(-2, 2))} ${n(-h)}`;
+      for (let tier = 0; tier < 5; tier++) {
+        const ty = y - h * (.3 + tier * .15), w = 12 - tier * 1.8;
+        leaves += `M${n(x - w)} ${n(ty + 3)}Q${n(x)} ${n(ty - 5)} ${n(x + w)} ${n(ty + 3)}`;
+      }
+    } else {
+      const top = x + r(-6, 6);
+      bare = `M${n(x)} ${n(y)}Q${n(x + r(-4, 4))} ${n(y - h * .5)} ${n(top)} ${n(y - h)}`;
+      for (let k = 0; k < 3; k++) {
+        const side = k % 2 ? 1 : -1, by = y - h * (.38 + k * .2), bx = x + (top - x) * (.38 + k * .2);
+        const tx = bx + side * h * r(.3, .5), ty = by - h * r(.12, .3);
+        bare += `M${n(bx)} ${n(by)}q${n(side * h * .22)} ${n(-h * .04)} ${n(tx - bx)} ${n(ty - by)}`;
+        for (let j = 0; j < 4; j++) leaves += `M${n(tx + r(-7, 7))} ${n(ty + r(-5, 5))}h.1`;
+      }
+    }
+    return [bare, leaves];
+  }
+
+  // One mountain mass: a wash that dissolves downwards, dry strokes down its face and small trees along the crest.
   function ridge(rand, points, base, gradient, { texture = .3, dots = 0 } = {}) {
     const line = crest(rand, points, .13);
-    let hatch = '', trees = '';
+    const grow = sequence(Math.round(points[0][1] * 7 + points.length * 131));
+    let hatch = '', bare = '', leaves = '';
     line.forEach(([x, y], i) => {
       if (i % 2) hatch += `M${n(x)} ${n(y + rand(4, 26))}q${n(rand(-9, 3))} ${n(rand(12, 28))} ${n(rand(-14, 8))} ${n(rand(30, 70))}`;
       if (dots && rand(0, 1) < dots) {
-        for (let k = 0; k < 6; k++) trees += `M${n(x + rand(-12, 12))} ${n(y + rand(-5, 14))}h${n(rand(1, 6))}`;
+        // Draws the same numbers as before, so the approved ridge shapes stay put.
+        for (let k = 0; k < 6; k++) rand(-12, 12), rand(-5, 14), rand(1, 6);
+        const [b, l] = plant(grow, x + grow(-6, 6), y + grow(2, 8));
+        bare += b; leaves += l;
       }
     });
     return fill(`${trace(line)}L${line.at(-1)[0]} ${base}L${line[0][0]} ${base}Z`, `url(#${gradient})`)
-      + stroke(hatch, INK, 1.6, texture) + (trees ? stroke(trees, INK, 4, texture * 1.6) : '');
+      + stroke(hatch, INK, 1.6, texture) + (bare ? stroke(bare, INK, 1.5, .85) + stroke(leaves, INK, 3, .7) : '');
   }
 
   const mist = (cx, cy, rx, ry, opacity) =>
@@ -120,7 +147,7 @@
   // Zhuang Zhou, asleep with his back to the trunk and his hands loose on one knee.
   const ROBE = 'M38 70Q22 104 28 132Q28 150 12 160Q70 170 150 160Q172 157 178 148Q158 138 150 118Q142 94 124 96Q108 99 100 118Q90 100 82 76Q74 56 56 56Q44 57 38 70Z';
   const scholar = () => svg(`<defs>${glow('zz-halo', '#cdd5d8', .3)}
-      <linearGradient id="zz-hem" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="168"><stop stop-color="#10171c" stop-opacity="0"/><stop offset="1" stop-color="#10171c" stop-opacity=".6"/></linearGradient></defs>
+      <linearGradient id="zz-hem" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="168"><stop stop-color="#10171c" stop-opacity="0"/><stop offset="1" stop-color="#10171c" stop-opacity=".85"/></linearGradient></defs>
     <ellipse cx="338" cy="668" rx="150" ry="116" fill="url(#zz-halo)"/>
     <ellipse cx="320" cy="752" rx="118" ry="13" fill="#0c1218" opacity=".6" filter="url(#zz-haze)"/>
     <g transform="translate(222 586) scale(.98) rotate(-7 100 156)">
@@ -139,8 +166,11 @@
       ${stroke('M41 22L64 15', INK, 2.2)}
       ${stroke('M66 40q4 3 8 0M75 45l3 5-4 1M68 53l6-1', INK, 1.5)}
       ${stroke('M70 56q2 12 8 20M74 55q5 10 12 15M66 56q-1 10 2 18', '#2b333d', 1.3)}
-      ${fill('M186 158q-12-3-8-15q2-6 8-7q-6-5-4-10q4-6 9 0q2 5-3 10q10 2 11 11q2 12-13 11Z', '#59636d')}
-    </g>`);
+      ${fill('M186 158q-12-3-8-15q2-6 8-7q-6-5-4-10q4-6 9 0q2 5-3 10      q10 2 11 11q2 12-13 11Z', '#252f39')}
+          </g>
+          <path d="M196 750Q260 743 320 742Q380 741 424 745L480 764L196 800Z" fill="#141c25" filter="url(#zz-haze)"/>
+          <path d="M196 750Q260 743 320 742Q380 741 424 745L480 764L196 800Z" fill="#141c25" opacity=".9"/>
+          ${stroke('M272 744l-2-8M278 744l3-9M338 742l-1-7M345 742l3-8M394 741l-1-6M402 742l3-7', INK, 1.4, .9)}`);
 
   const seal = () => `<svg class="zz-seal" viewBox="0 0 40 40">
     <path d="M3 4L20 2L37 3L38 22L36 37L18 38L3 36L2 19Z" fill="#a8372a"/>
