@@ -18,7 +18,7 @@ In plain words: once Zhuang Zhou dreamed he was a butterfly, fluttering about, p
 
 ## What you see
 
-**Far away:** ridges laid in pale washes, a low moon and long banks of mist.
+**Far away:** ridges laid in pale washes and set with small pines and bare crab-claw trees, a low moon and long banks of mist.
 
 **The water:** a still inlet, marked by a few dry strokes.
 
@@ -26,7 +26,7 @@ In plain words: once Zhuang Zhou dreamed he was a butterfly, fluttering about, p
 
 **The sleeper:** a scholar in a pale robe, eyes closed, leaning back against the trunk.
 
-**The seal:** a small red square with a butterfly in it.
+**The seal:** a small red square with a butterfly in it. It sits where the settings button is; tap it to open them.
 
 **Waking:** a jade butterfly appears and wanders the sky, a few motes drift up, and the scholar fades to a faint trace.
 
@@ -56,7 +56,7 @@ In plain words: once Zhuang Zhou dreamed he was a butterfly, fluttering about, p
 - The time of day and the sky preview change nothing but the clock.
 - Stillness, hidden pages, hidden scenery and other themes stop the butterfly and motes.
 - On upright screens the view moves to the pine and the sleeper.
-- The saved wallpaper keeps the scene without text or controls.
+- The saved wallpaper keeps the scene without text or controls, the seal included.
 
 ## Honest limits
 

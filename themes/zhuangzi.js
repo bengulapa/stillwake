@@ -172,7 +172,8 @@
           <path d="M196 750Q260 743 320 742Q380 741 424 745L480 764L196 800Z" fill="#141c25" opacity=".9"/>
           ${stroke('M272 744l-2-8M278 744l3-9M338 742l-1-7M345 742l3-8M394 741l-1-6M402 742l3-7', INK, 1.4, .9)}`);
 
-  const seal = () => `<svg class="zz-seal" viewBox="0 0 40 40">
+  // The painting's seal doubles as the settings button.
+  const seal = () => `<svg class="art art-zhuangzi" viewBox="-12 -2 64 44" aria-hidden="true">
     <path d="M3 4L20 2L37 3L38 22L36 37L18 38L3 36L2 19Z" fill="#a8372a"/>
     <path d="M7 8L33 7L32 33L8 32Z" fill="none" stroke="#f1e6dc" stroke-width="1.6"/>
     <path d="M19 19Q12 8 10 14Q10 20 18 21Q10 23 13 28Q17 30 19 23ZM21 19Q28 8 30 14Q30 20 22 21Q30 23 27 28Q23 30 21 23ZM19 14h2v15h-2Z" fill="#f1e6dc"/>
@@ -216,7 +217,7 @@
       line: 'Zhuang Zhou or the butterfly? Either way, still awake at $(Get-Date -Format T)',
       ok: 'The dream is folded into your clipboard. Paste it into Windows PowerShell.',
       fail: 'The butterfly slipped away. Copy it by hand:',
-      label: 'A jade butterfly: open settings'
+      label: 'A red seal: open settings'
     },
     markup: {
       scene: `<div id="zhuangzi-scene" class="scene" aria-hidden="true" data-wallpaper="lean">
@@ -225,16 +226,12 @@
           <div class="zz-plane zz-pine">${pine()}</div>
           <div class="zz-plane zz-scholar">${scholar()}</div>
         </div>
-        ${seal()}
         <div class="zz-dream">
           <div class="zz-motes">${motes}</div>
           <div class="zz-flight">${butterfly}</div>
         </div>
       </div>`,
-      art: `<svg class="art art-zhuangzi" viewBox="0 0 64 44" aria-hidden="true">
-        <path d="M31 21C25 4 8 2 7 11C6 19 18 25 31 24ZM33 21C39 4 56 2 57 11C58 19 46 25 33 24ZM31 25C20 25 14 32 18 38C23 43 30 35 32 27ZM33 25C44 25 50 32 46 38C41 43 34 35 32 27Z" fill="#7eeccb" stroke="#2f9fa6" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M32 18V34M32 19Q29 12 25 11M32 19Q35 12 39 11" fill="none" stroke="#2f9fa6" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>`
+      art: seal()
     },
     setup() {
       document.head.appendChild(document.createElement('style')).textContent = flightFrames();

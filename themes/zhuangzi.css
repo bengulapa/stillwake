@@ -26,7 +26,6 @@ html[data-theme="zhuangzi"] #zhuangzi-scene { display: block; }
 /* The sleeper is the subject at rest and recedes once the dream begins. */
 .zz-scholar { transition: opacity 2.4s; }
 html[data-theme="zhuangzi"] body.on .zz-scholar { opacity: .34; }
-.zz-seal { position: absolute; left: clamp(14px, 3vw, 48px); top: 24px; width: 38px; height: 38px; opacity: .92; }
 
 .zz-dream { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s; }
 html[data-theme="zhuangzi"] body.on .zz-dream { opacity: 1; }
