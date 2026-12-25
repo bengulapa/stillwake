@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill and impression themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression and lookout themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -38,6 +38,8 @@ Windmill is an ink drawing on yellow paper: a windmill, a black band of soil and
 
 Impression redraws the composition of Monet's "Impression, Sunrise": a misty harbour, small boats and one orange sun. While awake the sun brightens and the water shimmers. It is described in [Impression: field notes](docs/impression.md).
 
+Lookout is a fire-lookout hut above layered pine ridges, coloured by the hour. While awake the lamp comes on. It is described in [Lookout: field notes](docs/lookout.md).
+
 Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse or butterfly to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
@@ -56,7 +58,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill or impression's small sunrise, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise or lookout's hut, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 

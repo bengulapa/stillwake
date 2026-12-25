@@ -1,6 +1,6 @@
 # Stillwake: theme field notes
 
-Thirteen quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
+Fourteen quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
 
 | Theme | The place | When awake | Settings object |
 |---|---|---|---|
@@ -17,6 +17,7 @@ Thirteen quiet places to leave a screen awake. Each page says what you see, why 
 | [Zhuangzi](zhuangzi.md) | An ink-wash dusk and a sleeping scholar | A jade butterfly appears and the sleeper fades | A butterfly |
 | [Windmill](windmill.md) | An ink drawing of a mill and a knight on yellow paper | The paper warms and the sails turn | A windmill |
 | [Impression](impression.md) | A misty harbour after Monet, with a small orange sun | The sun brightens, the water shimmers and boats rock | A small sunrise |
+| [Lookout](lookout.md) | A fire lookout above pine ridges, coloured by the hour | The haze lifts and the lamp comes on | A lookout hut |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 
