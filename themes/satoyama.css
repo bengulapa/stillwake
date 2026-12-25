@@ -1,0 +1,84 @@
+html[data-theme="satoyama"] body {
+  --ink: #26231e; --muted: #3b362e; --accent: #6d5c47; --bg2: #dedbd2;
+  color-scheme: light; background: linear-gradient(180deg, #cecbc1, #dfdcd1 40%, #d6d3c7) fixed;
+}
+/* Waking warms the paper through the shared fading layer. */
+html[data-theme="satoyama"] body::before { background: linear-gradient(180deg, #dccfae, #efe5ca 40%, #e4d9ba); }
+html[data-theme="satoyama"] body.on { --accent: #9a4314; }
+html[data-theme="satoyama"] .orb i { display: none; }
+html[data-theme="satoyama"] #pebble .art-satoyama { display: block; }
+html[data-theme="satoyama"] #toggle { background: rgba(251,247,236,.55); border: 1px solid rgba(38,35,30,.35); }
+html[data-theme="satoyama"] #toggle:hover { background: rgba(251,247,236,.75); }
+html[data-theme="satoyama"] body.on #toggle { background: rgba(255,246,222,.72); border-color: rgba(154,67,20,.55); }
+
+#satoyama-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+html[data-theme="satoyama"] #satoyama-scene { display: block; }
+/* A still sheet of paper grain over the whole painting. */
+#satoyama-scene::after {
+  content: ""; position: absolute; inset: 0; opacity: .28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+/* The landscape is one 16:10 sheet that covers the window from the bottom, so the walker stays on the path. */
+.sato-land { position: absolute; left: 50%; bottom: 0; width: max(100%, 160vh); aspect-ratio: 16 / 10; transform: translateX(-50%); }
+.sato-plane, .sato-bloom, .sato-plane svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sato-plane svg { display: block; overflow: visible; }
+.sato-bloom { opacity: 0; transition: opacity 2.4s; }
+html[data-theme="satoyama"] body.on .sato-bloom { opacity: 1; }
+
+.sato-mist { position: absolute; left: -10%; width: 120%; }
+.sato-mist-high {
+  top: 40%; height: 16%;
+  background:
+    radial-gradient(closest-side, rgba(247,244,235,.95), rgba(247,244,235,0)) 4% 50% / 44% 70% no-repeat,
+    radial-gradient(closest-side, rgba(247,244,235,.9), rgba(247,244,235,0)) 52% 30% / 52% 62% no-repeat,
+    radial-gradient(closest-side, rgba(247,244,235,.85), rgba(247,244,235,0)) 96% 80% / 38% 58% no-repeat;
+}
+.sato-mist-middle {
+  top: 57%; height: 16%;
+  background:
+    radial-gradient(closest-side, rgba(249,245,233,.9), rgba(249,245,233,0)) 48% 50% / 46% 90% no-repeat,
+    radial-gradient(closest-side, rgba(249,245,233,.6), rgba(249,245,233,0)) 10% 80% / 30% 55% no-repeat,
+    radial-gradient(closest-side, rgba(249,245,233,.55), rgba(249,245,233,0)) 94% 10% / 30% 50% no-repeat;
+}
+/* A pale pool under the footer keeps its lettering clear. */
+.sato-mist-low {
+  top: 76%; height: 28%;
+  background: radial-gradient(closest-side, rgba(250,246,234,.92) 45%, rgba(250,246,234,0)) 50% 60% / 58% 100% no-repeat;
+}
+
+/* The traveller's wrapper is as large as the sheet, so its translate percentages follow the path. */
+.sato-walker { position: absolute; inset: 0; transform-origin: 0 0; }
+.sato-walker .sato-traveller { inset: auto auto 100% -4.25%; width: 8.5%; height: auto; aspect-ratio: 136 / 66; }
+
+.sato-petals { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s; }
+html[data-theme="satoyama"] body.on .sato-petals { opacity: 1; }
+.sato-petals i {
+  position: absolute; width: 9px; height: 7px; border-radius: 80% 20% 70% 30%; background: #e998ab; opacity: 0;
+  animation: sato-petal 20s linear infinite;
+}
+.sato-petals i:nth-child(even) { background: #f4bdc8; width: 7px; height: 6px; }
+
+/* Motion happens only while awake; every other state leaves the painting still where it is. */
+.sato-walker { animation: sato-walk 150s linear -48s infinite; }
+.sato-mist-high { animation: sato-drift 58s ease-in-out -20s infinite alternate; }
+.sato-mist-middle { animation: sato-drift 76s ease-in-out -44s infinite alternate-reverse; }
+.sato-mist-low { animation: sato-drift 94s ease-in-out -30s infinite alternate; }
+.sato-walker, .sato-mist, .sato-petals i { animation-play-state: paused; }
+html[data-theme="satoyama"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
+  :is(.sato-walker, .sato-mist, .sato-petals i) { animation-play-state: running; }
+/* Stillness rests the petals out of sight rather than holding them in mid-air. */
+html[data-theme="satoyama"] body[data-motion="still"] .sato-petals { display: none; }
+@keyframes sato-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+@keyframes sato-petal {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: .95; }
+  50% { transform: translate(46px, 13vh) rotate(200deg); }
+  85% { opacity: .9; }
+  100% { transform: translate(58px, 28vh) rotate(410deg); opacity: 0; }
+}
+
+/* Upright screens frame the farmhouses, lifted above the status text, instead of the empty valley. */
+@media (max-aspect-ratio: 3 / 4) {
+  .sato-land { width: 220vw; bottom: 29vh; transform: translateX(-70%); }
+  .sato-plane.sato-front { transform: translateY(29vh); }
+}

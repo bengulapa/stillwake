@@ -7,7 +7,6 @@ body[data-motion="still"] #pebble.plink::after { animation: none; }
 @media (max-width: 420px) { .controls { padding-inline-start: 0; justify-content: start; gap: 0; } #status { margin-top: 20px; } }
 @media (max-width: 600px) {
   .controls { grid-column: 1 / -1; grid-row: 2; padding: 0; flex-direction: column; gap: 0; }
-  .themes button { padding-inline: 8px; }
   #motion { align-self: stretch; margin-inline: 64px; }
   #pebble { grid-column: 2; grid-row: 2; align-self: end; }
 }
