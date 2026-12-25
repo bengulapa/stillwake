@@ -18,11 +18,11 @@ Cream paper, a few tall grasses and a lot of small, watchful creatures. A frog s
 
 **The lotus:** a ragged grey-green leaf, folded over a paler, older one the colour of straw. The frog sits on it.
 
-**The air:** a red, a pale blue and an orange dragonfly, as in the scroll, each with long, narrow, swept wings and a slender body, a dark moth and a bee.
+**The air:** a red, a pale blue and an orange dragonfly, as in the scroll, each with four broad, translucent wings splayed in an X and a slender body, a dark moth and a bee.
 
 **The ground:** a tan grasshopper and a green katydid in the lower left margin. The grass fades into paper there, so the page's own links stay legible.
 
-**The seals:** three small red squares down the right edge. On the real scroll, red seal impressions from the artist and later collectors mark the margins. These stand in for them as abstract blocks, not characters, and carry no meaning.
+**The ink:** faint grey reeds, soft wet washes and tiny starry specks lie on the paper behind the plants, like the pale brushwork of the scroll.
 
 **Waking:** a golden light fills the paper. The grasses sway, the dragonflies hover and dart, the moth flutters, the bee wanders and the grasshopper hops.
 
@@ -57,5 +57,5 @@ Cream paper, a few tall grasses and a lot of small, watchful creatures. A frog s
 
 - The scene is an original SVG evocation inspired by Qian Xuan's handscroll. Nothing was traced or copied, and no image of the painting is included.
 - The lotus leaf is built from geometric folds, so it is cleaner than a painted one.
-- The insects are simplified, and the dragonflies fly flat, facing you.
+- The insects are simplified, and the dragonflies are drawn flat from above.
 - On a phone the tall grasses are mostly hidden behind the controls.

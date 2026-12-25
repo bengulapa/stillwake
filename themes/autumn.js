@@ -144,24 +144,24 @@
     <path d="M10 52Q16 56 24 55" stroke="#2f3320" stroke-width="1" fill="none"/>
     <path d="M28 64L24 76H12L30 77" fill="#8c9a4e" stroke="#2f3320" stroke-width="1" stroke-linejoin="round"/>`;
 
-  // The wings are a second element so they can shimmer on their own.
+  // The wings are a second element so they can shimmer on their own. Broad paddle wings splay out in an X, as in the scroll.
   function dragonfly(body, dark, wing, vein, tail = 190) {
-
-    const wings = side => `<g${side ? ' transform="translate(0 90) scale(1 -1)"' : ''} fill="${wing}" stroke="${vein}" stroke-width=".9" stroke-linejoin="round">
-        <path d="M54 41C54 30 60 14 72 1C77 9 70 28 61 42Z"/><path d="M62 41C66 28 78 14 96 4C98 12 84 30 70 43Z"/>
-        <path d="M57 40C60 28 66 14 72 3M66 40C72 28 84 15 95 6" fill="none" stroke-opacity=".75"/>
-        <path d="M70 10L73 7M92 8L95 6" stroke="${dark}" stroke-width="2"/>
+    const paddle = (d, veins, mark) => `<path d="${d}"/><path d="${veins}" fill="none" stroke-opacity=".7"/><path d="${mark}" stroke="${dark}" stroke-width="2.2"/>`;
+    const wings = `<g transform="translate(0 25)" fill="${wing}" stroke="${vein}" stroke-width="1" stroke-linejoin="round">
+        ${paddle('M52 42C44 30 36 10 38 -14C54 -10 68 16 62 42Z', 'M54 40C48 26 42 6 39 -12M56 36C52 26 54 14 58 6', 'M38.5 -13L41 -8')}
+        ${paddle('M62 42C70 26 84 6 106 -8C108 6 96 30 72 42Z', 'M64 40C74 26 90 10 105 -6M70 36C80 28 90 20 98 8', 'M104 -7L106 -2')}
+        ${paddle('M52 48C56 66 64 92 66 108C80 102 74 68 64 48Z', 'M55 50C58 66 64 90 66 106M60 52C66 66 70 80 72 92', 'M66 106L69 101')}
+        ${paddle('M62 48C72 66 92 86 108 98C110 86 96 64 74 48Z', 'M64 50C76 66 92 84 107 96M70 52C84 62 96 74 104 82', 'M106 96L108 90')}
       </g>`;
     let rings = '';
-    for (let k = 0; k < 8; k++) rings += `M${72 + k * ((tail - 80) / 8)} 42.8v4.6`;
+    for (let k = 0; k < 9; k++) rings += `M${72 + k * ((tail - 80) / 9)} ${25 + 42.6}v5`;
     return {
-      body: `<svg viewBox="0 0 200 90"><path d="M62 42Q120 43.5 ${tail} 44.4V45.8Q120 47 62 48Z" fill="${body}"/><path d="${rings}" stroke="${dark}" stroke-width="1"/>
-        <ellipse cx="52" cy="45" rx="13" ry="7.5" fill="${body}"/><circle cx="34" cy="45" r="6.5" fill="${body}"/>
-        <circle cx="32" cy="40.6" r="3.6" fill="${dark}"/><circle cx="32" cy="49.4" r="3.6" fill="${dark}"/></svg>`,
-      wings: `<svg viewBox="0 0 200 90">${wings(false)}${wings(true)}</svg>`
+      body: `<svg viewBox="0 0 200 140"><g transform="translate(0 25)"><path d="M62 42.2Q120 43.4 ${tail} 44.2V45.8Q120 47 62 48.2Z" fill="${body}"/></g><path d="${rings}" stroke="${dark}" stroke-width="1.1"/>
+        <g transform="translate(0 25)"><ellipse cx="54" cy="45" rx="14" ry="8.5" fill="${body}"/><ellipse cx="54" cy="45" rx="14" ry="8.5" fill="${dark}" fill-opacity=".25"/><circle cx="34" cy="45" r="6" fill="${body}"/>
+        <circle cx="32" cy="40.2" r="4.2" fill="${dark}"/><circle cx="32" cy="49.8" r="4.2" fill="${dark}"/></g></svg>`,
+      wings: `<svg viewBox="0 0 200 140">${wings}</svg>`
     };
-  }
-  const flyer = (name, parts) => `<div class="ea-fly ea-fly-${name} ea-m"><div class="ea-tilt">${parts.body}<div class="ea-wings ea-m">${parts.wings}</div></div></div>`;
+  }  const flyer = (name, parts) => `<div class="ea-fly ea-fly-${name} ea-m"><div class="ea-tilt">${parts.body}<div class="ea-wings ea-m">${parts.wings}</div></div></div>`;
 
   // A grasshopper or katydid in profile, facing left, feet on y = 78.
   function hopper(body, wing, leg) {
@@ -190,13 +190,26 @@
     <circle cx="10" cy="25" r="5.6" fill="#2a2018"/><path d="M6 20L2 15M9 19L7 13" stroke="#2a2018" stroke-width=".9"/>
   </svg>`;
 
-  // Abstract red seals, as on a scroll. They are marks, not characters.
-  const seals = `<svg viewBox="0 0 40 130">
-    <rect x="6" y="2" width="28" height="30" rx="3" fill="#bf3f2c" fill-opacity=".85"/><path d="M12 10H28M20 10V26M12 20H28" stroke="#efe6cb" stroke-width="2.4" fill="none"/>
-    <rect x="9" y="40" width="22" height="38" rx="3" fill="#c0412e" fill-opacity=".8"/><path d="M15 48H25M15 58H25M15 68H25M20 46V72" stroke="#efe6cb" stroke-width="2" fill="none"/>
-    <rect x="5" y="86" width="30" height="32" rx="3" fill="#b83a2a" fill-opacity=".85"/><path d="M12 94H28V110H12ZM12 102H28" stroke="#efe6cb" stroke-width="2.2" fill="none"/>
-  </svg>`;
-
+  // Faint ink on the paper: wet washes, thin grey reeds and a few specks, laid down before any plant, as on the scroll.
+  function washes() {
+    let art = '';
+    for (let i = 0; i < 16; i++) {
+      const x = between(20, 980), y = between(120, 560), rise = between(140, 340), lean = between(-90, 90);
+      const d = `M${n(x)} ${n(y)}Q${n(x + lean * .7)} ${n(y - rise * .5)} ${n(x + lean)} ${n(y - rise)}`;
+      art += `<path d="${d}" stroke="#6f7968" stroke-opacity=".07" stroke-width="${n(between(6, 12))}" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/>`
+        + `<path d="${d}" stroke="#7b8473" stroke-opacity="${n(between(.22, .42))}" stroke-width="1" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/>`;
+    }
+    for (let i = 0; i < 14; i++) {
+      const x = between(30, 970), y = between(260, 580), rx = between(24, 70), ry = between(3, 8), angle = between(-65, 65);
+      art += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" transform="rotate(${n(angle)} ${n(x)} ${n(y)})" fill="${i % 3 ? '#6e7a68' : '#4b4a42'}" fill-opacity="${n(between(.05, .11))}"/>`
+        + `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx * .55)}" ry="${n(ry * .45)}" transform="rotate(${n(angle)} ${n(x)} ${n(y)})" fill="#3f3d38" fill-opacity="${n(between(.04, .09))}"/>`;
+    }
+    for (let i = 0; i < 26; i++) {
+      const x = between(20, 980), y = between(30, 420), s = between(2, 4.5);
+      art += `<path d="M${n(x - s)} ${n(y)}H${n(x + s)}M${n(x)} ${n(y - s)}V${n(y + s)}M${n(x - s * .7)} ${n(y - s * .7)}L${n(x + s * .7)} ${n(y + s * .7)}M${n(x - s * .7)} ${n(y + s * .7)}L${n(x + s * .7)} ${n(y - s * .7)}" stroke="#7b8473" stroke-opacity="${n(between(.25, .5))}" stroke-width=".8" fill="none" vector-effect="non-scaling-stroke"/>`;
+    }
+    return art;
+  }
   const red = dragonfly('#c8432f', '#7d2418', 'rgba(238,150,118,.5)', '#a8402e', 188);
   const blue = dragonfly('#8a9aa0', '#4f5f66', 'rgba(192,198,228,.55)', '#7f8aa8', 174);
   const orange = dragonfly('#d08a45', '#8a5424', 'rgba(228,176,102,.5)', '#a87238', 182);
@@ -211,6 +224,7 @@
     markup: {
       scene: `<div id="autumn-scene" class="scene" aria-hidden="true">
         <div class="ea-paper"></div>
+        <svg class="ea-washes" viewBox="0 0 1000 600" preserveAspectRatio="none">${washes()}</svg>
         <svg class="ea-bed" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">${bed()}</svg>
         <svg class="ea-weeds" viewBox="0 0 420 384">${weeds()}</svg>
         <div class="ea-sway ea-sway-1 ea-m"><svg viewBox="0 0 260 570">${tall(7, 128, 15, -10, true)}</svg></div>
@@ -223,7 +237,6 @@
         <div class="ea-moth ea-m"><div class="ea-flap ea-m">${moth}</div></div>
         <div class="ea-bee ea-m">${bee}</div>
         ${flyer('red', red)}${flyer('blue', blue)}${flyer('orange', orange)}
-        <div class="ea-seals">${seals}</div>
         <div class="ea-rest"></div>
       </div>`,
       art: `<svg class="art art-autumn" viewBox="0 0 64 44" aria-hidden="true">

@@ -33,6 +33,7 @@ html[data-theme="autumn"] #autumn-scene { display: block; }
     radial-gradient(ellipse 10% 6% at 81% -1%, rgba(196,160,92,.28), transparent),
     radial-gradient(ellipse 120% 100% at 50% 45%, transparent 62%, rgba(150,120,70,.2));
 }
+.ea-washes { left: 0; top: 0; width: 100%; height: 100%; }
 .ea-bed { left: 0; width: 100%; height: clamp(150px, 34vh, 330px); bottom: calc(var(--ea-ground) * .4); }
 .ea-weeds { left: 1vw; height: clamp(170px, 42vh, 380px); aspect-ratio: 420 / 384; bottom: calc(var(--ea-ground) * .3); }
 .ea-sway { height: clamp(260px, 74vh, 760px); aspect-ratio: 260 / 570; bottom: calc(var(--ea-ground) * .3); transform-origin: 50% 100%; }
@@ -50,22 +51,20 @@ html[data-theme="autumn"] #autumn-scene { display: block; }
 
 .ea-hopper { width: clamp(70px, 9vw, 150px); aspect-ratio: 194 / 90; bottom: calc(var(--ea-ground) * .4); transform-origin: 50% 100%; }
 .ea-hopper-a { left: 1.5vw; width: clamp(60px, 7vw, 120px); }
-.ea-hopper-katydid { left: 8vw; width: clamp(70px, 8vw, 135px); }
+.ea-hopper-katydid { left: 16vw; width: clamp(70px, 8vw, 135px); }
 
 .ea-moth { left: 26vw; top: 27vh; width: clamp(56px, 6.5vw, 104px); aspect-ratio: 120 / 90; }
 .ea-flap { width: 100%; height: 100%; }
 .ea-bee { left: 64vw; top: 46vh; width: clamp(28px, 3.2vw, 52px); aspect-ratio: 60 / 40; }
 
-.ea-fly { width: clamp(110px, 13vw, 210px); aspect-ratio: 200 / 90; }
-.ea-tilt { position: relative; width: 100%; height: 100%; transform: rotate(var(--ea-tilt, 0deg)); }
+.ea-fly { width: clamp(110px, 13vw, 210px); aspect-ratio: 200 / 140; }
+.ea-tilt { position: relative; width: 100%; height: 100%; transform: rotate(var(--ea-tilt, 0deg)) scaleX(var(--ea-flip, 1)); }
 .ea-tilt > svg { position: absolute; inset: 0; }
 .ea-wings { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .ea-wings svg { width: 100%; height: 100%; }
-.ea-fly-red { left: 62vw; top: 11vh; --ea-tilt: -14deg; }
-.ea-fly-blue { left: 77vw; top: 25vh; width: clamp(96px, 11vw, 180px); --ea-tilt: 16deg; }
-.ea-fly-orange { left: 86vw; top: 5vh; width: clamp(88px, 10vw, 165px); --ea-tilt: -28deg; }
-.ea-seals { right: 1vw; top: 36vh; width: 28px; }
-.ea-seals svg { width: 100%; }
+.ea-fly-red { left: 62vw; top: 11vh; --ea-tilt: 12deg; --ea-flip: -1; }
+.ea-fly-blue { left: 77vw; top: 25vh; width: clamp(96px, 11vw, 180px); --ea-tilt: -22deg; }
+.ea-fly-orange { left: 86vw; top: 5vh; width: clamp(88px, 10vw, 165px); --ea-tilt: -12deg; }
 
 /* At rest a cool grey veil lies over the meadow; waking lifts it. */
 .ea-rest { inset: 0; background: rgba(112,118,122,.26); transition: opacity 2.4s ease; }
@@ -144,10 +143,8 @@ html[data-theme="autumn"] body.on[data-motion="gentle"]:not(.hidden-page):not([d
   .ea-fly-red { left: 64vw; top: 4vh; width: 28vw; }
   .ea-fly-blue { left: 70vw; top: 54vh; width: 24vw; }
   .ea-fly-orange { left: 6vw; top: 52vh; width: 22vw; }
-  .ea-seals { display: none; }
 }
 @media (max-height: 540px) {
-  .ea-seals { display: none; }
 }
 /* Small screens bring the words and the drawing together, so the words get a slip of paper. */
 @media (max-aspect-ratio: 3 / 4), (max-height: 540px) {
