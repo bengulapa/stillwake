@@ -1,0 +1,58 @@
+html[data-theme="impression"] body {
+  --ink: #0f1c27; --muted: #152330; --accent: #6e2408; --bg2: #c3cdd3;
+  color-scheme: light; background: #a3b0b8; overflow-x: clip;
+}
+html[data-theme="impression"] body::before { background: linear-gradient(rgba(255,170,120,.08), rgba(255,170,120,.02) 60%, transparent); }
+html[data-theme="impression"] .orb i { display: none; }
+html[data-theme="impression"] #pebble .art-impression { display: block; }
+html[data-theme="impression"] #toggle { background: rgba(214,222,227,.62); border: 1px solid rgba(15,28,39,.55); }
+html[data-theme="impression"] #toggle:hover { background: rgba(230,235,238,.85); }
+html[data-theme="impression"] body.on #toggle { background: rgba(240,214,196,.8); }
+html[data-theme="impression"] :is(header, #status, #timer, #notice, footer) { text-shadow: 0 0 5px rgba(208,218,224,.95), 0 0 12px rgba(208,218,224,.8); }
+
+#impression-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+html[data-theme="impression"] #impression-scene { display: block; }
+/* A still sheet of canvas grain over the whole painting. */
+#impression-scene::after {
+  content: ""; position: absolute; inset: 0; opacity: .2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .95 0 0 0 0 .92 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+/* The painting is one 16:10 sheet that covers the window from the bottom. */
+.im-sheet { position: absolute; left: 50%; bottom: 0; width: max(100%, 160vh); aspect-ratio: 16 / 10; transform: translateX(-50%); }
+.im-sheet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.im-plane { position: absolute; inset: 0; }
+.im-glow { opacity: 0; transition: opacity 2.4s ease; }
+body.on .im-glow { opacity: 1; }
+
+.im-mist { position: absolute; left: -12%; width: 124%; top: 49%; height: 12%; background: radial-gradient(ellipse 30% 46% at 26% 50%, rgba(196,206,213,.62), transparent), radial-gradient(ellipse 34% 40% at 74% 54%, rgba(196,206,213,.55), transparent); }
+.im-mist-low { top: 58%; height: 10%; opacity: .6; }
+
+/* The reflection box is centred under the sun at x 590 of 1440. */
+.im-reflection { position: absolute; left: 34.03%; top: 57.2%; width: 13.89%; height: 37.8%; opacity: .5; transition: opacity 2.4s ease; }
+body.on .im-reflection { opacity: 1; }
+.im-glint { position: absolute; inset: 0; opacity: 0; animation: im-shimmer 9s ease-in-out infinite; }
+.im-glint:first-child { opacity: 1; }
+.im-glint:nth-child(2) { animation-delay: -3s; }
+.im-glint:nth-child(3) { animation-delay: -6s; }
+
+.im-boat { position: absolute; aspect-ratio: 220 / 130; animation: im-bob 7s ease-in-out infinite; }
+.im-boat-near { left: 37%; top: 72%; width: 14.5%; }
+.im-boat-mid { left: 25.5%; top: 63.5%; width: 8.5%; opacity: .72; animation-duration: 8.6s; animation-delay: -3s; }
+.im-boat-far { left: 30.5%; top: 55.5%; width: 4.8%; opacity: .46; animation-duration: 10s; animation-delay: -6s; }
+
+.im-mist { animation: im-drift 80s ease-in-out infinite alternate; }
+.im-mist-low { animation-duration: 57s; animation-direction: alternate-reverse; }
+:is(.im-glint, .im-boat, .im-mist) { animation-play-state: paused; }
+html[data-theme="impression"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
+  :is(.im-glint, .im-boat, .im-mist) { animation-play-state: running; }
+/* Without motion the reflection is a single steady layer. */
+html[data-theme="impression"] body:is([data-motion="still"], :not(.on)) .im-glint { animation: none; }
+
+@keyframes im-shimmer { 0%, 100% { opacity: 1; } 34%, 66% { opacity: 0; } }@keyframes im-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(3px) rotate(-.8deg); } }
+@keyframes im-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+
+/* On a narrow screen the boats move up and inward, clear of the footer. */
+@media (max-aspect-ratio: 3 / 4) {
+  .im-boat-near { left: 47%; top: 64.5%; width: 9.5%; }
+  .im-boat-far { left: 52%; top: 52%; }
+}
