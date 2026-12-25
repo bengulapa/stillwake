@@ -22,7 +22,7 @@ You cannot see the tops of the trees. You are not meant to.
 
 **Resting:** the sun is dim and the light shafts are faint.
 
-**Waking:** the sun and its light brighten, and the mist begins to drift.
+**Waking:** the sun and its light brighten, the mist begins to drift, warm motes lift through the light, and far among the trunks a small figure with a lantern slowly crosses the forest.
 
 ## Try this
 
@@ -36,7 +36,7 @@ You cannot see the tops of the trees. You are not meant to.
 - **A clear middle.** The trunks nearest the edges are the darkest and tallest, which leaves the clock on pale fog.
 - **Sun means awake.** The sun is bright only while a wake lock is really held.
 - **Words on the dark.** The footer rests on the dark ground, so its pale words always have something to sit on.
-- **Cheap to leave running.** Everything is drawn once. Only four wide mist layers slide, and the sun breathes. They change position and opacity and nothing else.
+- **Cheap to leave running.** Everything is drawn once. Only four wide mist layers slide, the sun breathes, fourteen small motes rise and one lantern walker crosses on a three-and-a-half-minute loop. They change position and opacity and nothing else.
 
 ## Tidbits
 
@@ -47,7 +47,7 @@ You cannot see the tops of the trees. You are not meant to.
 ## How it behaves
 
 - Time of day changes nothing; it is always the same still morning.
-- Stillness, hidden pages, hidden scenery and other themes stop the mist and the sun's breathing.
+- Stillness, hidden pages, hidden scenery and other themes stop the mist, motes, walker and the sun's breathing.
 - On tall, narrow screens only the middle of the forest shows, so the near dark trunks at the edges are cropped out.
 - The saved wallpaper keeps the scene as it stands, without text or controls.
 

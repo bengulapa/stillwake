@@ -44,6 +44,20 @@
     <path fill="url(#fg-shaft)" d="M850 150L778 640H846ZM890 150L930 640H1012ZM920 150L1100 640H1170Z"/>
   </svg>`;
 
+  // Warm motes lifting through the light, spread by a fixed sequence so the scene is the same every load.
+  let motes = '';
+  for (let i = 0; i < 14; i++) {
+    const x = 38 + ((i * 37) % 58), y = 30 + ((i * 53) % 60), s = 5 + (i % 4) * 2;
+    motes += `<i style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-duration:${16 + (i * 7) % 14}s;animation-delay:-${(i * 5) % 26}s"></i>`;
+  }
+
+  // A far-off wanderer with a lantern, drawn as one flat silhouette so mist can swallow it.
+  const walker = `<svg viewBox="0 0 40 90" aria-hidden="true">
+    <path fill="#5c6a70" d="M18 8a5 5 0 1 1 .1 0ZM14 16h9l3 30-2 38h-4l-1-26-2 26h-4l1-38Z"/>
+    <path stroke="#5c6a70" stroke-width="1.6" fill="none" d="M24 24l8 10"/>
+    <circle cx="33" cy="39" r="3" fill="#ffd98a"/>
+  </svg><b></b>`;
+
   Stillwake.theme('fog', {
     copy: {
       line: 'Walking on through the fog. Still awake at $(Get-Date -Format T)',
@@ -60,7 +74,9 @@
         <div class="fg-shafts"><div>${shafts}</div></div>
         ${rows[3]}
         <div class="fg-mist fg-mist-2"></div>
+        <div class="fg-motes">${motes}</div>
         ${rows[4]}
+        <div class="fg-walker"><div>${walker}</div></div>
         <div class="fg-mist fg-mist-3"></div>
         ${rows[5]}
         <div class="fg-mist fg-mist-4"></div>
