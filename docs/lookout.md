@@ -14,11 +14,11 @@ The job of a lookout is to stay awake so that others need not think about it.
 
 **The sky:** one wide wash that follows your hour, from indigo through rose, pale noon and gold, and back.
 
-**The ridges:** four flat bands of pines, each darker and nearer than the last.
+**The ridges:** four flat bands of pines, each darker and nearer than the last, with tall, squat and broken trees mixed in.
 
-**The hut:** a squat roof, a row of windows and a railed walkway, standing on stone piers.
+**The hut:** a squat roof, a row of windows and a railed walkway, standing on posts footed into the stone.
 
-**The far things:** a thin smoke wisp and two slow bands of mist.
+**The far things:** a thin smoke wisp that curls upward while awake, and two slow bands of mist.
 
 **Night:** a dim moon, stars, and ridges nearly as dark as the sky.
 

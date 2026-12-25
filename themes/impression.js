@@ -107,14 +107,27 @@
     return `<svg viewBox="0 0 200 340">${art}</svg>`;
   }
 
-  // A rowboat and two figures, drawn facing left in a 220 x 130 box.
-  function boat() {
+  // Three related but deliberately different rowboats: a broad skiff, a narrow
+  // punt and a small tilted dinghy. Each keeps its own silhouette and figure.
+  function boat(variant) {
+    if (variant === 1) return `<svg viewBox="0 0 220 130">
+      <path d="M8 78Q46 88 101 84Q164 80 211 65Q195 96 146 104L58 101Q24 96 8 78Z" fill="#1f3040"/>
+      <path d="M78 83Q75 66 84 53L81 45Q88 38 98 43Q105 51 99 60Q103 74 112 83Z" fill="#1f3040"/><circle cx="89" cy="35" r="7.5" fill="#1f3040"/>
+      <path d="M141 82Q136 68 143 58Q152 51 161 59Q169 69 165 82Z" fill="#263a4a"/><circle cx="149" cy="49" r="6.5" fill="#263a4a"/>
+      <path d="M91 54L39 108M149 67L199 100" stroke="#1f3040" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path d="M30 105q28 -5 56 2M74 113q34 -2 68 1M124 119q25 3 48 -3" stroke="#2c4356" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </svg>`;
+    if (variant === 2) return `<svg viewBox="0 0 220 130">
+      <path d="M25 72Q70 75 116 70Q164 64 204 72Q177 91 143 95L70 98Q39 92 25 72Z" fill="#203445"/>
+      <path d="M104 75Q103 60 111 49L108 42Q115 35 124 40Q131 48 124 57Q128 67 134 75Z" fill="#203445"/><circle cx="117" cy="32" r="7" fill="#203445"/>
+      <path d="M111 51L62 105M127 58L177 103" stroke="#203445" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M49 103q20 3 40 0M91 110q28 -3 54 1M143 104q20 4 39 0" stroke="#385064" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>`;
     return `<svg viewBox="0 0 220 130">
-      <path d="M12 76Q40 82 92 82Q160 82 208 70Q186 98 140 100L66 100Q34 96 12 76Z" fill="#1f3040"/>
-      <path d="M80 84Q84 62 94 50L90 44Q96 36 108 42Q114 50 106 60Q108 72 116 82Z" fill="#1f3040"/><circle cx="92" cy="33" r="8" fill="#1f3040"/>
-      <path d="M146 80Q138 66 146 56Q156 48 166 58Q174 68 170 80Z" fill="#243647"/><circle cx="149" cy="47" r="7" fill="#243647"/>
-      <path d="M98 52L44 112M152 66L196 104" stroke="#1f3040" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-      <path d="M36 106q22 -3 44 1M70 112q34 3 70 -1M104 120q22 2 40 -1M176 108q14 1 28 -1" stroke="#2c4356" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M18 81Q58 73 99 78Q148 84 202 74Q183 104 139 108L63 102Q33 97 18 81Z" fill="#243849"/>
+      <path d="M70 83Q72 68 83 57L80 49Q87 40 98 47Q105 55 98 64Q101 74 108 83Z" fill="#243849"/><circle cx="88" cy="39" r="7" fill="#243849"/>
+      <path d="M86 58L45 111M101 67L153 111" stroke="#243849" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M39 109q22 -4 45 1M81 116q27 2 53 -2M135 112q25 4 48 -2" stroke="#3b5366" stroke-opacity=".52" stroke-width="3.6" stroke-linecap="round" fill="none"/>
     </svg>`;
   }
 
@@ -131,10 +144,12 @@
           <div class="im-plane">${sheet(sky() + harbour() + sunDisc('#dd7a52', .82))}</div>
           <div class="im-plane im-glow">${sheet(glow())}</div>
           <div class="im-mist"></div><div class="im-mist im-mist-low"></div>
+          <div class="im-wave im-wave-a"><svg viewBox="0 0 900 120" preserveAspectRatio="none"><path d="M0 58q90-22 180 0t180 0t180 0t180 0t180 0M-30 92q90-18 180 0t180 0t180 0t180 0t180 0t180 0" fill="none"/></svg></div>
+          <div class="im-wave im-wave-b"><svg viewBox="0 0 900 120" preserveAspectRatio="none"><path d="M0 40q120 18 240 0t240 0t240 0t240 0M-40 82q100 20 200 0t200 0t200 0t200 0t200 0" fill="none"/></svg></div>
           <div class="im-reflection">${[0, 1, 2].map(() => `<div class="im-glint">${glint()}</div>`).join('')}</div>
-          <div class="im-boat im-boat-far">${boat()}</div>
-          <div class="im-boat im-boat-mid">${boat()}</div>
-          <div class="im-boat im-boat-near">${boat()}</div>
+          <div class="im-boat im-boat-far">${boat(2)}</div>
+          <div class="im-boat im-boat-mid">${boat(1)}</div>
+          <div class="im-boat im-boat-near">${boat(0)}</div>
         </div>
       </div>`,
       art: `<svg class="art art-impression" viewBox="0 0 64 44" aria-hidden="true">

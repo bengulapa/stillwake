@@ -15,13 +15,27 @@
     for (let i = 1; i < points.length; i++) {
       const [px, py] = points[i - 1], [x, y] = points[i];
       for (let at = px; at < x; ) {
-        const step = Math.min(x - at, random(gap * .7, gap * 1.5));
+        const step = Math.min(x - at, random(gap * .5, gap * 1.9));
         const ground = v => py + (y - py) * (v - px) / (x - px);
-        const height = random(low, high), mid = at + step / 2;
-        d += `L${at.toFixed(1)} ${ground(at).toFixed(1)}`
-          + `L${(mid - step * .14).toFixed(1)} ${(ground(mid) - height * .52).toFixed(1)}L${(mid - step * .28).toFixed(1)} ${(ground(mid) - height * .48).toFixed(1)}`
-          + `L${mid.toFixed(1)} ${(ground(mid) - height).toFixed(1)}`
-          + `L${(mid + step * .28).toFixed(1)} ${(ground(mid) - height * .48).toFixed(1)}L${(mid + step * .14).toFixed(1)} ${(ground(mid) - height * .52).toFixed(1)}`;
+        const kind = random(0, 1);
+        // Tall and narrow, ordinary, squat and broad, or a snag with a broken top.
+        const height = random(low, high) * (kind < .2 ? random(.45, .65) : kind > .9 ? random(1.1, 1.3) : random(.8, 1.05));
+        const lean = random(-.18, .18) * step, mid = at + step / 2 + lean;
+        const tiers = kind < .35 ? 1 : kind < .75 ? 2 : 3;
+        const broken = kind > .82 && kind < .9;
+        let pts = `L${at.toFixed(1)} ${ground(at).toFixed(1)}`;
+        for (let t = 0; t < tiers; t++) {
+          const f = .5 - t * .17, w = step * random(.28, .5) * (1 + (tiers - t) * .12);
+          pts += `L${(mid - w).toFixed(1)} ${(ground(mid) - height * f).toFixed(1)}L${(mid - w * .55).toFixed(1)} ${(ground(mid) - height * (f - .04)).toFixed(1)}`;
+        }
+        pts += broken
+          ? `L${(mid - step * .06).toFixed(1)} ${(ground(mid) - height * .86).toFixed(1)}L${(mid + step * .05).toFixed(1)} ${(ground(mid) - height * .78).toFixed(1)}`
+          : `L${mid.toFixed(1)} ${(ground(mid) - height).toFixed(1)}`;
+        for (let t = tiers - 1; t >= 0; t--) {
+          const f = .5 - t * .17, w = step * random(.28, .5) * (1 + (tiers - t) * .12);
+          pts += `L${(mid + w * .55).toFixed(1)} ${(ground(mid) - height * (f - .04)).toFixed(1)}L${(mid + w).toFixed(1)} ${(ground(mid) - height * f).toFixed(1)}`;
+        }
+        d += pts;
         at += step;
       }
     }
@@ -37,7 +51,8 @@
     <path class="lk-rock" d="M0 360L30 322L62 306L78 262L104 250L116 212L150 204L232 206L252 232L280 244L292 290L320 318L340 360Z"/>
     <path class="lk-facet" d="M116 212L150 204L142 258L104 300L78 262L104 250ZM232 206L252 232L246 290L218 250Z"/>
     <g class="lk-rock">
-      <path d="M118 176h8v34h-8ZM168 176h8v32h-8ZM222 176h8v34h-8Z"/>
+      <path d="M118 176h8v50h-8ZM168 176h8v50h-8ZM222 176h8v50h-8Z"/>
+      <path d="M110 208h24l3 8h-30ZM160 204h24l3 8h-30ZM214 206h24l3 8h-30Z"/>
       <path d="M100 170h148v9H100Z"/>
       <path d="M118 104h108v68H118Z"/>
       <path d="M94 108L164 58h16L250 108L244 113H100Z"/>
@@ -59,10 +74,12 @@
     <path d="M100 144h148" stroke="#3a2a1a" stroke-width="4" fill="none"/>
   </svg>`;
 
-  const smoke = `<svg viewBox="0 0 80 120">
+  const wisp = `<svg viewBox="0 0 80 120">
     <path d="M38 118C30 100 52 90 42 72C32 56 56 48 50 32C46 20 60 14 72 8" fill="none" stroke-width="7" stroke-linecap="round"/>
     <path d="M40 112C44 96 34 90 40 76C48 58 30 52 40 38" fill="none" stroke-width="3.5" stroke-linecap="round"/>
   </svg>`;
+
+  const smoke = [0, 1, 2].map(i => `<div class="lk-puff lk-puff-${i}">${wisp}</div>`).join('');
 
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const DEEP = [11, 22, 28];
