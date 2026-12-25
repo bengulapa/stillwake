@@ -1,0 +1,60 @@
+html[data-theme="zhuangzi"] body {
+  --ink: #f4f5f1; --muted: #e1e5e7; --accent: #cfd8dc; --bg2: #28313e;
+  background: linear-gradient(180deg, #303a49, #535f6e 48%, #66717d 68%, #2a343f) fixed;
+}
+/* Dusk deepens a little on waking, so the butterfly shines. */
+html[data-theme="zhuangzi"] body::before { background: linear-gradient(180deg, #27303f, #49566a 48%, #596674 68%, #232c37); }
+html[data-theme="zhuangzi"] body.on { --accent: #a4f2d6; }
+html[data-theme="zhuangzi"] .orb i { display: none; }
+html[data-theme="zhuangzi"] #pebble .art-zhuangzi { display: block; }
+html[data-theme="zhuangzi"] #toggle { background: rgba(20,27,37,.32); border: 1px solid rgba(244,245,241,.45); }
+html[data-theme="zhuangzi"] #toggle:hover { background: rgba(20,27,37,.5); }
+html[data-theme="zhuangzi"] body.on #toggle { border-color: rgba(164,242,214,.7); }
+html[data-theme="zhuangzi"] :is(header, #status, #timer, footer) { text-shadow: 0 1px 6px rgba(14,20,29,.7); }
+
+#zhuangzi-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+html[data-theme="zhuangzi"] #zhuangzi-scene { display: block; }
+/* A still sheet of paper grain over the whole painting. */
+#zhuangzi-scene::after {
+  content: ""; position: absolute; inset: 0; opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .89 0 0 0 0 .92 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+/* The landscape is one 16:10 sheet that covers the window from the bottom. */
+.zz-land { position: absolute; left: 50%; bottom: 0; width: max(100%, 160vh); aspect-ratio: 16 / 10; transform: translateX(-50%); }
+.zz-plane, .zz-plane svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zz-plane svg { display: block; overflow: visible; }
+/* The sleeper is the subject at rest and recedes once the dream begins. */
+.zz-scholar { transition: opacity 2.4s; }
+html[data-theme="zhuangzi"] body.on .zz-scholar { opacity: .34; }
+.zz-seal { position: absolute; left: clamp(14px, 3vw, 48px); top: 24px; width: 38px; height: 38px; opacity: .92; }
+
+.zz-dream { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s; }
+html[data-theme="zhuangzi"] body.on .zz-dream { opacity: 1; }
+.zz-flight, .zz-motes { position: absolute; inset: 0; }
+.zz-flight { transform-origin: 0 0; }
+.zz-bug { position: absolute; left: 0; top: 0; width: clamp(64px, 7vw, 108px); aspect-ratio: 5 / 4; translate: -50% -50%; }
+.zz-bug svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zz-bug .zz-glow { inset: -55% -40%; width: 180%; height: 210%; }
+.zz-wings { position: absolute; inset: 0; }
+.zz-motes i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #c6fbe6; opacity: 0; animation: zz-mote 20s linear infinite; }
+
+/* Motion happens only while awake; every other state leaves the dream where it is. */
+.zz-flight { animation: zz-flight 84s linear -3s infinite; }
+.zz-wings { animation: zz-flutter .72s ease-in-out infinite; }
+.zz-flight, .zz-wings, .zz-motes i { animation-play-state: paused; }
+html[data-theme="zhuangzi"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
+  :is(.zz-flight, .zz-wings, .zz-motes i) { animation-play-state: running; }
+/* Stillness rests the motes out of sight rather than holding them in mid-air. */
+html[data-theme="zhuangzi"] body[data-motion="still"] .zz-motes { display: none; }
+@keyframes zz-flutter { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.28); } }
+@keyframes zz-mote {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: .8; }
+  80% { opacity: .5; }
+  100% { transform: translate(34px, -16vh); opacity: 0; }
+}
+
+/* Upright screens frame the pine and the sleeper, between the status text and the footer. */
+@media (max-aspect-ratio: 3 / 4) {
+  .zz-land { width: 220vw; bottom: 15vh; transform: translateX(-24%); }
+}
