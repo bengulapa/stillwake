@@ -1,6 +1,6 @@
 # Stillwake: theme field notes
 
-Sixteen quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
+Seventeen quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
 
 | Theme | The place | When awake | Settings object |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Sixteen quiet places to leave a screen awake. Each page says what you see, why i
 | [Lookout](lookout.md) | A fire lookout above pine ridges, coloured by the hour | The haze lifts and the lamp comes on | A lookout hut |
 | [Fog](fog.md) | A misty forest of tall trunks fading into haze | The sun brightens and the mist drifts | A tall trunk |
 | [Early Autumn](autumn.md) | A pale handscroll meadow after Qian Xuan, with a frog on a folded lotus leaf | The grey lifts, the grasses sway and the dragonflies dart | A dragonfly |
+| [Shan shui](shanshui.md) | An ink landscape of mountains and water on silk | The silk warms, mist drifts and the boat rocks | Two small peaks |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 
