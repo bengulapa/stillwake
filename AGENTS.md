@@ -14,6 +14,10 @@ Stillwake is left open for hours, so every theme, existing and new, must cost ve
 
 Before finishing a theme change, measure it while awake at 1440 x 900 with 4x CPU throttling (Chrome DevTools). Non-canvas themes should keep the main thread under about 5% busy.
 
+## Checks and new themes
+
+Run `scripts\check.ps1` for the syntax and whitespace checks. The `new-stillwake-theme` skill in `.github/skills/` holds the checklist for adding a theme.
+
 ## Measuring a theme in a browser
 
 Test from `file:///C:/dev/study/stillwake/index.html`; `python -m http.server` is unreliable in the background here. With Playwright (`browser_run_code_unsafe`):
