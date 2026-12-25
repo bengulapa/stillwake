@@ -16,7 +16,7 @@ A fisherman sits in his small boat. He has been there a while.
 
 **The distance:** pale ranges behind, more wash than line.
 
-**The corners:** dark rocks at both. A wind-bent pine on the left, a small open pavilion on the right, and one red seal.
+**The corners:** dark rocks at both. A wind-bent pine on the left, and one red seal on the right.
 
 **The water:** a few long ripples, a boat, a fisherman and his line.
 
