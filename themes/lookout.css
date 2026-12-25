@@ -1,0 +1,67 @@
+html[data-theme="lookout"] body { overflow-x: clip; }
+html[data-theme="lookout"] .orb i { display: none; }
+/* The sun by day and the moon by night, where the sky preview button sits. */
+html[data-theme="lookout"] body::after {
+  /* The moon stays dim because it passes behind the clock at midnight. */
+  --orb: color-mix(in srgb, #5c618c calc(var(--h-stars, 0) * 100%), #ffeeb8);
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), var(--orb) 0 28px, transparent 29.5px),
+    radial-gradient(circle at var(--h-sun-x, 50%) var(--h-sun-y, 20%), color-mix(in srgb, var(--orb) 34%, transparent), transparent 170px);
+}
+html[data-theme="lookout"] #pebble .art-lookout { display: block; }
+html[data-theme="lookout"] :is(header, #status, #timer, #notice) { text-shadow: 0 0 6px var(--h-halo, #08081e), 0 0 14px color-mix(in srgb, var(--h-halo, #08081e) 60%, transparent); }
+
+/* The footer rests on the dark near ground, so its words are always pale. */
+html[data-theme="lookout"] body:not([data-show-scenery="false"]) :is(footer > .stats, .controls, #pebble) { --ink: #fff6e6; --muted: #fff6e6; --accent: #fff6e6; }
+html[data-theme="lookout"] body:not([data-show-scenery="false"]) :is(footer > .stats, .controls) { text-shadow: 0 0 6px rgba(0,0,0,.85); }
+html[data-theme="lookout"] body:not([data-show-scenery="false"]) footer[data-lk-backed] {
+  background: var(--h-near, #0c1520); box-shadow: 0 0 0 100vmax var(--h-near, #0c1520); clip-path: inset(0 -100vmax -100vmax);
+}
+
+#lookout-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; --lk-ground: 100px; --lk-height: clamp(110px, 32vh, 300px); }
+html[data-theme="lookout"] #lookout-scene { display: block; }
+#lookout-scene svg { display: block; }
+.lk-ridge { position: absolute; left: 0; width: 100%; height: var(--lk-height); bottom: calc(var(--lk-ground) - 2px); }
+.lk-far { fill: var(--h-ridge1, #1a2048); }
+.lk-mid { fill: var(--h-ridge2, #151b3c); }
+.lk-close { fill: var(--h-ridge3, #101731); }
+.lk-front, .lk-rock { fill: var(--h-near, #0c1520); }
+.lk-facet { fill: var(--h-ridge3, #101731); opacity: .55; }
+.lk-pane { fill: var(--h-ridge2, #151b3c); }
+.lk-rail { fill: none; stroke: var(--h-near, #0c1520); stroke-width: 3; }
+.lk-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--lk-ground); background: var(--h-near, #0c1520); }
+
+.lk-hut { position: absolute; right: 7vw; bottom: calc(var(--lk-ground) - 4px); width: min(26vw, 40vh, 360px); aspect-ratio: 340 / 360; }
+.lk-hut > svg, .lk-lamp, .lk-lamp svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lk-lamp { opacity: 0; transition: opacity 2.4s ease; }
+body.on .lk-lamp { opacity: 1; }
+
+/* At rest a cool grey veil lies over the land; waking lifts it. */
+.lk-rest { position: absolute; inset: 0; background: rgba(105,120,142,.26); transition: opacity 2.4s ease; }
+body.on .lk-rest { opacity: 0; }
+
+.lk-smoke { position: absolute; left: 17%; bottom: calc(var(--lk-ground) + var(--lk-height) * .7); width: 52px; height: 78px; opacity: .55; }
+.lk-smoke svg { width: 100%; height: 100%; stroke: var(--h-mist, #4a5078); }
+.lk-mist { position: absolute; left: -14%; width: 128%; height: calc(var(--lk-height) * .3); }
+.lk-mist::before {
+  content: ""; position: absolute; inset: 0; background: var(--h-mist, #4a5078); opacity: .55;
+  mask-image: radial-gradient(ellipse 26% 42% at 24% 50%, #000, transparent), radial-gradient(ellipse 34% 36% at 72% 56%, #000, transparent);
+}
+.lk-mist-far { bottom: calc(var(--lk-ground) + var(--lk-height) * .34); }
+.lk-mist-near { bottom: calc(var(--lk-ground) + var(--lk-height) * .14); }
+
+.lk-mist { animation: lk-drift 90s ease-in-out infinite alternate; }
+.lk-mist-near { animation-duration: 64s; animation-direction: alternate-reverse; }
+.lk-smoke { animation: lk-breathe 9s ease-in-out infinite; }
+:is(.lk-mist, .lk-smoke) { animation-play-state: paused; }
+html[data-theme="lookout"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
+  :is(.lk-mist, .lk-smoke) { animation-play-state: running; }
+@keyframes lk-drift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+@keyframes lk-breathe { 0%, 100% { opacity: .55; } 50% { opacity: .18; } }
+
+@media (max-aspect-ratio: 3 / 4) {
+  #lookout-scene { --lk-height: 18vh; }
+  /* The hut sinks a little into the ground so it stays below the words. */
+  .lk-hut { right: 2vw; width: 36vw; bottom: calc(var(--lk-ground) - 48px); }
+}
