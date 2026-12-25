@@ -1,0 +1,157 @@
+html[data-theme="autumn"] body {
+  --ink: #2d2418; --muted: #4a3e2c; --accent: #7a3b2a; --bg2: #f4ecd4;
+  color-scheme: light; background: #efe6cb; overflow-x: clip;
+}
+/* The low autumn light that fades in while a lock is held. */
+html[data-theme="autumn"] body::before {
+  background: radial-gradient(ellipse at 78% 8%, rgba(255,196,96,.4), rgba(255,206,120,.2) 42%, rgba(255,214,140,.06) 78%);
+}
+html[data-theme="autumn"] body.on { --accent: #9a4a22; }
+html[data-theme="autumn"] .orb i { display: none; }
+html[data-theme="autumn"] #pebble .art-autumn { display: block; stroke: var(--ink); }
+html[data-theme="autumn"] #toggle { background: rgba(247,240,220,.74); border: 1.5px solid #6b5a3a; }
+html[data-theme="autumn"] #toggle:hover { background: #f8f2de; }
+html[data-theme="autumn"] body.on #toggle { background: rgba(255,226,160,.8); }
+/* A halo of paper keeps words clear of the grasses behind them. */
+html[data-theme="autumn"] :is(header, #status, #timer, #notice, footer > .stats, .controls) { text-shadow: 0 0 4px #efe6cb, 0 0 10px #efe6cb; }
+
+#autumn-scene {
+  display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  --ea-ground: clamp(72px, 13vh, 130px);
+}
+html[data-theme="autumn"] #autumn-scene { display: block; }
+#autumn-scene svg { display: block; overflow: visible; }
+#autumn-scene > *, .ea-lotus > * { position: absolute; }
+
+/* Faint ochre stains at the top edge and a slight darkening toward the corners, like old paper. */
+.ea-paper {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 9% 6% at 12% -1%, rgba(196,160,92,.36), transparent),
+    radial-gradient(ellipse 11% 6% at 34% -1%, rgba(196,160,92,.3), transparent),
+    radial-gradient(ellipse 8% 5% at 57% -1%, rgba(196,160,92,.32), transparent),
+    radial-gradient(ellipse 10% 6% at 81% -1%, rgba(196,160,92,.28), transparent),
+    radial-gradient(ellipse 120% 100% at 50% 45%, transparent 62%, rgba(150,120,70,.2));
+}
+.ea-bed { left: 0; width: 100%; height: clamp(150px, 34vh, 330px); bottom: calc(var(--ea-ground) * .4); }
+.ea-weeds { left: 1vw; height: clamp(170px, 42vh, 380px); aspect-ratio: 420 / 384; bottom: calc(var(--ea-ground) * .3); }
+.ea-sway { height: clamp(260px, 74vh, 760px); aspect-ratio: 260 / 570; bottom: calc(var(--ea-ground) * .3); transform-origin: 50% 100%; }
+.ea-sway svg, .ea-fly svg, .ea-hopper svg, .ea-moth svg, .ea-bee svg { width: 100%; height: 100%; }
+.ea-sway-1 { left: 13vw; }
+.ea-sway-2 { left: 30vw; height: clamp(220px, 60vh, 620px); }
+.ea-sway-3 { left: 50vw; height: clamp(240px, 68vh, 700px); }
+.ea-lotus { right: 3vw; bottom: calc(var(--ea-ground) * .75); width: min(46vw, 70vh, 680px); aspect-ratio: 560 / 348; }
+.ea-lotus > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ea-frog { left: 36%; top: 31%; width: 20%; aspect-ratio: 120 / 90; transform-origin: 50% 100%; }
+.ea-frog svg { width: 100%; height: 100%; }
+
+/* The ground is a soft wash of paper that the plants dissolve into, so the footer rests on something quiet. */
+.ea-ground { left: 0; right: 0; bottom: 0; height: calc(var(--ea-ground) + 60px); background: linear-gradient(to bottom, rgba(239,230,203,0), rgba(239,230,203,.92) 60%, #efe6cb); }
+
+.ea-hopper { width: clamp(70px, 9vw, 150px); aspect-ratio: 194 / 90; bottom: calc(var(--ea-ground) * .4); transform-origin: 50% 100%; }
+.ea-hopper-a { left: 1.5vw; width: clamp(60px, 7vw, 120px); }
+.ea-hopper-katydid { left: 8vw; width: clamp(70px, 8vw, 135px); }
+
+.ea-moth { left: 26vw; top: 27vh; width: clamp(56px, 6.5vw, 104px); aspect-ratio: 120 / 90; }
+.ea-flap { width: 100%; height: 100%; }
+.ea-bee { left: 64vw; top: 46vh; width: clamp(28px, 3.2vw, 52px); aspect-ratio: 60 / 40; }
+
+.ea-fly { width: clamp(110px, 13vw, 210px); aspect-ratio: 200 / 90; }
+.ea-tilt { position: relative; width: 100%; height: 100%; transform: rotate(var(--ea-tilt, 0deg)); }
+.ea-tilt > svg { position: absolute; inset: 0; }
+.ea-wings { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.ea-wings svg { width: 100%; height: 100%; }
+.ea-fly-red { left: 62vw; top: 11vh; --ea-tilt: -14deg; }
+.ea-fly-blue { left: 77vw; top: 25vh; width: clamp(96px, 11vw, 180px); --ea-tilt: 16deg; }
+.ea-fly-orange { left: 86vw; top: 5vh; width: clamp(88px, 10vw, 165px); --ea-tilt: -28deg; }
+.ea-seals { right: 1vw; top: 36vh; width: 28px; }
+.ea-seals svg { width: 100%; }
+
+/* At rest a cool grey veil lies over the meadow; waking lifts it. */
+.ea-rest { inset: 0; background: rgba(112,118,122,.26); transition: opacity 2.4s ease; }
+body.on .ea-rest { opacity: 0; }
+
+.ea-sway-1 { animation: ea-sway 15s ease-in-out infinite alternate; }
+.ea-sway-2 { animation: ea-sway 21s ease-in-out -7s infinite alternate-reverse; }
+.ea-sway-3 { animation: ea-sway 18s ease-in-out -3s infinite alternate; }
+.ea-fly-red { animation: ea-dart 36s linear infinite; }
+.ea-fly-blue { animation: ea-hover-a 23s ease-in-out infinite alternate; }
+.ea-fly-orange { animation: ea-hover-b 29s ease-in-out infinite alternate; }
+.ea-wings { animation: ea-shimmer .45s ease-in-out infinite alternate; }
+.ea-fly-blue .ea-wings { animation-duration: .52s; animation-delay: -.2s; }
+.ea-fly-orange .ea-wings { animation-duration: .4s; animation-delay: -.1s; }
+.ea-moth { animation: ea-moth 21s ease-in-out infinite alternate; }
+.ea-flap { animation: ea-flap 1.6s ease-in-out infinite alternate; }
+.ea-bee { animation: ea-bee 17s ease-in-out infinite; }
+.ea-frog { animation: ea-breathe 4.6s ease-in-out infinite alternate; }
+.ea-hopper-a { animation: ea-hop 47s linear infinite; }
+.ea-hopper-katydid { animation: ea-lean 9s ease-in-out infinite alternate; }
+.ea-m { animation-play-state: paused; }
+html[data-theme="autumn"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .ea-m { animation-play-state: running; }
+
+@keyframes ea-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.4deg); } }
+@keyframes ea-shimmer { from { transform: scaleY(1); } to { transform: scaleY(.7); } }
+@keyframes ea-flap { from { transform: scaleX(1); } to { transform: scaleX(.42); } }
+@keyframes ea-breathe { from { transform: scale(1, 1); } to { transform: scale(1.015, 1.04); } }
+@keyframes ea-lean { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes ea-moth {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  35% { transform: translate(3vw, -3vh) rotate(5deg); }
+  70% { transform: translate(-1vw, 2vh) rotate(-2deg); }
+  100% { transform: translate(2vw, 4vh) rotate(4deg); }
+}
+@keyframes ea-bee {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(4vw, -4vh); }
+  40% { transform: translate(7vw, 1vh); }
+  60% { transform: translate(2vw, 5vh); }
+  80% { transform: translate(-3vw, 1vh); }
+}
+/* Hover, then a quick dart, then hover again. */
+@keyframes ea-dart {
+  0%, 14% { transform: translate(0, 0); animation-timing-function: ease-in-out; }
+  8% { transform: translate(.6vw, .8vh); }
+  16% { transform: translate(-1.4vw, -1vh); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18%, 40% { transform: translate(-12vw, 6vh); animation-timing-function: ease-in-out; }
+  29% { transform: translate(-11vw, 7.4vh); }
+  42% { transform: translate(-12.6vw, 5vh); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44%, 70% { transform: translate(-3vw, -3vh); animation-timing-function: ease-in-out; }
+  57% { transform: translate(-3.8vw, -2.2vh); }
+  72% { transform: translate(-3.2vw, -3.6vh); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  74%, 100% { transform: translate(0, 0); }
+}
+@keyframes ea-hover-a { from { transform: translate(0, 0); } to { transform: translate(-4vw, 5vh); } }
+@keyframes ea-hover-b { from { transform: translate(0, 0); } to { transform: translate(-3vw, 4vh); } }
+/* A rare hop to the right and, much later, back again. */
+@keyframes ea-hop {
+  0%, 58%, 90%, 100% { transform: translate(0, 0); }
+  60% { transform: translate(1.6vw, -3.2vh) rotate(-8deg); }
+  62%, 88% { transform: translate(3.2vw, 0); }
+  89% { transform: translate(1.6vw, -3.2vh) rotate(8deg); }
+}
+
+@media (max-aspect-ratio: 3 / 4) {
+  .ea-weeds { left: -4vw; height: 30vh; }
+  .ea-sway-1 { left: 20vw; height: 36vh; }
+  .ea-sway-2 { left: 44vw; height: 30vh; }
+  .ea-sway-3 { left: 64vw; height: 34vh; }
+  .ea-lotus { right: -10vw; width: 80vw; }
+  .ea-frog { top: 42%; left: 40%; }
+  .ea-hopper-a { left: 3vw; width: 20vw; }
+  .ea-hopper-katydid { left: 24vw; width: 22vw; }
+  .ea-moth { left: 6vw; top: 22vh; width: 15vw; }
+  .ea-bee { left: 78vw; top: 62vh; width: 8vw; }
+  .ea-fly-red { left: 64vw; top: 4vh; width: 28vw; }
+  .ea-fly-blue { left: 70vw; top: 54vh; width: 24vw; }
+  .ea-fly-orange { left: 6vw; top: 52vh; width: 22vw; }
+  .ea-seals { display: none; }
+}
+@media (max-height: 540px) {
+  .ea-seals { display: none; }
+}
+/* Small screens bring the words and the drawing together, so the words get a slip of paper. */
+@media (max-aspect-ratio: 3 / 4), (max-height: 540px) {
+  html[data-theme="autumn"] body:not([data-show-scenery="false"]) :is(#status, #timer) {
+    width: fit-content; max-width: 100%; margin-inline: auto; padding: 2px 10px; border-radius: 10px; background: rgba(239,230,203,.93);
+  }
+}
