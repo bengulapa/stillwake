@@ -25,6 +25,7 @@ Twenty quiet places to leave a screen awake. Each page says what you see, why it
 | [Petrichor](petrichor.md) | A rainy window at dusk with a warm streetlight | The drops fall, the light warms and the window grows with the hours | A rainy window |
 | [Celadon](celadon.md) | Crazed celadon glaze, seen very close | The crackle shows, takes tea and branches with the hours | A piece of glaze |
 | [Bamboo](bamboo.md) | A close, green bamboo grove with light through the leaves | Wind follows the weekday; shoots, birds, a snake and a panda arrive with time awake | A bamboo stalk |
+| [Clover](clover.md) | A deep green field of clover | Taps send a ripple of lighter green; flowers, bees, ladybirds, a butterfly and a snail arrive with time awake | A clover leaf |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 
