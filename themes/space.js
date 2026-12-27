@@ -113,7 +113,7 @@
     <div class="sp-rock"><div class="sp-rock-in">${rockSvg}</div></div>
     <div class="sp-shoot"><div class="sp-shoot-in">${shootSvg}</div></div>
     <div class="sp-comet"><div class="sp-comet-in">${cometSvg}</div></div>
-    <div class="sp-note"></div>
+    <div class="sp-note" data-wallpaper="hidden"></div>
     <div class="sp-mute"></div>
   </div>`;
 

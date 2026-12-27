@@ -55,9 +55,9 @@ body.on .sp-mute { opacity: 0; }
 .sp-gal { left: 5%; top: 40%; width: min(30vmin, 340px); height: min(15vmin, 170px); opacity: 0; transition: opacity 6s ease; }
 #space-scene.sp-s5 .sp-gal { opacity: .85; }
 
-.sp-shoot { left: 36%; top: 14%; width: min(11vmin, 120px); height: 8px; opacity: 0; transform: rotate(19deg); transform-origin: 0 50%; }
+.sp-shoot { left: 36%; top: 14%; width: min(11vmin, 120px); height: 8px; transform: rotate(19deg); transform-origin: 0 50%; }
 .sp-shoot-in { opacity: 0; }
-.sp-comet { left: -4%; top: 6%; width: min(36vmin, 400px); height: min(4.3vmin, 48px); transform: rotate(5deg); color: #b8c8ff; opacity: 0; }
+.sp-comet { left: -4%; top: 6%; width: min(36vmin, 400px); height: min(4.3vmin, 48px); transform: rotate(5deg); color: #b8c8ff; }
 .sp-comet-in { opacity: 0; }
 #space-scene[data-day="1"] .sp-comet { color: #cfd8e8; }
 #space-scene[data-day="2"] .sp-comet { color: #ff9a86; }
