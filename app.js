@@ -10,6 +10,7 @@ window.Stillwake = (() => {
   const statsEl = document.getElementById('stats');
   const clockEl = document.getElementById('clock');
   const dateEl = document.getElementById('date');
+  const themeIndicator = document.getElementById('theme-creature');
 
   const notice = document.getElementById('notice');
   const pad = n => String(n).padStart(2, '0');
@@ -66,6 +67,11 @@ window.Stillwake = (() => {
   function sync(now = new Date()) {
     app.sky.sync({ ...state(root.dataset.theme, now), stars: Boolean(currentTheme()?.stars) });
     themes.forEach(theme => theme.sync?.(state(theme.name, now)));
+    const indicator = currentTheme()?.indicator?.() || '';
+    themeIndicator.hidden = !indicator;
+    themeIndicator.textContent = indicator;
+    themeIndicator.title = indicator ? `Current creature: ${indicator}` : '';
+    themeIndicator.setAttribute('aria-label', indicator ? `Current creature: ${indicator}` : '');
   }
   // Brief effects from taps are cleared when the scene rests or changes.
   const settle = () => themes.forEach(theme => theme.settle?.());
@@ -383,6 +389,8 @@ window.Stillwake = (() => {
   const wallpaperStatus = document.getElementById('wallpaper-status');
   let wallpaperStatusTimer = null;
   wallpaperButton.addEventListener('click', async () => {
+    const capturedAt = new Date();
+    const timestamp = `${dayKey(capturedAt)}-${pad(capturedAt.getHours())}${pad(capturedAt.getMinutes())}${pad(capturedAt.getSeconds())}-${String(capturedAt.getMilliseconds()).padStart(3, '0')}`;
     clearTimeout(wallpaperStatusTimer);
     wallpaperButton.disabled = true;
     wallpaperButton.setAttribute('aria-busy', 'true');
@@ -413,7 +421,7 @@ window.Stillwake = (() => {
       const url = URL.createObjectURL(png);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `stillwake-${theme}-${canvas.width}x${canvas.height}.png`;
+      link.download = `stillwake-${theme}-${canvas.width}x${canvas.height}-${timestamp}.png`;
       document.body.append(link);
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       try {
@@ -457,7 +465,15 @@ window.Stillwake = (() => {
     }
   });
 
-  const themeList = document.querySelector('.themes');
+  const themeFavorites = document.getElementById('theme-favorites');
+  const openThemePicker = document.getElementById('open-theme-picker');
+  const themePicker = document.getElementById('theme-picker');
+  const closeThemePicker = document.getElementById('close-theme-picker');
+  const themeOptions = document.getElementById('theme-options');
+  const themePickerNotice = document.getElementById('theme-picker-notice');
+  let favoriteThemes = [];
+  const defaultFavorites = ['pond', 'zen', 'moon', 'hours'];
+
   function setTheme(name) {
     themes.forEach(theme => { if (theme.name !== name) theme.leave?.(); });
     settle();
@@ -468,12 +484,165 @@ window.Stillwake = (() => {
     root.toggleAttribute('data-sky', Boolean(theme.sky));
     root.toggleAttribute('data-stars', Boolean(theme.stars));
     paintTime();
-    themeList.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === name)));
+    themeFavorites.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === name));
+    });
+    themeOptions.querySelectorAll('[data-theme-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === name));
+    });
     pebble.setAttribute('aria-label', theme.copy.label);
     pebble.title = 'Open settings';
     if (!manualCopy.hidden) scriptText.value = MAKE_SCRIPT(theme.copy.line);
     sync();
   }
+
+  function normalizeFavorites(saved) {
+    let names = [];
+    try {
+      const parsed = JSON.parse(saved || 'null');
+      if (Array.isArray(parsed)) names = parsed.filter(name => typeof name === 'string');
+    } catch (error) {
+      notice.textContent = `Saved favorites could not be read. Using the default themes. ${message(error)}`;
+    }
+    names = [...new Set(names)].filter(name => themes.has(name)).slice(0, 4);
+    if (names.length >= 1) return names;
+    for (const name of [...defaultFavorites, ...themes.keys()]) {
+      if (names.length >= 4) break;
+      if (!names.includes(name) && themes.has(name)) names.push(name);
+    }
+    return names.length >= 1 ? names : [...themes.keys()].slice(0, 1);
+  }
+
+  function saveFavorites() {
+    saveSetting('nosleep-favorite-themes', JSON.stringify(favoriteThemes));
+  }
+
+  function renderThemePicker() {
+    themePickerNotice.textContent = `${favoriteThemes.length} of 4 themes pinned. Keep at least one pinned.`;
+    themeFavorites.replaceChildren();
+    favoriteThemes.forEach(name => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.theme = name;
+      button.textContent = name;
+      button.setAttribute('aria-pressed', String(root.dataset.theme === name));
+      button.addEventListener('click', () => {
+        setTheme(name);
+        saveSetting('nosleep-theme', name);
+      });
+      themeFavorites.append(button);
+    });
+
+    themeOptions.replaceChildren();
+    const groups = new Map();
+    themes.forEach(theme => {
+      const catalog = theme.catalog;
+      const groupName = catalog?.group || 'More scenes';
+      if (!groups.has(groupName)) {
+        const section = document.createElement('section');
+        section.className = 'theme-group';
+        const heading = document.createElement('h3');
+        heading.textContent = groupName;
+        const list = document.createElement('div');
+        list.className = 'theme-group-list';
+        list.setAttribute('role', 'list');
+        section.append(heading, list);
+        groups.set(groupName, { section, list, featured: Boolean(catalog?.featured) });
+      }
+      const row = document.createElement('div');
+      row.className = 'theme-option';
+      row.classList.toggle('theme-featured', Boolean(catalog?.featured));
+      row.setAttribute('role', 'listitem');
+
+      const choice = document.createElement('button');
+      choice.type = 'button';
+      choice.dataset.themeChoice = theme.name;
+      if (catalog?.colors) {
+        const swatches = document.createElement('span');
+        swatches.className = 'theme-swatches';
+        swatches.setAttribute('aria-hidden', 'true');
+        catalog.colors.forEach(color => {
+          const swatch = document.createElement('i');
+          swatch.style.backgroundColor = color;
+          swatches.append(swatch);
+        });
+        choice.append(swatches);
+      }
+      const copy = document.createElement('span');
+      copy.className = 'theme-choice-copy';
+      const title = document.createElement('span');
+      title.className = 'theme-choice-title';
+      title.textContent = theme.name;
+      if (catalog?.featured) {
+        const badge = document.createElement('span');
+        badge.className = 'theme-featured-badge';
+        badge.textContent = 'Featured';
+        title.append(badge);
+      }
+      copy.append(title);
+      if (catalog?.brief) {
+        const brief = document.createElement('span');
+        brief.className = 'theme-brief';
+        brief.textContent = catalog.brief;
+        copy.append(brief);
+      }
+      choice.append(copy);
+      choice.setAttribute('aria-pressed', String(root.dataset.theme === theme.name));
+      choice.addEventListener('click', () => {
+        setTheme(theme.name);
+        saveSetting('nosleep-theme', theme.name);
+        themePicker.close();
+      });
+
+      const favorite = document.createElement('button');
+      const pinned = favoriteThemes.includes(theme.name);
+      favorite.type = 'button';
+      favorite.className = 'theme-pin';
+      favorite.dataset.themeFavorite = theme.name;
+      favorite.setAttribute('aria-label', `${pinned ? 'Unpin' : 'Pin'} ${theme.name}`);
+      favorite.setAttribute('aria-pressed', String(pinned));
+      favorite.disabled = pinned ? favoriteThemes.length === 1 : favoriteThemes.length === 4;
+      favorite.title = favorite.disabled
+        ? pinned ? 'Keep at least one theme pinned.' : 'Unpin a theme before pinning another.'
+        : `${pinned ? 'Unpin' : 'Pin'} ${theme.name}`;
+      favorite.setAttribute('aria-describedby', 'theme-picker-notice');
+      favorite.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1 7 3 3v2H6v-2l3-3Z"/><path d="M12 15v6"/></svg>';
+      favorite.addEventListener('click', () => {
+        favoriteThemes = pinned
+          ? favoriteThemes.filter(name => name !== theme.name)
+          : [...favoriteThemes, theme.name];
+        saveFavorites();
+        renderThemePicker();
+        themeOptions.querySelector(`[data-theme-favorite="${theme.name}"]`).focus();
+      });
+
+      row.append(choice, favorite);
+      groups.get(groupName).list.append(row);
+    });
+    [...groups.values()].sort((a, b) => Number(b.featured) - Number(a.featured))
+      .forEach(group => themeOptions.append(group.section));
+  }
+
+  function setThemePickerOpen(open) {
+    if (open) {
+      themePicker.showModal();
+    } else themePicker.close();
+    openThemePicker.setAttribute('aria-expanded', String(open));
+  }
+
+  openThemePicker.addEventListener('click', () => setThemePickerOpen(!themePicker.open));
+  closeThemePicker.addEventListener('click', () => setThemePickerOpen(false));
+  themePicker.addEventListener('close', () => {
+    openThemePicker.setAttribute('aria-expanded', 'false');
+    openThemePicker.focus();
+  });
+  themePicker.addEventListener('click', event => {
+    if (event.target === themePicker) {
+      const bounds = themePicker.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) setThemePickerOpen(false);
+    }
+  });
 
   // Adds a theme's elements to the page. Scene roots use class="scene" so they can all be hidden at once.
   function mount({ name, markup = {} }) {
@@ -481,15 +650,6 @@ window.Stillwake = (() => {
     if (markup.orb) btn.insertAdjacentHTML('beforebegin', markup.orb);
     if (markup.art) pebble.insertAdjacentHTML('beforeend', markup.art);
     if (markup.dialog) wallpaperStatus.insertAdjacentHTML('beforebegin', markup.dialog);
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.theme = name;
-    button.textContent = name;
-    button.addEventListener('click', () => {
-      setTheme(name);
-      saveSetting('nosleep-theme', name);
-    });
-    themeList.append(button);
   }
 
   const motionBtn = document.getElementById('motion');
@@ -525,6 +685,8 @@ window.Stillwake = (() => {
   function start() {
     themes.forEach(mount);
     themes.forEach(theme => theme.setup?.());
+    favoriteThemes = normalizeFavorites(readSetting('nosleep-favorite-themes'));
+    renderThemePicker();
     const saved = readSetting('nosleep-theme');
     setTheme(themes.has(saved) ? saved : themes.keys().next().value);
     themes.forEach(theme => theme.ready?.());

@@ -38,6 +38,7 @@
   let visitor = null;
 
   app.theme('hours', {
+    catalog: { group: 'Living landscapes', brief: 'An open sky that follows your clock, from amber to stars.', colors: ['#d7a46d', '#a8c8df', '#202744'] },
     copy: {
       line: 'The hours drift by. Still awake at $(Get-Date -Format T)',
       ok: 'The sand has turned. A keep-alive script is in your clipboard. Paste it into Windows PowerShell.',

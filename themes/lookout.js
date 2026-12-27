@@ -104,6 +104,7 @@
   }
 
   app.theme('lookout', {
+    catalog: { group: 'Living landscapes', brief: 'A lonely lookout above layered pine ridges and shifting light.', colors: ['#e6b578', '#697d79', '#253b45'] },
     copy: {
       line: 'Keeping watch from the lookout. Still awake at $(Get-Date -Format T)',
       ok: 'The watch log is in your clipboard. Paste it into Windows PowerShell.',

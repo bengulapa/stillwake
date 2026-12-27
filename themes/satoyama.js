@@ -280,6 +280,7 @@
   }
 
   Stillwake.theme('satoyama', {
+    catalog: { group: 'Ink & paint', brief: 'A spring hill village, plum blossom and mist on aged silk.', colors: ['#dedbd2', '#71816a', '#9a4314'] },
     copy: {
       line: 'Mist lifts over the satoyama and the packhorse climbs home. Still awake at $(Get-Date -Format T)',
       ok: 'A spring morning is folded into your clipboard. Paste it into Windows PowerShell.',

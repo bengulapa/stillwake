@@ -237,6 +237,7 @@
   }
 
   app.theme('makahiya', {
+    catalog: { group: 'Living landscapes', brief: 'A dusk garden of shy leaves that fold beneath your touch.', colors: ['#0c1810', '#64815c', '#eab0d2'] },
     copy: {
       line: 'The makahiya leaves open again. Still awake at $(Get-Date -Format T)',
       ok: 'A shy leaf is in your clipboard. Paste it into Windows PowerShell.',

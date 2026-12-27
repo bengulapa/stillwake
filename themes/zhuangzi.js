@@ -213,6 +213,7 @@
   }
 
   Stillwake.theme('zhuangzi', {
+    catalog: { group: 'Ink & paint', brief: 'An ink-wash butterfly dream beneath a quiet dusk moon.', colors: ['#28313e', '#889aa6', '#a4f2d6'] },
     copy: {
       line: 'Zhuang Zhou or the butterfly? Either way, still awake at $(Get-Date -Format T)',
       ok: 'The dream is folded into your clipboard. Paste it into Windows PowerShell.',

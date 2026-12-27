@@ -132,6 +132,7 @@
   }
 
   app.theme('impression', {
+    catalog: { group: 'Ink & paint', brief: 'A misty painted harbour with an orange sun and rocking boats.', colors: ['#c3cdd3', '#526674', '#ca6232'] },
     copy: {
       line: 'First light on the harbour. Still awake at $(Get-Date -Format T)',
       ok: 'The sunrise is in your clipboard. Paste it into Windows PowerShell.',

@@ -40,6 +40,7 @@ function drawPhase() {
 }
 
 Stillwake.theme('moon', {
+  catalog: { group: 'Quiet rituals', brief: "Today's lunar phase, honey moonlight and drifting clouds.", colors: ['#12110f', '#554a38', '#e7c884'] },
   copy: {
     line: 'A star keeps watch in the warm moonlight at $(Get-Date -Format T), still awake',
     ok: 'A little starlight is in your clipboard. Paste it into Windows PowerShell.',

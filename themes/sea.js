@@ -1,5 +1,6 @@
 // Sea: layered swells that rise while awake. All motion is CSS.
 Stillwake.theme('sea', {
+  catalog: { group: 'Living landscapes', brief: 'Three seaglass water layers, from calm ripple to gentle swell.', colors: ['#31585e', '#608d91', '#b4d0cb'] },
   copy: {
     line: 'The tide rolls gently. Still awake by the sea at $(Get-Date -Format T)',
     ok: 'A sea breeze is in your clipboard. Paste it into Windows PowerShell.',

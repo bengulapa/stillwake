@@ -19,6 +19,11 @@ Those lines in `index.html` are the only shared code a new theme should need.
 
 ```js
 Stillwake.theme('example', {
+  catalog: {
+    group: 'Living landscapes',
+    brief: 'A short description of the scene and what makes it different.',
+    colors: ['#111111', '#447755', '#eeeeee']
+  },
   copy: {
     line: 'Still awake at $(Get-Date -Format T)',       // printed by the Windows script
     ok: 'Copied. Paste it into Windows PowerShell.',
@@ -48,6 +53,8 @@ Only `copy` is required.
 
 | Field | Purpose |
 |---|---|
+| `catalog` | `{ group, brief, colors, featured? }`: gallery group, short description and representative color swatches; `featured: true` gives a distinctive full-width presentation |
+| `indicator()` | optional short text beside the picker for the selected theme, such as Umwelt's current creature |
 | `markup.scene` | scenery behind the page; give the root `class="scene"` so it can be hidden |
 | `markup.orb` | art inside the circle, also marked `class="scene"` |
 | `markup.art` | the settings button's icon, `class="art art-<name>"` |

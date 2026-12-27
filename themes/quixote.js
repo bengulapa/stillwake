@@ -124,6 +124,7 @@
   }
 
   app.theme('quixote', {
+    catalog: { group: 'Living landscapes', brief: 'Green hills, gathering windmills and a slow bank of fog.', colors: ['#dfd2b4', '#8da17b', '#71674f'] },
     copy: {
       line: 'The sails turn slowly. Still awake on the open plain at $(Get-Date -Format T)',
       ok: 'A little wind is in your clipboard. Paste it into Windows PowerShell.',

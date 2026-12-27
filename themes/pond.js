@@ -109,6 +109,7 @@
   }
 
   app.theme('pond', {
+    catalog: { group: 'Quiet rituals', brief: 'Organic ripples and passing koi in a deep, still pond.', colors: ['#0a161c', '#31585e', '#9cc7c9'] },
     copy: {
       line: '*plink* a ripple crossed the pond at $(Get-Date -Format T), still awake',
       ok: 'Plink. A ripple is in your clipboard. Paste it into Windows PowerShell.',
@@ -117,13 +118,7 @@
     },
     markup: {
       scene: '<div id="touch-ripples" class="scene" aria-hidden="true"></div>',
-      orb: `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-          <filter id="wobble" x="-50%" y="-50%" width="200%" height="200%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" result="n"/>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-        </svg>
-        <div class="ripples scene"><b></b><b></b><b></b><b></b></div>`,
+      orb: '<div class="ripples scene"><b></b><b></b><b></b><b></b></div>',
       art: `<svg class="art art-pond" viewBox="0 0 64 44" aria-hidden="true">
         <defs>
           <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">

@@ -1,5 +1,6 @@
 // Zen: the base look of the page, with a singing bowl for settings.
 Stillwake.theme('zen', {
+  catalog: { group: 'Quiet rituals', brief: 'Breathing rings and a singing bowl in warm twilight.', colors: ['#14131a', '#2f4a3f', '#b9a7c9'] },
   copy: {
     line: '*ding* breathe in, breathe out. Still awake at $(Get-Date -Format T)',
     ok: 'Ding. A calm breath is in your clipboard. Paste it into Windows PowerShell.',

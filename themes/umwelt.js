@@ -15,6 +15,7 @@
     octopus: { name: 'an octopus', from: 'Edge', senses: 'Arms that think and skin that sees. Tentacles feel their way while spots of colour bloom and fade.' },
     tick: { name: 'a tick', from: 'every other browser', senses: 'The classic umwelt: only warmth, a whiff of butyric acid and the brush of fur.' }
   };
+  const creatureLabel = creature => CREATURES[creature].name.replace(/^(?:a|an) /, '');
   const creatureFor = browser => ({ Chromium: 'bee', Firefox: 'snake', Safari: 'bat', Edge: 'octopus' })[browser] || 'tick';
   let borrowedCreature = null;
   let environment = null, approximateLocation = null, locationPending = false, locationRevision = 0;
@@ -601,6 +602,15 @@
   }
 
   app.theme('umwelt', {
+    catalog: {
+      group: 'Beyond the landscape', featured: true,
+      brief: 'Borrow the senses of a bee, viper, bat, octopus or tick. Your browser, clock and attention shape a world of your own.',
+      colors: ['#10162b', '#c5d2c6', '#b99ed1', '#f6c343']
+    },
+    indicator() {
+      const env = currentEnvironment();
+      return creatureLabel(borrowedCreature || creatureFor(env.browser));
+    },
     copy: {
       line: 'Every creature lives in its own world. Still awake in yours at $(Get-Date -Format T)',
       ok: 'A new perspective is in your clipboard. Paste it into Windows PowerShell.',

@@ -59,6 +59,7 @@
   </svg><b></b>`;
 
   Stillwake.theme('fog', {
+    catalog: { group: 'Living landscapes', brief: 'Tall forest trunks, warm shafts of sun and a distant wanderer.', colors: ['#e3e8e9', '#8b9fa5', '#263b35'] },
     copy: {
       line: 'Walking on through the fog. Still awake at $(Get-Date -Format T)',
       ok: 'The path is in your clipboard. Paste it into Windows PowerShell.',

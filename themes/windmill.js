@@ -124,6 +124,7 @@
   }
 
   app.theme('windmill', {
+    catalog: { group: 'Ink & paint', brief: 'A leaning mill and a wandering knight, inked on yellow paper.', colors: ['#f5e6ac', '#7a3c07', '#17130b'] },
     copy: {
       line: 'Tilting at windmills. Still awake at $(Get-Date -Format T)',
       ok: 'The charge is in your clipboard. Paste it into Windows PowerShell.',

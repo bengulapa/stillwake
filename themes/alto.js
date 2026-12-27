@@ -36,6 +36,7 @@
   }
 
   app.theme('alto', {
+    catalog: { group: 'Living landscapes', brief: 'Wind-cut dunes and a small surfer beneath a changing sky.', colors: ['#d9b483', '#b78365', '#36334f'] },
     copy: {
       line: 'The dunes drift on. Still awake beneath the desert sky at $(Get-Date -Format T)',
       ok: 'A desert breeze is in your clipboard. Paste it into Windows PowerShell.',
