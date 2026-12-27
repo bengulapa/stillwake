@@ -74,25 +74,29 @@
   </svg>`;
 
   // Wiped patches, about the size of a hand: soft, uneven smears of clearer glass. [x, y, tilt, scale]
-  const HANDS = [[180, 190, -24, 1], [1040, 360, 20, 1], [150, 430, 14, 1.05], [1070, 520, -18, .95], [320, 590, 26, 1], [880, 610, -22, 1],
-    [300, 320, -12, .95], [930, 150, 18, .9], [100, 300, 30, 1], [1100, 200, -16, .9], [250, 510, 10, .9], [960, 500, -30, .95]];
+  const HANDS = [[180, 190, -24, 1], [1040, 360, 20, 1], [150, 430, 14, 1.05], [1070, 520, -18, .95], [320, 590, 26, 1], [880, 610, -22, 1]];
   const SMEAR = [[0, 0, 44, 58], [-30, 18, 22, 40], [26, -14, 20, 46], [6, 44, 30, 20]];
 
   function hand([x, y, tilt, s], grad) {
     return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})" fill="url(#${grad})">` +
       SMEAR.map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`).join('') + '</g>';
   }
+  // A faint bright edge where the cloth passed, so a wipe reads as a wipe.
+  const edge = ([x, y, tilt, s], slot) => `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})"><g fill="url(#pt-l${slot})"><ellipse cx="-14" cy="4" rx="34" ry="66"/><ellipse cx="18" cy="-6" rx="30" ry="60"/></g><path d="M-40-34Q-50 0-36 40" fill="none" stroke="#e8f1f7" stroke-opacity=".09" stroke-width="2" stroke-linecap="round"/></g>`;
+
   // The haze on the glass; each hand wipes a hole in it through a mask.
   function fog(slot, count) {
     return `<svg class="pt-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="pt-h${slot}"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".45" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pt-h${slot}"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pt-l${slot}"><stop offset="0" stop-color="#dce9f1" stop-opacity=".16"/><stop offset=".6" stop-color="#dce9f1" stop-opacity=".07"/><stop offset="1" stop-color="#dce9f1" stop-opacity="0"/></radialGradient>
         <radialGradient id="pt-c${slot}"><stop offset="0" stop-color="#c4d3dd" stop-opacity=".16"/><stop offset="1" stop-color="#c4d3dd" stop-opacity="0"/></radialGradient>
         <linearGradient id="pt-f${slot}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d91a0" stop-opacity=".16"/><stop offset=".6" stop-color="#8ea2b0" stop-opacity=".26"/><stop offset="1" stop-color="#9db0bc" stop-opacity=".36"/></linearGradient>
         <mask id="pt-m${slot}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="750"><rect width="1200" height="750" fill="#fff"/>${HANDS.slice(0, count).map(h => hand(h, `pt-h${slot}`)).join('')}</mask>
       </defs>
       <g mask="url(#pt-m${slot})"><rect width="1200" height="750" fill="url(#pt-f${slot})"/>
         <g fill="url(#pt-c${slot})"><ellipse cx="300" cy="260" rx="380" ry="150"/><ellipse cx="900" cy="430" rx="420" ry="170"/><ellipse cx="520" cy="620" rx="480" ry="150"/></g></g>
+              ${HANDS.slice(0, count).map(h => edge(h, slot)).join('')}
     </svg>`;
   }
 

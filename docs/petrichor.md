@@ -35,7 +35,7 @@ Counted only while a wake lock is really held, and reset when you let the screen
 | 60 minutes | A snail on the sill |
 | 120 minutes | A frog beside it, and one more rivulet. This is the last stage. |
 
-**The wipes.** Every hour awake, three more clear patches, each about the size of a hand, appear in the mist as if someone had wiped the glass with a palm, up to twelve after four hours. They are only fog and a mask, so they cost nothing to leave open.
+**The wipes.** Every hour awake, three more clear patches, each about the size of a hand, appear in the mist as if someone had wiped the glass with a palm, up to six after two hours. Each leaves a faint bright edge where the cloth passed. They are only fog and a mask, so they cost nothing to leave open.
 
 ## The reasoning
 
