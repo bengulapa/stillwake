@@ -35,7 +35,7 @@ Counted only while a wake lock is really held, and reset when you let the screen
 | 60 minutes | A snail on the sill |
 | 120 minutes | A frog beside it, and one more rivulet. This is the last stage. |
 
-**The handprints.** Every hour awake, three more clear patches, each about the size of a hand, appear in the mist as if someone had wiped the glass, up to twelve after four hours. They are only fog and a mask, so they cost nothing to leave open.
+**The wipes.** Every hour awake, three more clear patches, each about the size of a hand, appear in the mist as if someone had wiped the glass with a palm, up to twelve after four hours. They are only fog and a mask, so they cost nothing to leave open.
 
 ## The reasoning
 
@@ -63,4 +63,4 @@ Counted only while a wake lock is really held, and reset when you let the screen
 
 - The weekday tempo is a mood, not a forecast. It does not know the weather.
 - The stages come from time awake in this session, and are not saved; letting the screen rest starts the window again at the first view.
-- The handprints are stylised; they are the same shapes, rotated and scaled.
+- The wipes are stylised; they are the same smear shape, rotated and scaled.

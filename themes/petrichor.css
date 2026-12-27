@@ -15,10 +15,10 @@ html[data-theme="petrichor"] body:not([data-show-scenery="false"]) :is(footer > 
 #petrichor-scene {
   display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: #0f1822;
   /* The window width sets the size of the drops; the weekday sets the tempo and the strength of the streaks. */
-  --drop: clamp(6px, .62vw, 12px); --tempo: 1; --rain: 1; --sill: max(104px, 13vh);
+  --drop: clamp(6px, .62vw, 12px); --tempo: 1; --rain: 1; --sill: max(170px, 19vh);
 }
 html[data-theme="petrichor"] #petrichor-scene { display: block; }
-@media (max-width: 600px) { #petrichor-scene { --sill: 200px; } }
+@media (max-width: 600px) { #petrichor-scene { --sill: 250px; } }
 #petrichor-scene[data-day="1"] { --tempo: 1.9; --rain: .45; }
 #petrichor-scene[data-day="2"] { --tempo: 1.65; --rain: .55; }
 #petrichor-scene[data-day="3"] { --tempo: 1.4; --rain: .65; }
@@ -54,8 +54,8 @@ html[data-theme="petrichor"] body:not([data-show-scenery="false"]) footer::befor
 .pt-s2 .pt-puddle, .pt-s3 .pt-lit, .pt-s4 .pt-snail, .pt-s5 .pt-frog { opacity: 1; }
 .pt-creature { position: absolute; bottom: var(--sill); }
 .pt-creature svg { display: block; width: 100%; height: auto; }
-.pt-snail { left: 12%; width: clamp(44px, 4.6vw, 68px); margin-bottom: -2px; }
-.pt-frog { right: 17%; width: clamp(58px, 6.2vw, 92px); margin-bottom: -2px; }
+.pt-snail { left: 12%; width: clamp(44px, 4.6vw, 68px); margin-bottom: 3px; }
+.pt-frog { right: 17%; width: clamp(58px, 6.2vw, 92px); margin-bottom: 3px; }
 .pt-puddle { position: absolute; width: clamp(60px, 9vw, 150px); height: clamp(14px, 2vw, 32px); border-radius: 50%; background: radial-gradient(ellipse, rgba(170,195,215,.22), rgba(170,195,215,.06) 60%, transparent 72%); }
 .pt-puddle-1 { left: 26%; top: 72%; }
 .pt-puddle-2 { left: 68%; top: 80%; }

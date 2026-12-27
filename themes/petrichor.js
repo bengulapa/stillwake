@@ -7,19 +7,23 @@
   // Distant buildings along the horizon: [x, width, roofline].
   const BUILDINGS = [[0, 92, 262], [92, 70, 284], [162, 112, 244], [274, 82, 290], [356, 132, 268], [488, 70, 298], [558, 102, 276],
     [660, 90, 302], [750, 112, 266], [862, 60, 296], [1062, 72, 286], [1134, 70, 258], [922, 140, 252]];
-  const lit = (i, c, r) => (i * 7 + c * 5 + r * 3) % 6 === 0;
+  // Lit windows stay inside their building, above the horizon and clear of the hills, trees and lamp posts; the two buildings behind the phone's button stay dark.
+  const NOLIT = [10, 12];
+  const lit = (i, c, r) => !NOLIT.includes(i) && ((i * 73 + c * 31 + r * 17 + i * c * 11) % 100) < 24;
+  const blocked = (x, y) => ((x - 70) / 135) ** 2 + ((y - 300) / 64) ** 2 < 1 || ((x - 250) / 105) ** 2 + ((y - 312) / 50) ** 2 < 1 ||
+    (x > 985 && x < 1012) || (x > 195 && x < 222);
 
   function windows(onlyLit) {
     let out = '';
     BUILDINGS.forEach(([x, w, top], i) => {
-      for (let c = 0; c < Math.floor((w - 10) / 16); c++) for (let r = 0; r < 4; r++) {
-        if (onlyLit !== lit(i, c, r)) continue;
-        out += `<rect x="${x + 9 + c * 16}" y="${top + 10 + r * 17}" width="7" height="9" rx="1"/>`;
+      for (let c = 0; c < Math.floor((w - 10) / 14); c++) for (let r = 0; r < 4; r++) {
+        const wx = x + 8 + c * 14, wy = top + 9 + r * 15;
+        if (onlyLit !== lit(i, c, r) || wy + 6 > 322 || blocked(wx + 2, wy + 3)) continue;
+        out += `<rect x="${wx}" y="${wy}" width="5" height="6" rx=".8"/>`;
       }
     });
     return out;
   }
-
   const buildings = BUILDINGS.map(([x, w, top], i) => `<rect x="${x}" y="${top}" width="${w}" height="${345 - top}" fill="${i % 2 ? '#0e151b' : '#111a21'}"/>`).join('');
 
   const backdrop = `<svg class="pt-svg" ${VIEW}>
@@ -54,7 +58,7 @@
     <ellipse cx="206" cy="470" rx="40" ry="130" fill="url(#pt-hot)" opacity=".34"/>
   </svg>`;
 
-  const litWindows = `<svg class="pt-svg pt-windows" ${VIEW}><g fill="#ffcf85">${windows(true)}</g></svg>`;
+  const litWindows = `<svg class="pt-svg pt-windows" ${VIEW}><g fill="#e3b06c" opacity=".78">${windows(true)}</g></svg>`;
 
   // Beads on the glass, grown from a fixed sequence so the pane is the same on every load.
   let beads = '';
@@ -69,23 +73,22 @@
     <g fill="url(#pt-bead)">${beads}</g>
   </svg>`;
 
-  // Wiped patches, the size of a hand: a palm, four fingers and a thumb. [x, y, tilt, scale]
-  const HANDS = [[520, 560, -14, 1], [840, 500, 12, .95], [300, 420, -8, 1.05], [690, 610, 10, .9], [960, 300, 16, 1], [420, 250, -18, .95],
-    [130, 560, -10, 1], [1060, 560, 14, 1.05], [760, 180, 8, .9], [220, 200, -12, 1], [610, 340, 6, .95], [890, 400, -6, 1]];
-  const FINGERS = [[-27, -62, -14, 9, 30], [-9, -74, -4, 9, 32], [10, -74, 4, 9, 31], [28, -61, 14, 8, 27], [-48, -10, -62, 11, 28]];
+  // Wiped patches, about the size of a hand: soft, uneven smears of clearer glass. [x, y, tilt, scale]
+  const HANDS = [[180, 190, -24, 1], [1040, 360, 20, 1], [150, 430, 14, 1.05], [1070, 520, -18, .95], [320, 590, 26, 1], [880, 610, -22, 1],
+    [300, 320, -12, .95], [930, 150, 18, .9], [100, 300, 30, 1], [1100, 200, -16, .9], [250, 510, 10, .9], [960, 500, -30, .95]];
+  const SMEAR = [[0, 0, 44, 58], [-30, 18, 22, 40], [26, -14, 20, 46], [6, 44, 30, 20]];
 
   function hand([x, y, tilt, s], grad) {
-    return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})" fill="url(#${grad})"><ellipse rx="40" ry="48"/>` +
-      FINGERS.map(([fx, fy, rot, rx, ry]) => `<ellipse cx="${fx}" cy="${fy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${fx} ${fy})"/>`).join('') + '</g>';
+    return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})" fill="url(#${grad})">` +
+      SMEAR.map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`).join('') + '</g>';
   }
-
   // The haze on the glass; each hand wipes a hole in it through a mask.
   function fog(slot, count) {
     return `<svg class="pt-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="pt-h${slot}"><stop offset="0" stop-color="#000"/><stop offset=".4" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pt-h${slot}"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".45" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         <radialGradient id="pt-c${slot}"><stop offset="0" stop-color="#c4d3dd" stop-opacity=".16"/><stop offset="1" stop-color="#c4d3dd" stop-opacity="0"/></radialGradient>
-        <linearGradient id="pt-f${slot}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d91a0" stop-opacity=".12"/><stop offset=".6" stop-color="#8ea2b0" stop-opacity=".2"/><stop offset="1" stop-color="#9db0bc" stop-opacity=".3"/></linearGradient>
+        <linearGradient id="pt-f${slot}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d91a0" stop-opacity=".16"/><stop offset=".6" stop-color="#8ea2b0" stop-opacity=".26"/><stop offset="1" stop-color="#9db0bc" stop-opacity=".36"/></linearGradient>
         <mask id="pt-m${slot}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="750"><rect width="1200" height="750" fill="#fff"/>${HANDS.slice(0, count).map(h => hand(h, `pt-h${slot}`)).join('')}</mask>
       </defs>
       <g mask="url(#pt-m${slot})"><rect width="1200" height="750" fill="url(#pt-f${slot})"/>
