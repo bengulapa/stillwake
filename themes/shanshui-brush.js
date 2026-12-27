@@ -2082,8 +2082,10 @@
     for (let i = 0; i < 10; i++) rand();
   }
 
-  const SILK = [227, 210, 168];
-  const INK = [36, 47, 44];
+  const SILK0 = [227, 210, 168], INK0 = [36, 47, 44];
+  // Shan shui paints ink on warm silk; the scroll paints grey ink on plain paper, as the original does.
+  const PAPER = [236, 233, 224], GREY = [40, 42, 40];
+  let SILK = SILK0, INK = INK0;
   const hex = colour => '#' + colour.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
   const mix = t => hex(SILK.map((v, i) => v + (INK[i] - v) * t));
 
@@ -2113,9 +2115,16 @@
     return `<g transform="translate(0 ${base}) scale(1 ${stretch}) translate(0 ${-base})">${wash(id, apex, base) + tint(body, 2.1)}</g>`;
   }
 
+  // The artist's own seal: an invented character, not a real one. A peak over a wave, with a drop of ink beneath.
+  const sealGlyph = paper => `<rect width="30" height="34" rx="3" fill="#b8322a"/>
+    <g fill="none" stroke="${paper}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 16L12 7L16 12L20 6L24 16"/><path d="M15 16V21"/>
+      <path d="M7 24q2.2-3 4.4 0t4.4 0t4.4 0t3.4 0"/><path d="M12 29.5h.1M21 29h.1"/></g>`;
+
   function paint() {
     reseed('7');
     Noise.reset();
+    SILK = SILK0; INK = INK0;
     const far = Mount.distMount(250, 500, 3, { hei: 230, len: 650 }) +
       Mount.distMount(560, 520, 11, { hei: 170, len: 500 });
     const left = peak('shanshui-wash-left', 140, 650, 21, 760, 440, 1.5);
@@ -2130,8 +2139,7 @@
     const foreLeft = Mount.rock(90, 772, 8, { hei: 150, wid: 270, sha: 4, body: 'url(#shanshui-stone-left)' }) +
       `<g transform="rotate(14 150 690)">${pine}</g>`;
     const foreRight = Mount.rock(1130, 782, 9, { hei: 185, wid: 300, sha: 4, body: 'url(#shanshui-stone-right)' });
-    const seal = '<g class="ss-seal"><rect x="1140" y="642" width="30" height="34" rx="3" fill="#b8322a"/>' +
-      `<rect x="1144" y="646" width="22" height="26" rx="1" fill="none" stroke="${mix(0)}" stroke-width="1.5" opacity=".7"/></g>`;
+    const seal = `<g class="ss-seal"><g transform="translate(1140 642)">${sealGlyph(mix(0))}</g></g>`;
 
     return {
       far: sheet(tint(far, 1)),
@@ -2176,7 +2184,7 @@
     } else {
       body += peak(`${id}a`, around(230, 30), 650, seedOf(), around(340, 30), 480, 1.2);
       body += peak(`${id}b`, around(960, 30), 650, seedOf(), around(320, 30), 460, 1.2);
-      body += `<defs><radialGradient id="${id}p"><stop offset="0" stop-color="#ede1be" stop-opacity=".95"/><stop offset=".6" stop-color="#ede1be" stop-opacity=".6"/><stop offset="1" stop-color="#ede1be" stop-opacity="0"/></radialGradient></defs>
+      body += `<defs><radialGradient id="${id}p"><stop offset="0" stop-color="${hex(SILK)}" stop-opacity=".95"/><stop offset=".6" stop-color="${hex(SILK)}" stop-opacity=".6"/><stop offset="1" stop-color="${hex(SILK)}" stop-opacity="0"/></radialGradient></defs>
         <ellipse cx="600" cy="610" rx="540" ry="190" fill="url(#${id}p)"/>`;
       ripples = tint(water(600, 572, seedOf(), { len: 700, clu: 7 }) + water(690, 540, seedOf(), { len: 360, clu: 5 }), .8);
     }
@@ -2189,13 +2197,18 @@
       const px = around(250, 30);
       fore += `<g transform="rotate(${Math.round(around(12, 4))} ${px} 690)">${(Tree.tree05(px, 690, { hei: around(215, 20), wid: 7 }) + Tree.tree04(px - 85, 706, { hei: 140, wid: 5 })).replace(/white/g, mix(.55))}</g>`;
     }
-    return { svg: tileSheet(body + ripples + stone + tint(fore, 2.4)) };
+    // Now and then a small collector's seal is pressed into the silk, as on old handscrolls.
+    const stamp = n % 4 === 1
+      ? `<g transform="translate(${Math.round(around(1020, 40))} ${Math.round(around(150, 20))}) scale(.8)" opacity=".85">${sealGlyph(hex(SILK))}</g>`
+      : '';
+    return { svg: tileSheet(body + ripples + stone + tint(fore, 2.4) + stamp) };
   }
 
   // The scroll draws tiles on demand: 'far' is the pale distance, 'near' the ink in front of it.
   function tile(layer, n) {
     // The noise table is rebuilt from a fixed seed so a tile never depends on what was drawn before it.
     reseed('noise');
+    SILK = PAPER; INK = GREY;
     Noise.reset();
     Noise.noise(0);
     return layer === 'far' ? farTile(n) : nearTile(n);

@@ -34,7 +34,7 @@ A fisherman sits in his small boat. He has been there a while.
 
 - **Empty is part of the picture.** Shan shui means mountain and water. The centre is kept open for the clock, and it reads as sky, mist and lake.
 - **Heavy edges, pale middle.** The darkest ink sits at the sides and corners, so the eye rests between them.
-- **One colour that is not ink.** The seal is red. It is a plain square, with no characters, because invented writing would be a pretence.
+- **One colour that is not ink.** The seal is red. It carries an invented signature glyph, a peak over a wave with two drops of ink, not a real character: it makes no claim to say anything.
 - **The same painting every time.** The brush is given a fixed seed. You return to a place, not to a new one.
 - **Painted only when asked.** The picture is drawn the first time the theme is chosen, after the page is already usable, and then kept. Other themes never pay for it.
 - **Cheap to leave running.** The art is still. Only whole layers move: three wide bands of mist, the boat and the birds.

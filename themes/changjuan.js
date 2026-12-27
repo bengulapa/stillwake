@@ -12,18 +12,18 @@
   const scene = `
     <div class="scene changjuan" id="changjuan-scene" aria-hidden="true" data-wallpaper="lean">
       <div class="cj-silk"></div>
-      <div class="cj-dawn"></div>
       <div class="cj-strip" id="cj-far"></div>
       <div class="cj-mist cj-mist-high"></div>
       <div class="cj-strip" id="cj-near"></div>
       <div class="cj-mist cj-mist-low"></div>
       <div class="cj-mist cj-mist-near"></div>
-      <div class="cj-birds">
-        <svg viewBox="0 0 90 50"><path d="M2 14q9-8 17 0q8-8 17 0M50 40q7-6 13 0q6-6 13 0M16 46q6-5 11 0q5-5 11 0"/></svg>
-      </div>
-      <div class="cj-seal"><svg viewBox="0 0 30 34"><rect width="30" height="34" rx="3" fill="#b8322a"/><rect x="4" y="4" width="22" height="26" rx="1" fill="none" stroke="#242f2c" stroke-width="1.5" opacity=".7"/></svg></div>
-      <div class="cj-grain"></div>
-    </div>`;
+      <div class="cj-roller cj-roller-left"></div>
+      <div class="cj-roller cj-roller-right"></div>
+      <button type="button" class="cj-seal" id="cj-seal" aria-label="Quicken the scroll" data-pace="0"><svg viewBox="0 0 30 34" aria-hidden="true">
+        <rect width="30" height="34" rx="3" fill="#b8322a"/>
+        <g fill="none" stroke="#ece9e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 16L12 7L16 12L20 6L24 16"/><path d="M15 16V21"/>
+          <path d="M7 24q2.2-3 4.4 0t4.4 0t4.4 0t3.4 0"/><path d="M12 29.5h.1M21 29h.1"/></g></svg></button>    </div>`;
 
   function addTile(item) {
     const node = document.createElement('div');
@@ -80,6 +80,15 @@
 
   function start() {
     strips.forEach(item => document.querySelector(item.selector).addEventListener('animationiteration', advance));
+    // An easter egg: the seal quickens the scroll. The playback rate changes without a jump in position.
+    const seal = document.getElementById('cj-seal');
+    const paces = [1, 10, 40];
+    let pace = 0;
+    seal.addEventListener('click', () => {
+      pace = (pace + 1) % paces.length;
+      seal.dataset.pace = pace;
+      strips.forEach(item => document.querySelector(item.selector).getAnimations().forEach(a => a.updatePlaybackRate(paces[pace])));
+    });
     addTile(strips[0]);
     addTile(strips[1]);
     // The two strips need their first tile before the rest can be measured.
@@ -89,7 +98,7 @@
   }
 
   Stillwake.theme('changjuan', {
-    catalog: { group: 'Ink & paint', brief: 'An endless ink handscroll that unrolls without hurry.', colors: ['#e3d2a8', '#38403b', '#b8322a'] },
+    catalog: { group: 'Ink & paint', brief: 'An endless ink handscroll that unrolls without hurry.', colors: ['#ece9e0', '#33352f', '#b8322a'] },
     copy: {
       line: 'The scroll unrolls without hurry. $(Get-Date -Format T)',
       ok: 'The scroll unrolls; the watch holds',

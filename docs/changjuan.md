@@ -20,7 +20,7 @@ A long roll of old silk, opened a hand's width at a time. Broad, rounded mountai
 
 **Resting:** the first stretch stands still.
 
-**Waking:** the silk warms, the scroll begins to unroll very slowly (about eight minutes for one screen of ink), the mist drifts, and now and then a few birds cross the sky.
+**Waking:** the scroll begins to unroll very slowly (about eight minutes for one screen of ink) and the mist drifts. Click the red seal at bottom right to quicken it to 10x, then 40x, then back to normal.
 
 ## Try this
 
@@ -36,7 +36,7 @@ A long roll of old silk, opened a hand's width at a time. Broad, rounded mountai
 - **No boat, no figures.** The land is the subject. A scroll with a little person on it asks you to follow the person.
 - **The same journey every time.** Each stretch is drawn from its own number, so the stretches always come in the same order.
 - **Drawn ahead, not all at once.** Only a few stretches exist at a time. Each time the strip has moved one whole stretch, the oldest is dropped and a new one is drawn in idle time beyond the edge. Nothing is drawn per frame, and nothing is drawn for people on other themes.
-- **Cheap to leave running.** The strips move as whole layers, using only transform. The mist and birds are the same as in Shan shui.
+- **Cheap to leave running.** The strips move as whole layers, using only transform. The rollers and collector's seals are static. Changing speed only changes the playback rate of the two strips.
 
 ## The brush
 
@@ -53,7 +53,7 @@ The original scrolls forever by loading new chunks as you pan. Stillwake keeps t
 ## How it behaves
 
 - Time of day changes nothing.
-- Stillness, hidden pages, hidden scenery and other themes stop the scroll, the mist and the birds.
+- Stillness, hidden pages, hidden scenery and other themes stop the scroll and the mist.
 - Switching themes or resizing the window does not redraw the stretches already drawn. A larger window may add stretches to fill it.
 - The saved wallpaper keeps what is in view, without text or controls. It takes a few seconds because there are many shapes to copy.
 
