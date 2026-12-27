@@ -1,0 +1,76 @@
+html[data-theme="bamboo"] body {
+  --ink: #12261a; --muted: #28432d; --accent: #2f5a35; --bg2: #dfeac8;
+  color-scheme: light; background: #c9dcae; overflow-x: clip;
+}
+html[data-theme="bamboo"] body::before { display: none; }
+html[data-theme="bamboo"] body.on { --accent: #2f5a35; }
+html[data-theme="bamboo"] .orb i { display: none; }
+html[data-theme="bamboo"] #pebble .art-bamboo { display: block; }
+html[data-theme="bamboo"] #toggle { background: rgba(226,238,208,.62); border: 1px solid rgba(18,38,26,.5); transition: background 2.4s; }
+html[data-theme="bamboo"] #toggle:hover { background: rgba(238,246,222,.8); }
+html[data-theme="bamboo"] body.on #toggle { background: rgba(238,246,220,.74); border: 2px solid #2f5a35; }
+/* A halo of pale light keeps words clear of stalks passing behind them. */
+html[data-theme="bamboo"] :is(header, #status, #timer, #notice) { text-shadow: 0 0 5px #e2edcb, 0 0 14px #e2edcb; }
+
+/* The footer rests on dark ground, so its words are pale. */
+html[data-theme="bamboo"] body:not([data-show-scenery="false"]) :is(footer > .stats, .controls, #pebble) { --ink: #f0f6e4; --muted: #e0ead0; --accent: #e0ead0; }
+html[data-theme="bamboo"] body:not([data-show-scenery="false"]) :is(footer > .stats, .controls) { text-shadow: 0 0 6px rgba(0,0,0,.6); }
+html[data-theme="bamboo"] body:not([data-show-scenery="false"]) footer::before {
+  content: ""; position: absolute; z-index: -1; top: -36px; bottom: calc(-1 * max(20px, env(safe-area-inset-bottom))); left: 50%; width: 100vw; margin-left: -50vw;
+  background: linear-gradient(rgba(38,64,40,0), #264028 36px);
+}
+
+#bamboo-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; --bb-w: 1; background: linear-gradient(#e4eed0, #cfe0b4 55%, #b4cc98); }
+html[data-theme="bamboo"] #bamboo-scene { display: block; }
+#bamboo-scene svg { display: block; overflow: visible; }
+.bb-glow { position: absolute; inset: 0; background: radial-gradient(circle at 78% 0%, rgba(255,250,214,.95), rgba(250,246,198,.5) 18%, transparent 46%); }
+
+/* The world keeps the drawing's 16:10 shape and covers the screen, so every layer lines up. */
+.bb-world { position: absolute; width: max(100vw, 160vh); aspect-ratio: 16 / 10; left: calc((100vw - max(100vw, 160vh)) / 2); top: calc((100vh - max(62.5vw, 100vh)) / 2); }
+.bb-world > *, .bb-row > *, .bb-lv > svg, .bb-fx > svg, .bb-fx > div, .bb-l { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bb-row { transform-origin: 50% 100%; }
+
+/* Light shafts and the canopy lean toward the top right; the haze fades out while a lock is held. */
+.bb-shafts { opacity: .4; transition: opacity 2.4s ease; }
+body.on .bb-shafts { opacity: 1; }
+.bb-haze { background: linear-gradient(rgba(226,236,214,.4), rgba(226,236,214,.3)); opacity: 1; transition: opacity 2.4s ease; }
+body.on .bb-haze { opacity: 0; }
+.bb-warm { background: radial-gradient(circle at 80% 0%, rgba(255,226,140,.5), rgba(255,214,120,.22) 38%, rgba(255,210,110,.1) 72%); opacity: 0; transition: opacity 3s ease; }
+body.on .bb-warm { opacity: 1; }
+
+/* Arrivals while the screen stays awake. */
+.bb-g { opacity: 0; transition: opacity 4s ease; }
+#bamboo-scene.bb-s1 .bb-g1, #bamboo-scene.bb-s2 .bb-g2, #bamboo-scene.bb-s3 .bb-g3, #bamboo-scene.bb-s4 .bb-g4, #bamboo-scene.bb-s5 .bb-g5 { opacity: 1; }
+#bamboo-scene.bb-s2 .bb-x2 { opacity: 0; }
+body[data-motion="still"] .bb-g { transition: none; }
+
+/* Fireflies and the glider are whole elements; hidden while still. */
+.bb-fly { position: absolute; width: 12px; height: 12px; }
+.bb-fly i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #fff6a8 25%, rgba(236,240,120,.5) 50%, rgba(236,240,120,0) 72%); opacity: .75; animation: bb-glow 12s ease-in-out infinite; }
+.bb-glide { position: absolute; left: 0; top: 17%; width: 100%; height: 40px; }
+.bb-glide > div { position: absolute; left: 0; top: 0; width: 46px; height: 20px; opacity: 0; animation: bb-glide 120s linear -100s infinite; }
+.bb-glide svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bb-fall { position: absolute; top: -4vh; width: 22px; height: 10px; opacity: 0; animation: bb-fall 50s linear infinite; }
+.bb-fall svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Everything moves only while a lock is held and motion is on. Declared before the pause so that Stillness and hidden pages win. */
+.bb-row { animation: bb-sway calc(var(--bb-t) * 1s / var(--bb-w)) ease-in-out infinite alternate; }
+.bb-lv { animation: bb-drift calc(var(--bb-t) * 1s / var(--bb-w)) ease-in-out infinite alternate; }
+.bb-breath-a { animation: bb-breathe 17s ease-in-out infinite alternate; }
+.bb-breath-b { animation: bb-breathe 23s ease-in-out -9s infinite alternate-reverse; }
+.bb-canopy-a { animation: bb-drift calc(30s / var(--bb-w)) ease-in-out infinite alternate; transform-origin: 20% 0; }
+.bb-canopy-b { animation: bb-drift calc(26s / var(--bb-w)) ease-in-out -7s infinite alternate-reverse; transform-origin: 80% 0; }
+:is(.bb-row, .bb-lv, .bb-breath, .bb-canopy, .bb-fly i, .bb-glide > div, .bb-fall) { animation-play-state: paused; }
+html[data-theme="bamboo"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
+  :is(.bb-row, .bb-lv, .bb-breath, .bb-canopy, .bb-fly i, .bb-glide > div, .bb-fall) { animation-play-state: running; }
+/* Without motion, there are no falling leaves or gliders; the rest stand still. */
+body:not(.on) .bb-fall, body[data-motion="still"] .bb-fall, body[data-motion="still"] .bb-glide { display: none; }
+
+@keyframes bb-sway { from { transform: rotate(calc(var(--bb-w) * -.22deg)); } to { transform: rotate(calc(var(--bb-w) * .22deg)); } }
+@keyframes bb-drift { from { transform: translate(calc(var(--bb-w) * -2.5px), 0) rotate(calc(var(--bb-w) * -.5deg)); } to { transform: translate(calc(var(--bb-w) * 2.5px), calc(var(--bb-w) * 1.5px)) rotate(calc(var(--bb-w) * .5deg)); } }
+@keyframes bb-breathe { from { opacity: .55; } to { opacity: 1; } }
+@keyframes bb-glow { 0%, 100% { transform: translate(0, 0); opacity: .15; } 30% { opacity: .95; } 55% { transform: translate(14px, -10px); opacity: .5; } 80% { transform: translate(-8px, -18px); opacity: .9; } }
+@keyframes bb-glide { 0% { transform: translate(-6vw, 4vh); opacity: 0; } 3% { opacity: .85; } 16% { transform: translate(104vw, -2vh); opacity: .85; } 17%, 100% { transform: translate(104vw, -2vh); opacity: 0; } }
+@keyframes bb-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .9; } 30% { transform: translate(5vw, 32vh) rotate(120deg); } 55% { transform: translate(-3vw, 58vh) rotate(250deg); } 92% { opacity: .85; } 100% { transform: translate(4vw, 106vh) rotate(380deg); opacity: 0; } }
+
+@media (max-aspect-ratio: 4/5) { #bamboo-scene .bb-panda { transform: translateY(-6vh); } }
