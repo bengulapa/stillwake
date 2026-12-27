@@ -28,7 +28,7 @@ Twenty quiet places to leave a screen awake. Each page says what you see, why it
 | [Clover](clover.md) | A deep green field of clover | Taps send a ripple of lighter green; flowers, bees, ladybirds, a butterfly and a snail arrive with time awake | A clover leaf |
 | [Mantis](mantis.md) | A praying mantis on a stem against deep blue | The head follows taps and the pointer; colour follows the hour; a rare strike at a moth; a second stem, blooms, dew, a bee and a smaller mantis arrive with time awake | A mantis head |
 | [Space](space.md) | A slow nebula and star field from a drifting window | The date picks a seasonal constellation; window shape frames the nebula; a planet rises and sets, shooting stars and a weekday comet pass; stars, a moon, a second planet, a satellite, an asteroid and a galaxy arrive with time awake | A ringed planet |
-| [Mariposa](mariposa.md) | A copper atlas moth on a branch in a tropical night forest | Wings open, antennae twitch, a lamp draws small moths; tap it to scatter and recall them; moths, fireflies, night flowers, a gecko and a second atlas moth arrive with time awake | An atlas moth |
+| [Mariposa](mariposa.md) | Atlas moths on leaves and bark of a tropical forest floor, seen from above | Wings open and a few beat slowly; the lamp (the Settings button) lights; more moths, fireflies, night flowers, a gecko and a second atlas moth arrive with time awake | A lamp |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 

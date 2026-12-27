@@ -1,102 +1,85 @@
+/* Atlas moths on a forest floor. Each wing is its own element, so flapping only moves transforms. */
 html[data-theme="mariposa"] body {
   --ink: #f1e5c9; --muted: #c7cdb9; --accent: #cfaa75; --bg2: #10281f;
-  --mp-lamp-x: 82%; --mp-lamp-y: 44%;
   color-scheme: dark; background: #0b211c;
 }
 html[data-theme="mariposa"] body::before { display: none; }
 html[data-theme="mariposa"] body.on { --accent: #ead29e; }
 html[data-theme="mariposa"] .orb i { display: none; }
-html[data-theme="mariposa"] #pebble .art-mariposa { display: block; }
+html[data-theme="mariposa"] #pebble .art-mariposa { display: block; overflow: visible; }
 html[data-theme="mariposa"] #toggle { border: 1px solid #728473; background: #10291f; }
 html[data-theme="mariposa"] body.on #toggle { border-color: #e1c58c; background: #25382a; }
-html[data-theme="mariposa"] :is(header, #status, #timer, footer) { text-shadow: 0 2px 7px #071a13; }
+html[data-theme="mariposa"] :is(header, #status, #timer, footer) { text-shadow: 0 2px 7px #071a13, 0 0 14px #071a13; }
 
 #mariposa-scene {
   display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none;
-  background: radial-gradient(ellipse at 28% 40%, #254337, transparent 55%), linear-gradient(#0b211c, #142f25 70%, #091d16);
+  background: radial-gradient(ellipse at 50% 42%, #1d4034, #0b211c 78%);
 }
 html[data-theme="mariposa"] #mariposa-scene { display: block; }
-.mp-forest { position: absolute; inset: 0; }
-.mp-forest svg { width: 100%; height: 100%; }
-.mp-moon { position: absolute; left: 77%; top: 12%; width: 34px; height: 34px; border-radius: 50%; background: #c3ccb0; opacity: .45; }
-.mp-warm { position: absolute; inset: 0; background: radial-gradient(ellipse at 27% 40%, #7c704a55, transparent 52%); opacity: 0; transition: opacity 4s; }
-body.on .mp-warm { opacity: 1; }
-.mp-portrait { position: absolute; left: 4%; top: 25%; width: clamp(350px, 34vw, 530px); aspect-ratio: 15 / 11; }
-.mp-moth, .mp-branch, .mp-wing, .mp-mirror, .mp-body, .mp-antenna { position: absolute; inset: 0; }
-.mp-portrait svg, .mp-second svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Keeps the clock, circle and footer readable over the moths. */
+#mariposa-scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 46% 60% at 50% 45%, rgba(8,24,18,.82) 30%, rgba(8,24,18,0) 100%),
+    linear-gradient(0deg, rgba(8,24,18,.45), rgba(8,24,18,0) 20%);
+}
+.mp-floor, .mp-field, .mp-glow, .mp-fireflies { position: absolute; inset: 0; }
+.mp-floor svg { display: block; width: 100%; height: 100%; }
+.mp-glow { background: radial-gradient(ellipse at 50% 45%, #8d7c4f40, transparent 60%); opacity: 0; transition: opacity 4s; }
+body.on .mp-glow { opacity: 1; }
+
+.mp-spot { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 15 / 11; transform: rotate(var(--r)); }
+.mp-perch, .mp-moth, .mp-wing, .mp-mirror, .mp-body, .mp-antenna { position: absolute; inset: 0; }
+.mp-spot svg, .mp-flowers svg, .mp-gecko svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .mp-mirror { transform: scaleX(-1); }
-.mp-wing { transform-origin: 50% 47%; transform: scaleX(.53); transition: transform 5s ease-in-out; }
+.mp-wing { transform-origin: 50% 47%; transform: scaleX(.53); transition: transform 2s ease-in-out; }
 body.on .mp-wing { transform: scaleX(1); }
 .mp-window-light { opacity: 0; transition: opacity 3s; }
-body.on #mariposa-scene[data-lamp="on"] .mp-window-light { opacity: .55; }
+body.on .mp-window-light { opacity: .5; }
 .mp-antenna { transform-origin: 50% 43%; }
-.mp-lamp-art, #mp-lamp { position: absolute; left: var(--mp-lamp-x); top: var(--mp-lamp-y); width: 64px; height: 88px; transform: translateX(-50%); }
-.mp-lamp-art svg { width: 100%; height: 100%; overflow: visible; }
-.mp-lamp-glass { opacity: .13; transition: opacity 2.5s; }
-body.on #mariposa-scene[data-lamp="on"] .mp-lamp-glass { opacity: .95; }
-.mp-lamp-halo { position: absolute; left: var(--mp-lamp-x); top: calc(var(--mp-lamp-y) + 38px); width: 370px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(ellipse, #e6bd6f33, #d0a5570a 40%, transparent 70%); opacity: 0; transition: opacity 3s; }
-body.on #mariposa-scene[data-lamp="on"] .mp-lamp-halo { opacity: 1; }
-#mp-lamp { display: none; position: fixed; z-index: 3; pointer-events: auto; border: 0; border-radius: 10px; background: none; cursor: pointer; padding: 0; }
-html[data-theme="mariposa"] #mp-lamp { display: block; }
-#mp-lamp:disabled { pointer-events: none; }
-#mp-lamp:focus-visible { outline: 1px solid #ead29e; outline-offset: 5px; }
-.mp-visitors { position: absolute; inset: 0; opacity: 0; transition: opacity 3s; }
-body.on .mp-visitors { opacity: 1; }
-.mp-small { position: absolute; width: 40px; height: 30px; transition: transform 3s ease-in-out, opacity 3s; }
-.mp-small svg { width: 100%; height: 100%; display: block; }
-.mp-small-first { left: calc(var(--mp-lamp-x) - 6%); top: calc(var(--mp-lamp-y) - 3%); }
-.mp-small-second { left: calc(var(--mp-lamp-x) + 4%); top: calc(var(--mp-lamp-y) + 14%); width: 31px; }
-.mp-small-third { left: calc(var(--mp-lamp-x) - 3%); top: calc(var(--mp-lamp-y) + 19%); width: 26px; }
-#mariposa-scene[data-lamp="off"] .mp-small-first { transform: translate(-90px, -90px) rotate(-25deg); opacity: .4; }
-#mariposa-scene[data-lamp="off"] .mp-small-second { transform: translate(55px, 65px) rotate(30deg); opacity: .3; }
-#mariposa-scene[data-lamp="off"] .mp-small-third { transform: translate(-60px, 50px) rotate(-18deg); opacity: .3; }
-.mp-fireflies { position: absolute; inset: 0; opacity: .35; transition: opacity 3s; }
+
+/* The lamp is the settings button: dim while resting, lit while a wake lock is held. */
+.mp-lamp-halo { opacity: 0; transition: opacity 3s; }
+.mp-lamp-glass { opacity: .14; transition: opacity 3s; }
+.mp-lamp-flame { opacity: 0; transition: opacity 3s; }
+body.on .mp-lamp-halo { opacity: .28; }
+body.on .mp-lamp-glass { opacity: .95; }
+body.on .mp-lamp-flame { opacity: 1; }
+
+.mp-fireflies { opacity: .35; transition: opacity 3s; }
 body.on .mp-fireflies { opacity: 1; }
 .mp-firefly { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #d3dd8e; box-shadow: 0 0 7px #c8d87b88; opacity: .65; }
 .mp-growth { opacity: 0; visibility: hidden; transition: opacity 5s, visibility 0s 5s; }
 .mp-growth.mp-arrived { opacity: 1; visibility: visible; transition: opacity 5s; }
-.mp-flowers { position: absolute; left: 10%; top: 69%; width: clamp(150px, 18vw, 240px); aspect-ratio: 26 / 21; }
-.mp-flowers svg, .mp-gecko svg { width: 100%; height: 100%; display: block; }
-.mp-gecko { position: absolute; left: 4%; top: 51%; width: 100px; transform: rotate(-27deg); }
-.mp-second { position: absolute; left: 68%; top: 67%; width: clamp(130px, 15vw, 210px); aspect-ratio: 15 / 11; transform: rotate(12deg); }
+.mp-flowers { position: absolute; left: 20%; top: 86%; width: clamp(130px, 12vw, 200px); aspect-ratio: 26 / 21; }
+.mp-gecko { position: absolute; left: 62%; top: 80%; width: 100px; transform: rotate(-32deg); }
 
-/* Animation is declared before the gate; growth-hidden elements never run. */
-.mp-wing { animation: mp-open 32s ease-in-out infinite; }
-.mp-antenna-left { animation: mp-twitch 21s ease-in-out infinite; }
-.mp-antenna-right { animation: mp-twitch 27s ease-in-out -7s infinite reverse; }
-.mp-flutter { animation: mp-flutter 9s ease-in-out infinite; }
+/* Animation is declared before the gate; each flapping moth keeps its own pace and phase. */
+.mp-flap .mp-wing { animation: mp-flap var(--fs, 8s) ease-in-out var(--fd, 0s) infinite; }
+.mp-twitch .mp-antenna-left { animation: mp-twitch 21s ease-in-out infinite; }
+.mp-twitch .mp-antenna-right { animation: mp-twitch 27s ease-in-out -7s infinite reverse; }
 .mp-firefly:nth-child(-n+3) { animation: mp-pulse 7s ease-in-out infinite; }
-.mp-wing, .mp-antenna, .mp-flutter, .mp-firefly:nth-child(-n+3) { animation-play-state: paused; }
+.mp-flap .mp-wing, .mp-twitch .mp-antenna, .mp-firefly:nth-child(-n+3) { animation-play-state: paused; }
 /* Still poses do not inherit the paused first animation frame. */
-html[data-theme="mariposa"] body:not(.on) .mp-wing { animation: none; }
-html[data-theme="mariposa"] body[data-motion="still"] :is(.mp-wing, .mp-antenna, .mp-flutter, .mp-firefly) { animation: none; }
+html[data-theme="mariposa"] body:not(.on) :is(.mp-wing, .mp-antenna) { animation: none; }
+html[data-theme="mariposa"] body[data-motion="still"] :is(.mp-wing, .mp-antenna, .mp-firefly) { animation: none; }
 html[data-theme="mariposa"] body[data-motion="still"] #mariposa-scene * { transition: none; }
 body.hidden-page #mariposa-scene *, body[data-show-scenery="false"] #mariposa-scene * { transition: none; }
 html[data-theme="mariposa"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
-  :is(.mp-portrait .mp-wing, .mp-portrait .mp-antenna, .mp-small-first .mp-flutter, .mp-small-second.mp-arrived .mp-flutter, .mp-firefly:nth-child(-n+3)) { animation-play-state: running; }
-/* The late atlas moth stays still, so growth adds only one moving wrapper. */
-@keyframes mp-open { 0%, 100% { transform: scaleX(.92); } 50% { transform: scaleX(1); } }
+  :is(.mp-flap:not(.mp-growth) .mp-wing, .mp-flap.mp-arrived .mp-wing, .mp-twitch .mp-antenna, .mp-firefly:nth-child(-n+3)) { animation-play-state: running; }
+/* A late arrival starts closed and joins the others when awake. The big last moth stays still. */
+@keyframes mp-flap {
+  0%, 100% { transform: scaleX(.53); }
+  28%, 44%, 62% { transform: scaleX(1); }
+  36% { transform: scaleX(.74); }
+}
 @keyframes mp-twitch { 0%, 42%, 48%, 100% { transform: rotate(0); } 44% { transform: rotate(4deg); } 46% { transform: rotate(-2deg); } }
-@keyframes mp-flutter { 0%, 35%, 100% { transform: translate(0, 0) scaleX(1) rotate(-5deg); } 45% { transform: translate(9px, -12px) scaleX(.5) rotate(9deg); } 65% { transform: translate(-5px, -6px) scaleX(.85); } }
 @keyframes mp-pulse { 0%, 100% { opacity: .2; } 45% { opacity: .85; } }
 
 @media (max-width: 600px) {
-  html[data-theme="mariposa"] body { --mp-lamp-x: 85%; --mp-lamp-y: 41%; }
-  .mp-portrait { left: 14%; top: 15%; width: 72%; }
-  .mp-forest svg { width: 180%; margin-left: -40%; }
-  .mp-moon { left: 88%; top: 15%; width: 21px; height: 21px; }
-  .mp-lamp-art, #mp-lamp { width: 48px; height: 66px; }
-  .mp-lamp-halo { width: 200px; height: 250px; }
-  .mp-small-first { left: 74%; top: 39%; width: 28px; }
-  .mp-small-second { left: 89%; top: 52%; width: 24px; }
-  .mp-small-third { left: 84%; top: 65%; width: 23px; }
-  #mariposa-scene[data-lamp="off"] .mp-small-second { transform: translate(5px, 45px) rotate(30deg); }
-  .mp-flowers { left: 4%; top: 67%; width: 110px; }
-  .mp-gecko { left: 1%; top: 30%; width: 67px; }
-  .mp-second { left: 65%; top: 68%; width: 119px; }
+  .mp-spot { left: var(--mx); top: var(--my); width: var(--mw); transform: rotate(var(--mr)); }
+  .mp-flowers { left: 2%; top: 91%; width: 100px; }
+  .mp-gecko { left: 80%; top: 38%; width: 62px; }
 }
 @media (max-height: 600px) and (min-width: 601px) {
-  .mp-portrait { width: 30vw; top: 17%; }
-  .mp-flowers { top: 68%; width: 120px; }
-  .mp-second { top: 65%; width: 120px; }
+  .mp-spot { width: calc(var(--w) * .72); }
 }
