@@ -1,6 +1,6 @@
 # Stillwake: theme field notes
 
-Seventeen quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
+Nineteen quiet places to leave a screen awake. Each page says what you see, why it is that way, and a few things worth knowing.
 
 | Theme | The place | When awake | Settings object |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Seventeen quiet places to leave a screen awake. Each page says what you see, why
 | [Early Autumn](autumn.md) | A pale handscroll meadow after Qian Xuan, with a frog on a folded lotus leaf | The grey lifts, the grasses sway and the dragonflies dart | A dragonfly |
 | [Shan shui](shanshui.md) | An ink landscape of mountains and water on silk | The silk warms, mist drifts and the boat rocks | Two small peaks |
 | [Changjuan](changjuan.md) | An endless ink handscroll on cream paper | The scroll unrolls very slowly; click the seal to hurry it | A small scroll |
+| [Petrichor](petrichor.md) | A rainy window at dusk with a warm streetlight | The drops fall, the light warms and the window grows with the hours | A rainy window |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 

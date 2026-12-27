@@ -1,0 +1,89 @@
+html[data-theme="petrichor"] body {
+  --ink: #eaf0f4; --muted: #b9c6cf; --accent: #9fb7c7; --bg2: #0f1822;
+  color-scheme: dark; background: #0f1822; overflow-x: clip;
+}
+html[data-theme="petrichor"] body::before { display: none; }
+html[data-theme="petrichor"] body.on { --accent: #ffd08a; }
+html[data-theme="petrichor"] .orb i { display: none; }
+html[data-theme="petrichor"] #pebble .art-petrichor { display: block; }
+html[data-theme="petrichor"] #toggle { background: rgba(8,12,16,.34); border: 1px solid rgba(234,240,244,.5); transition: background 2.4s; }
+html[data-theme="petrichor"] #toggle:hover { background: rgba(234,240,244,.1); }
+html[data-theme="petrichor"] body.on #toggle { background: rgba(255,208,138,.12); }
+html[data-theme="petrichor"] :is(header, #status, #timer, #notice) { text-shadow: 0 0 6px rgba(6,10,14,.85), 0 0 16px rgba(6,10,14,.7); }
+html[data-theme="petrichor"] body:not([data-show-scenery="false"]) :is(footer > .stats, .controls) { text-shadow: 0 0 6px rgba(0,0,0,.7); }
+
+#petrichor-scene {
+  display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: #0f1822;
+  /* The window width sets the size of the drops; the weekday sets the tempo and the strength of the streaks. */
+  --drop: clamp(6px, .62vw, 12px); --tempo: 1; --rain: 1; --sill: max(104px, 13vh);
+}
+html[data-theme="petrichor"] #petrichor-scene { display: block; }
+@media (max-width: 600px) { #petrichor-scene { --sill: 200px; } }
+#petrichor-scene[data-day="1"] { --tempo: 1.9; --rain: .45; }
+#petrichor-scene[data-day="2"] { --tempo: 1.65; --rain: .55; }
+#petrichor-scene[data-day="3"] { --tempo: 1.4; --rain: .65; }
+#petrichor-scene[data-day="4"] { --tempo: 1.2; --rain: .75; }
+#petrichor-scene[data-day="5"] { --tempo: 1; --rain: .85; }
+#petrichor-scene[data-day="6"] { --tempo: .8; --rain: .95; }
+#petrichor-scene[data-day="0"] { --tempo: .62; --rain: 1; }
+
+.pt-layer, .pt-fog, .pt-streaks, .pt-rain, .pt-frame { position: absolute; inset: 0; }
+.pt-svg { display: block; width: 100%; height: 100%; }
+
+/* At rest only the dim light shows; awake, the warmer light and the streaks fade in over it. */
+.pt-warm, .pt-streaks, .pt-rain { opacity: 0; transition: opacity 2.4s ease; }
+body.on .pt-warm, body.on .pt-rain { opacity: 1; }
+body.on .pt-streaks { opacity: var(--rain); }
+.pt-streaks {
+  background: repeating-linear-gradient(101deg, rgba(200,220,235,.07) 0 1px, transparent 1px 9px), repeating-linear-gradient(97deg, rgba(200,220,235,.05) 0 1px, transparent 1px 23px);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.pt-fog { opacity: 0; transition: opacity 3.2s ease; }
+.pt-fog.on { opacity: 1; }
+
+.pt-frame { box-shadow: inset 0 0 130px 24px rgba(0,0,0,.5); border: clamp(5px, 1vw, 14px) solid #0b0f12; border-bottom: 0; }
+.pt-sill { position: absolute; left: 0; right: 0; bottom: 0; height: var(--sill); background: linear-gradient(#262d33, #14191d 12%, #0b0e11); border-top: 1px solid rgba(255,255,255,.1); }
+html[data-theme="petrichor"] body:not([data-show-scenery="false"]) footer::before {
+  content: ""; position: absolute; z-index: -1; top: -36px; bottom: calc(-1 * max(20px, env(safe-area-inset-bottom))); left: 50%; width: 100vw; margin-left: -50vw;
+  background: linear-gradient(rgba(11,14,17,0), #0b0e11 36px);
+}
+
+/* Things that arrive with time awake fade in; they are already placed, so nothing pops. */
+.pt-lit, .pt-puddle, .pt-creature { opacity: 0; transition: opacity 6s ease; }
+.pt-s2 .pt-puddle, .pt-s3 .pt-lit, .pt-s4 .pt-snail, .pt-s5 .pt-frog { opacity: 1; }
+.pt-creature { position: absolute; bottom: var(--sill); }
+.pt-creature svg { display: block; width: 100%; height: auto; }
+.pt-snail { left: 12%; width: clamp(44px, 4.6vw, 68px); margin-bottom: -2px; }
+.pt-frog { right: 17%; width: clamp(58px, 6.2vw, 92px); margin-bottom: -2px; }
+.pt-puddle { position: absolute; width: clamp(60px, 9vw, 150px); height: clamp(14px, 2vw, 32px); border-radius: 50%; background: radial-gradient(ellipse, rgba(170,195,215,.22), rgba(170,195,215,.06) 60%, transparent 72%); }
+.pt-puddle-1 { left: 26%; top: 72%; }
+.pt-puddle-2 { left: 68%; top: 80%; }
+.pt-ripple { position: absolute; inset: 20% 0 auto; height: 60%; box-sizing: border-box; border: 1.2px solid rgba(205,225,240,.6); border-radius: 50%; opacity: 0; transform: scale(.15); animation: pt-ripple 3.6s ease-out infinite; animation-play-state: paused; }
+.pt-puddle-1 .pt-ripple { animation-delay: -1.3s; }
+.pt-puddle-2 .pt-ripple { animation-delay: -2.6s; animation-duration: 4.2s; }
+@keyframes pt-ripple { 0% { transform: scale(.15); opacity: 0; } 14% { opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* Each drop is a whole element that only translates: a bead with a tail of wet glass above it. */
+.pt-drop {
+  position: absolute; top: -70px; left: var(--x); width: calc(var(--drop) * var(--k)); height: calc(var(--drop) * var(--k) * 1.45);
+  border-radius: 50% 50% 55% 55%; box-shadow: inset 0 -1px 2px rgba(0,0,0,.35), 0 0 0 .5px rgba(210,228,240,.25);
+  background: radial-gradient(circle at 36% 30%, rgba(255,240,215,.9) 0 14%, rgba(190,215,235,.4) 42%, rgba(110,140,165,.24) 74%);
+  animation: pt-slide calc(var(--d) * var(--tempo) * 1s) ease-in-out calc(var(--d) * var(--tempo) * var(--ph) * -1s) infinite; animation-play-state: paused;
+}
+.pt-drop::before {
+  content: ""; position: absolute; left: 50%; bottom: 70%; width: max(2px, 38%); height: var(--tail); transform: translateX(-50%); border-radius: 2px;
+  background: linear-gradient(to top, rgba(205,225,240,.3), rgba(205,225,240,0));
+}
+.pt-rill { box-shadow: none; background: rgba(215,232,244,.4); }
+.pt-rill::before { width: 100%; }
+.pt-x1, .pt-x5 { opacity: 0; transition: opacity 5s ease; }
+.pt-s1 .pt-x1, .pt-s5 .pt-x5 { opacity: 1; }
+@keyframes pt-slide { 0% { transform: translateY(0); } 30% { transform: translateY(30vh); } 33% { transform: translateY(31vh); } 64% { transform: translateY(68vh); } 67% { transform: translateY(69vh); } 100% { transform: translateY(calc(100vh + 120px)); } }
+
+html[data-theme="petrichor"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) :is(
+  #petrichor-scene .pt-b,
+  #petrichor-scene.pt-s1 .pt-x1,
+  #petrichor-scene.pt-s5 .pt-x5,
+  #petrichor-scene.pt-s2 .pt-ripple
+) { animation-play-state: running; }
