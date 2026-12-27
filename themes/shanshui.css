@@ -1,0 +1,81 @@
+html[data-theme="shanshui"] body {
+  --ink: #1f2724; --muted: #38403b; --accent: #7a2a20; --bg2: #e3d2a8;
+  color-scheme: light; background: #e3d2a8; overflow-x: clip;
+}
+html[data-theme="shanshui"] body::before { display: none; }
+html[data-theme="shanshui"] .orb i { display: none; }
+html[data-theme="shanshui"] #pebble .art-shanshui { display: block; }
+html[data-theme="shanshui"] #pebble { background: radial-gradient(closest-side, rgba(236,224,189,.95) 60%, transparent); }
+.art-shanshui { fill: #2b3734; }
+.art-shanshui .ss-icon-far { fill: #9a9880; }
+html[data-theme="shanshui"] #toggle { background: rgba(240,228,194,.6); border: 1px solid rgba(31,39,36,.5); }
+html[data-theme="shanshui"] #toggle:hover { background: rgba(246,236,206,.8); }
+html[data-theme="shanshui"] body.on #toggle { background: rgba(249,238,206,.72); border-color: rgba(154,50,38,.65); }
+/* A halo of silk keeps words clear of brushwork passing behind them. */
+html[data-theme="shanshui"] :is(header, #status, #timer, #notice, footer > .stats, .controls) { text-shadow: 0 0 3px #eadcb6, 0 0 5px #eadcb6, 0 0 14px #eadcb6; }
+
+#shanshui-scene { display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+html[data-theme="shanshui"] #shanshui-scene { display: block; }
+.ss-silk, .ss-dawn, .ss-layer, .ss-layer svg, .ss-grain { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.ss-layer svg { display: block; }
+.ss-silk { background-image: linear-gradient(#d9c79c, #e4d4ac 40%, #eadcb6 62%, #dccaa0); }
+/* The silk is warm only while a lock is held. */
+.ss-dawn { opacity: 0; transition: opacity 2.4s ease; background-image: radial-gradient(ellipse 60% 52% at 50% 40%, rgba(255,240,196,.85), rgba(250,228,178,.4) 55%, transparent); }
+body.on .ss-dawn { opacity: 1; }
+/* The ink arrives gently once it has been painted. */
+.ss-layer { opacity: 0; transition: opacity 1.2s ease; }
+.is-painted .ss-layer { opacity: 1; }
+.is-painted .ss-layer[data-layer="water"] { opacity: .6; }
+
+/* Woven threads and a little age in the silk. */
+.ss-grain {
+  opacity: .5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120,96,50,.09) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255,246,214,.12) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.ss-mist { position: absolute; left: -20%; width: 140%; }
+.ss-mist-high { top: 37%; height: 22%; background-image: radial-gradient(ellipse 34% 40% at 32% 50%, rgba(234,221,183,.95) 20%, rgba(234,221,183,.7) 55%, transparent), radial-gradient(ellipse 30% 32% at 72% 62%, rgba(234,221,183,.92) 20%, rgba(234,221,183,.65) 55%, transparent); }
+.ss-mist-low { top: 58%; height: 26%; background-image: radial-gradient(ellipse 36% 40% at 24% 46%, rgba(235,222,185,1) 25%, rgba(235,222,185,.75) 60%, transparent 96%), radial-gradient(ellipse 34% 40% at 72% 52%, rgba(235,222,185,.98) 25%, rgba(235,222,185,.72) 60%, transparent 96%), radial-gradient(ellipse 24% 30% at 50% 60%, rgba(235,222,185,.85), transparent); }
+.ss-mist-near { top: 79%; height: 20%; background-image: radial-gradient(ellipse 26% 40% at 34% 50%, rgba(234,220,184,.75), transparent), radial-gradient(ellipse 22% 36% at 70% 56%, rgba(234,220,184,.7), transparent); }
+.ss-pool { position: absolute; left: 0; width: 100%; top: 74%; height: 26%; background-image: radial-gradient(ellipse 46% 80% at 50% 66%, rgba(237,225,190,.9), rgba(237,225,190,.6) 55%, transparent); }
+/* The corners sit low enough to leave the theme buttons on open silk. */
+.ss-layer.ss-fore { top: 6%; }
+
+.ss-birds { position: absolute; left: 39%; top: 22%; width: clamp(58px, 7.5vw, 120px); opacity: .75; }
+.ss-birds svg { display: block; width: 100%; height: auto; fill: none; stroke: #4a463c; stroke-width: 2; stroke-linecap: round; }
+
+/* A narrow window keeps both summits and corners by shrinking them towards their own edges. */
+@media (max-aspect-ratio: 1/1) {
+  .ss-peak, .ss-layer.ss-fore { top: auto; bottom: 0; width: auto; aspect-ratio: 16 / 10; height: 68%; }
+  .ss-layer.ss-fore { height: 36%; }
+  .ss-peak-left { left: -6%; }
+  .ss-peak-right, .ss-fore[data-layer="foreRight"] { left: auto; right: 0; }
+  .ss-peak-right { right: -22%; }
+  /* The settings button takes the bottom right corner, so the seal sits above it. */
+  .ss-seal { transform: translateY(-200px); }
+  /* The menu fills the lower half, so the fisherman moves up into the open water above it. */
+  .ss-layer[data-layer="water"] svg, .ss-boat svg { top: -17%; transform: scale(.6); }
+}
+
+.ss-mist { animation: ss-drift 104s ease-in-out infinite alternate; }
+.ss-mist-low { animation-duration: 128s; animation-direction: alternate-reverse; }
+.ss-mist-near { animation-duration: 76s; }
+.ss-boat { animation: ss-bob 7s ease-in-out infinite alternate; }
+.ss-birds { animation: ss-flight 96s linear infinite; }
+:is(.ss-mist, .ss-boat, .ss-birds) { animation-play-state: paused; }
+html[data-theme="shanshui"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"])
+  :is(.ss-mist, .ss-boat, .ss-birds) { animation-play-state: running; }
+@keyframes ss-drift { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+@keyframes ss-bob { from { transform: translate(-3px, 0); } to { transform: translate(3px, 4px); } }
+/* One crossing, a long empty sky, then the birds return to their painted place. */
+@keyframes ss-flight {
+  0% { transform: translate(0, 0); opacity: .75; }
+  20% { transform: translate(66vw, -9vh); opacity: .75; }
+  20.1% { transform: translate(66vw, -9vh); opacity: 0; }
+  80% { transform: translate(-46vw, 3vh); opacity: 0; }
+  80.1% { transform: translate(-46vw, 3vh); opacity: .75; }
+  100% { transform: translate(0, 0); opacity: .75; }
+}
