@@ -44,9 +44,9 @@ Fog is a misty forest of tall trunks dissolving row by row into the haze, with a
 
 Early Autumn is a pale handscroll meadow after Qian Xuan: tall grasses, a folded lotus leaf with a frog, three dragonflies, a moth, a bee and grasshoppers on warm paper. While awake the cool grey lifts, the grasses sway, the dragonflies hover and dart and the moth flutters. It is described in [Early Autumn: field notes](docs/autumn.md).
 
-Shan shui is a Chinese ink landscape on silk, painted in your browser the first time you choose it, using brushwork adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf) (MIT). While awake the mist drifts, the boat rocks and birds cross. It is described in [Shan shui: field notes](docs/shanshui.md).
+Shan shui is a Chinese ink landscape on silk, painted in your browser the first time you choose it, using brushwork adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf) (MIT). While awake the mist drifts, the boat rocks and birds cross. The seal carries an invented signature glyph. It is described in [Shan shui: field notes](docs/shanshui.md).
 
-Changjuan is the same brush as an endless ink handscroll. It unrolls very slowly (about eight minutes a screen) and draws new tiles ahead of the edge, so it has no end. It is described in [Changjuan: field notes](docs/changjuan.md).
+Changjuan is the same brush, by Lingdong Huang, as an endless ink handscroll. Both use a noise function from [p5.js](https://github.com/processing/p5.js) ([LGPL 2.1](licenses/LGPL-2.1.txt)). It unrolls very slowly (about eight minutes a screen) and draws new tiles ahead of the edge, so it has no end. It is described in [Changjuan: field notes](docs/changjuan.md).
 
 Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly or peaks to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 

@@ -34,16 +34,16 @@ A fisherman sits in his small boat. He has been there a while.
 
 - **Empty is part of the picture.** Shan shui means mountain and water. The centre is kept open for the clock, and it reads as sky, mist and lake.
 - **Heavy edges, pale middle.** The darkest ink sits at the sides and corners, so the eye rests between them.
-- **One colour that is not ink.** The seal is red. It is a plain square, with no characters, because invented writing would be a pretence.
+- **One colour that is not ink.** The seal is red. It carries an invented signature glyph, a peak over a wave with two drops of ink, not a real character: it makes no claim to say anything.
 - **The same painting every time.** The brush is given a fixed seed. You return to a place, not to a new one.
 - **Painted only when asked.** The picture is drawn the first time the theme is chosen, after the page is already usable, and then kept. Other themes never pay for it.
 - **Cheap to leave running.** The art is still. Only whole layers move: three wide bands of mist, the boat and the birds.
 
 ## The brush
 
-The brushwork is adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf), a procedurally generated endless Chinese landscape by Lingdong Huang (2018, MIT licence). The full licence notice is at the top of `themes/shanshui-brush.js`.
+The brushwork is adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf), a procedurally generated endless Chinese landscape by Lingdong Huang (2018, MIT licence). The full licence notice is at the top of `themes/shanshui-brush.js`. The noise that shapes the strokes comes from [p5.js](https://github.com/processing/p5.js), by way of the original. It keeps its own licence, the GNU LGPL 2.1, in [`themes/p5-noise.js`](../themes/p5-noise.js), with a [copy of the licence](../licenses/LGPL-2.1.txt).
 
-Stillwake keeps only the parts that paint this one scene. The endless scrolling, controls and downloads are gone, the random numbers are private to the file, and the greys are turned into ink on silk. The composition, the mist and the motion are Stillwake's own.
+For this scene Stillwake uses only the parts that paint it. (The file also holds the generator's planner, for [Changjuan](changjuan.md).) The controls and downloads are gone, the random numbers are private to the file, and the greys are turned into ink on silk. The composition, the mist and the motion are Stillwake's own.
 
 ## Tidbits
 
