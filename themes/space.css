@@ -1,0 +1,121 @@
+html[data-theme="space"] body {
+  --ink: #edf0ff; --muted: #b9c0e0; --accent: #b9a6ff; --bg2: #060a1c;
+  color-scheme: dark; background: #050818; overflow-x: clip;
+}
+html[data-theme="space"] body::before { display: none; }
+html[data-theme="space"] body.on { --accent: #cdbdff; }
+html[data-theme="space"] .orb i { display: none; }
+html[data-theme="space"] #pebble .art-space { display: block; }
+html[data-theme="space"] #toggle { background: rgba(8,10,30,.6); border: 1px solid rgba(200,196,255,.5); transition: background 2.4s; }
+html[data-theme="space"] #toggle:hover { background: rgba(20,18,52,.78); }
+html[data-theme="space"] body.on #toggle { background: rgba(30,22,70,.72); border: 2px solid #a592f0; }
+html[data-theme="space"] :is(header, #status, #timer, #notice, footer > .stats, .controls) { text-shadow: 0 0 5px #03040f, 0 0 14px #03040f; }
+
+#space-scene {
+  display: none; position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: #050818;
+  --pw: min(44vmin, 500px); --cw: min(26vmin, 300px);
+}
+html[data-theme="space"] #space-scene { display: block; }
+#space-scene > div { position: absolute; }
+#space-scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sp-base { inset: 0; background: radial-gradient(ellipse 90% 70% at 40% 50%, #0b1030 0, #050818 75%); }
+.sp-neb, .sp-stars, .sp-mute { inset: 0; }
+.sp-neb svg, .sp-stars svg { overflow: hidden; }
+.sp-neb { transform-origin: 38% 50%; }
+.sp-neb-b { opacity: 0; transition: opacity 3s ease; }
+body.on .sp-neb-b { opacity: .9; }
+.sp-more, .sp-bright { opacity: 0; transition: opacity 5s ease; }
+#space-scene.sp-s1 .sp-more { opacity: 1; }
+body.on .sp-bright { opacity: 1; }
+.sp-mute { background: rgba(40,44,76,.34); transition: opacity 3s ease; }
+body.on .sp-mute { opacity: 0; }
+
+@media (min-aspect-ratio: 3/2) { .sp-neb { transform: scale(1.14); } }
+@media (max-aspect-ratio: 1/1) { .sp-neb { transform: scale(1.35); } }
+
+.sp-con { left: 7%; top: 10%; width: var(--cw); height: calc(var(--cw) * .7); opacity: 0; transition: opacity 4s ease; }
+#space-scene[data-season="winter"] .sp-con-winter, #space-scene[data-season="spring"] .sp-con-spring,
+#space-scene[data-season="summer"] .sp-con-summer, #space-scene[data-season="autumn"] .sp-con-autumn { opacity: 1; }
+
+.sp-planet { left: calc(70% - var(--pw) / 2); top: 30%; width: var(--pw); height: calc(var(--pw) * .77); margin-top: calc(var(--pw) * -.385); }
+.sp-planet-in { position: absolute; inset: 0; }
+.sp-moon { position: absolute; opacity: 0; transition: opacity 5s ease; }
+.sp-moon-a { left: 50%; top: 50%; width: 0; height: 0; }
+.sp-orbit { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.sp-orbit svg { position: absolute; left: calc(var(--pw) * .5); top: calc(var(--pw) * -.04); width: calc(var(--pw) * .08); height: calc(var(--pw) * .08); }
+.sp-moon-b { left: 5%; top: 8%; width: calc(var(--pw) * .05); height: calc(var(--pw) * .05); }
+#space-scene.sp-s2 .sp-moon { opacity: 1; }
+
+.sp-p2 { left: 20%; top: 63%; width: min(9vmin, 100px); height: min(9vmin, 100px); opacity: 0; transition: opacity 5s ease; }
+#space-scene.sp-s3 .sp-p2 { opacity: .92; }
+.sp-sat { left: 17%; top: 49%; width: min(5vmin, 46px); height: min(2.5vmin, 23px); opacity: 0; transition: opacity 5s ease; }
+.sp-rock { left: 82%; top: 68%; width: min(5.5vmin, 54px); height: min(4.4vmin, 43px); opacity: 0; transition: opacity 5s ease; }
+#space-scene.sp-s4 :is(.sp-sat, .sp-rock) { opacity: .95; }
+.sp-sat-in, .sp-rock-in, .sp-shoot-in, .sp-comet-in { width: 100%; height: 100%; }
+.sp-gal { left: 5%; top: 40%; width: min(30vmin, 340px); height: min(15vmin, 170px); opacity: 0; transition: opacity 6s ease; }
+#space-scene.sp-s5 .sp-gal { opacity: .85; }
+
+.sp-shoot { left: 36%; top: 14%; width: min(11vmin, 120px); height: 8px; opacity: 0; transform: rotate(19deg); transform-origin: 0 50%; }
+.sp-shoot-in { opacity: 0; }
+.sp-comet { left: -4%; top: 6%; width: min(36vmin, 400px); height: min(4.3vmin, 48px); transform: rotate(5deg); color: #b8c8ff; opacity: 0; }
+.sp-comet-in { opacity: 0; }
+#space-scene[data-day="1"] .sp-comet { color: #cfd8e8; }
+#space-scene[data-day="2"] .sp-comet { color: #ff9a86; }
+#space-scene[data-day="3"] .sp-comet { color: #a8f0c0; }
+#space-scene[data-day="4"] .sp-comet { color: #ffd78a; }
+#space-scene[data-day="5"] .sp-comet { color: #f0a8ee; }
+#space-scene[data-day="6"] .sp-comet { color: #9ee4ff; }
+#space-scene[data-day="0"] .sp-comet { color: #ffe9a8; }
+
+.sp-note { left: 0; right: 0; bottom: 17%; text-align: center; font-size: .82rem; letter-spacing: .08em; color: #cfd6f6; opacity: 0; transition: opacity 1.6s ease; text-shadow: 0 0 6px #03040f, 0 0 14px #03040f; }
+#space-scene.sp-noted .sp-note { opacity: .85; }
+
+@media (max-width: 600px) {
+  #space-scene { --pw: 52vw; --cw: 40vw; }
+  .sp-planet { left: calc(64% - var(--pw) / 2); top: 25%; }
+  .sp-con { left: 4%; top: 16%; width: 36vw; height: 25vw; }
+  .sp-p2 { left: 72%; top: 66%; width: 15vw; height: 15vw; }
+  .sp-gal { left: 2%; top: 49%; width: 50vw; height: 25vw; }
+  .sp-sat { width: 9vw; height: 4.5vw; top: 42%; }
+  .sp-rock { width: 10vw; height: 8vw; left: 16%; top: 78%; }
+  .sp-shoot { width: 22vw; }
+  .sp-comet { width: 58vw; height: 7vw; }
+}
+
+html[data-theme="space"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .sp-planet-in { animation: sp-rise 1200s linear infinite; }
+html[data-theme="space"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) #space-scene.sp-s2 .sp-orbit { animation: sp-orbit 170s linear infinite; }
+html[data-theme="space"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .sp-shoot-in { animation: sp-shoot 57s linear infinite; }
+html[data-theme="space"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) .sp-comet-in { animation: sp-comet 480s linear 150s infinite; }
+html[data-theme="space"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) #space-scene.sp-s4 .sp-sat-in { animation: sp-sat 360s linear infinite; }
+html[data-theme="space"] body.on[data-motion="gentle"]:not(.hidden-page):not([data-show-scenery="false"]) #space-scene.sp-s4 .sp-rock-in { animation: sp-rock 540s linear infinite; }
+@keyframes sp-rise {
+  0% { transform: translate(0, 0); opacity: 1; }
+  40% { transform: translate(-26vw, 80vh); opacity: 0; }
+  41% { transform: translate(26vw, 90vh); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes sp-orbit { to { transform: rotate(360deg); } }
+@keyframes sp-shoot {
+  0%, 90% { transform: translateX(0); opacity: 0; }
+  91% { transform: translateX(0); opacity: 1; }
+  96% { transform: translateX(46vmin); opacity: 0; }
+  100% { transform: translateX(46vmin); opacity: 0; }
+}
+@keyframes sp-comet {
+  0%, 52% { transform: translateX(0); opacity: 0; }
+  54% { opacity: .9; }
+  68% { opacity: .9; }
+  70%, 100% { transform: translateX(calc(100vw + 40vmin)); opacity: 0; }
+}
+@keyframes sp-sat {
+  0% { transform: translate(0, 0); opacity: 1; }
+  40% { transform: translate(70vw, -22vh); opacity: 0; }
+  41% { transform: translate(-30vw, 18vh); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes sp-rock {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  40% { transform: translate(24vw, -30vh) rotate(130deg); opacity: 0; }
+  41% { transform: translate(-30vw, 26vh) rotate(-90deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(0); opacity: 1; }
+}

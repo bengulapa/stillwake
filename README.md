@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor, celadon, bamboo, clover and mantis themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor, celadon, bamboo, clover, mantis and space themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -56,7 +56,7 @@ Bamboo is a close, green grove of layered stalks with light through the leaves. 
 
 Clover is a field of deep green clover. A tap sends a soft ripple of lighter green that fades back over several seconds, and the field remembers taps for a few minutes as a faint path. One four-leaf clover hides at a new spot each day, and the longer the screen stays awake the more arrives: white flowers, bees, ladybirds, a butterfly and a snail. It is described in [Clover: field notes](docs/clover.md).
 
-Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly, peaks or piece of glaze to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
+Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly, peaks, piece of glaze or ringed planet to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
 
@@ -74,7 +74,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise, lookout's hut, fog's tall trunk, early autumn's dragonfly, shanshui's peaks or changjuan's scroll, petrichor's rainy window, celadon's piece of glaze, bamboo's stalk, clover's leaf or mantis's head, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise, lookout's hut, fog's tall trunk, early autumn's dragonfly, shanshui's peaks or changjuan's scroll, petrichor's rainy window, celadon's piece of glaze, bamboo's stalk, clover's leaf, mantis's head or space's ringed planet, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 
