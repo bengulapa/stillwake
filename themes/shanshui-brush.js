@@ -39,6 +39,9 @@
       return 0.5 * (1.0 - Math.cos(i * Math.PI));
     };
     var perlin;
+    this.reset = function() {
+      perlin = null;
+    };
     this.noise = function(x, y, z) {
       y = y || 0;
       z = z || 0;
@@ -2101,14 +2104,18 @@
     <stop offset="0" stop-color="${mix(1)}"/><stop offset=".4" stop-color="${mix(.85)}"/>
     <stop offset=".75" stop-color="${mix(.52)}"/><stop offset="1" stop-color="${mix(.05)}"/></linearGradient></defs>`;
 
-  function peak(id, x, base, seed, hei, wid, stretch) {
+  function peak(id, x, base, seed, hei, wid, stretch, top = -Infinity) {
     const body = Mount.mountain(x, base, seed, { hei, wid, tex: 260, light: 70, body: `url(#${id})` });
     const heights = [...body.matchAll(/,(-?[\d.]+)/g)].map(match => +match[1]).filter(y => y > 0);
-    return `<g transform="translate(0 ${base}) scale(1 ${stretch}) translate(0 ${-base})">${wash(id, Math.min(...heights), base) + tint(body, 2.1)}</g>`;
+    const apex = Math.min(...heights);
+    // A summit that would pass the limit is squashed to reach it, so the sky above stays clear.
+    if (base + (apex - base) * stretch < top) stretch = (base - top) / (base - apex);
+    return `<g transform="translate(0 ${base}) scale(1 ${stretch}) translate(0 ${-base})">${wash(id, apex, base) + tint(body, 2.1)}</g>`;
   }
 
   function paint() {
     reseed('7');
+    Noise.reset();
     const far = Mount.distMount(250, 500, 3, { hei: 230, len: 650 }) +
       Mount.distMount(560, 520, 11, { hei: 170, len: 500 });
     const left = peak('shanshui-wash-left', 140, 650, 21, 760, 440, 1.5);
@@ -2137,5 +2144,63 @@
     };
   }
 
+  // ---- Handscroll tiles for the Changjuan theme. ----
+  // Each tile is one 1200 x 750 sheet whose ink fades out before its edges, so neighbours join without a seam.
+  // A tile depends only on its index, so the scroll is the same journey on every visit.
+  const tileKind = n => {
+    if (n === 0) return 'lake';
+    const h = (Math.imul(n + 7, 2654435761) >>> 0) / 4294967296;
+    return h < .38 ? 'twin' : h < .76 ? 'lake' : 'massif';
+  };
+  const around = (centre, spread) => centre + (rand() - .5) * 2 * spread;
+  const seedOf = () => Math.floor(rand() * 100);
+  const tileSheet = body => `<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMax meet">${body}</svg>`;
+
+  function farTile(n) {
+    reseed(500 + n * 11);
+    const range = (x, y, hei, len) => tint(Mount.distMount(x, y, seedOf(), { hei, len: Math.round(len / 50) * 50 }), 1);
+    return { svg: tileSheet(range(around(150, 40), 500, around(230, 40), 650) + range(around(640, 40), 520, around(170, 30), 500)) };
+  }
+
+  function nearTile(n) {
+    const id = `cj${n}`, kind = tileKind(n);
+    reseed(200 + n * 13);
+    let body = '', ripples = '';
+    if (kind === 'twin') {
+      body += peak(`${id}a`, around(330, 25), 655, seedOf(), around(520, 50), around(540, 30), 1.3);
+      body += peak(`${id}b`, around(860, 25), 665, seedOf(), around(560, 50), around(540, 30), 1.3);
+    } else if (kind === 'massif') {
+      body += peak(`${id}a`, around(170, 20), 650, seedOf(), around(240, 30), 330, 1.2);
+      body += peak(`${id}b`, around(600, 50), 660, seedOf(), around(600, 40), 700, 1.3);
+      body += peak(`${id}c`, around(1010, 20), 650, seedOf(), around(260, 30), 330, 1.2);
+    } else {
+      body += peak(`${id}a`, around(230, 30), 650, seedOf(), around(340, 30), 480, 1.2);
+      body += peak(`${id}b`, around(960, 30), 650, seedOf(), around(320, 30), 460, 1.2);
+      body += `<defs><radialGradient id="${id}p"><stop offset="0" stop-color="#ede1be" stop-opacity=".95"/><stop offset=".6" stop-color="#ede1be" stop-opacity=".6"/><stop offset="1" stop-color="#ede1be" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="600" cy="610" rx="540" ry="190" fill="url(#${id}p)"/>`;
+      ripples = tint(water(600, 572, seedOf(), { len: 700, clu: 7 }) + water(690, 540, seedOf(), { len: 360, clu: 5 }), .8);
+    }
+
+    const stone = `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(1)}"/><stop offset="1" stop-color="${mix(.86)}"/></linearGradient></defs>`;
+    const rock = (x, hei, wid) => Mount.rock(x, 772, seedOf(), { hei, wid, sha: 4, body: `url(#${id}s)` });
+    let fore = rock(around(230, 40), around(130, 25), around(270, 30)) + rock(around(980, 40), around(150, 25), around(290, 30));
+    if (kind !== 'lake') {
+      // A windswept pine stands on one of the rocks.
+      const px = around(250, 30);
+      fore += `<g transform="rotate(${Math.round(around(12, 4))} ${px} 690)">${(Tree.tree05(px, 690, { hei: around(215, 20), wid: 7 }) + Tree.tree04(px - 85, 706, { hei: 140, wid: 5 })).replace(/white/g, mix(.55))}</g>`;
+    }
+    return { svg: tileSheet(body + ripples + stone + tint(fore, 2.4)) };
+  }
+
+  // The scroll draws tiles on demand: 'far' is the pale distance, 'near' the ink in front of it.
+  function tile(layer, n) {
+    // The noise table is rebuilt from a fixed seed so a tile never depends on what was drawn before it.
+    reseed('noise');
+    Noise.reset();
+    Noise.noise(0);
+    return layer === 'far' ? farTile(n) : nearTile(n);
+  }
+
   Stillwake.shanshui = paint;
+  Stillwake.shanshuiTile = tile;
 })();
