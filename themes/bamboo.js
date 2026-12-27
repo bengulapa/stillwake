@@ -170,15 +170,16 @@
     const ys = [base];
     while (ys[ys.length - 1] > base - h) ys.push(ys[ys.length - 1] - (44 + r() * 20));
     let lit = '';
+    const widthAt = yy => w * Math.max(.15, 1 - .8 * ((base - yy) / h) ** 2);
     for (let i = 0; i < ys.length - 1; i++) {
-      const a = ys[i], b = ys[i + 1], wa = w * (1 - .8 * ((base - a) / h) ** 2), wb = w * (1 - .8 * ((base - b) / h) ** 2);
+      const a = ys[i], b = ys[i + 1], wa = widthAt(a), wb = widthAt(b);
       segs += `<path fill="${hsl(88 + (r() - .5) * 6, 52, 52 + (r() - .5) * 5)}" d="M${f(at(a) - wa / 2)} ${f(a)}L${f(at(b) - wb / 2)} ${f(b)}L${f(at(b) + wb / 2)} ${f(b)}L${f(at(a) + wa / 2)} ${f(a)}Z"/>`;
       lit += `${i ? 'L' : 'M'}${f(at(a) - wa / 2)} ${f(a)}`;
       if (i) rings += `M${f(at(a) - wa / 2 - 1.2)} ${f(a - 1.500)}H${f(at(a) + wa / 2 + 1.2)}V${f(a + 1.500)}H${f(at(a) - wa / 2 - 1.2)}Z`;
     }
     let crown = '';
     ys.slice(-4).forEach((yy, i) => {
-      crown += spray({ x: at(yy) + (i % 2 ? 1 : -1) * w * .35, y: yy, dir: i % 2 ? 1 : -1, sc: .5, seed: seed + i * 5, twigs: 2, tone }).svg;
+      crown += spray({ x: at(yy) + (i % 2 ? 1 : -1) * widthAt(yy) * .3, y: yy, dir: i % 2 ? 1 : -1, sc: .5, seed: seed + i * 5, twigs: 2, tone }).svg;
     });
     return `${segs}<path fill="#4d7a2a" d="${rings}"/>${crown}`;
   }
