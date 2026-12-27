@@ -120,7 +120,7 @@
   const blooms = `<svg ${VB} aria-hidden="true">${bloom(205, 92, -6, 1.1)}${bloom(122, 256, 8, .85)}</svg>`;
 
 
-  const miniParts = P => `<g transform="translate(242 231) scale(-.4 .4)">${bodyInner(P)}${foreInner(P)}${headInner(P)}</g>`;
+  const miniParts = P => `<g transform="translate(242 231) scale(-.34 .34)">${bodyInner(P)}${foreInner(P)}${headInner(P)}</g>`;
   const mini = `<div class="mt-part mt-mini"><svg ${VB} aria-hidden="true">${miniParts(GREEN)}</svg><svg class="mt-br" ${VB} aria-hidden="true">${miniParts(BROWN)}</svg></div>`;
 
   const mothSvg = `<svg ${VB} aria-hidden="true"><g transform="translate(200 310)">
