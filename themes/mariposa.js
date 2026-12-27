@@ -124,13 +124,13 @@
   // [left %, top %, width vw, turn] on wide screens, then the same on phones.
   // arrival is the growth stage that brings the moth; flap marks the few that beat their wings while awake.
   const SPOTS = [
-    { id: 'a', kind: 'leaf', tone: 0, arrival: 0, flap: 1, twitch: 1, d: [1, 5, 24, -20], m: [-9, 13, 46, -20] },
+    { id: 'a', kind: 'leaf', tone: 0, arrival: 0, flap: 1, twitch: 1, d: [1, 5, 24, -20], m: [-13, 17, 38, -20] },
     { id: 'b', kind: 'leaf', tone: 1, arrival: 0, flap: 1, twitch: 1, d: [73, 7, 19, 26], m: [57, 16, 40, 24] },
     { id: 'c', kind: 'bark', tone: 0, arrival: 0, flap: 1, d: [75, 56, 21, -12], m: [63, 63, 34, -12] },
     { id: 'd', kind: 'leaf', tone: 2, arrival: 0, d: [2, 58, 18, 16], m: [-5, 63, 34, 16] },
     { id: 'e', kind: 'leaf', tone: 3, arrival: 1, flap: 1, d: [84, 30, 11, 66], m: [75, 45, 24, 66] },
     { id: 'f', kind: 'leaf', tone: 1, arrival: 4, flap: 1, d: [15, 36, 12, -52], m: [-2, 45, 26, -52] },
-    { id: 'g', kind: 'leaf', tone: 0, arrival: 5, d: [24, 66, 15, -8], m: [35, 49, 30, -8] }
+    { id: 'g', kind: 'leaf', tone: 0, arrival: 5, d: [24, 66, 15, -8], m: [33, 51, 28, -8] }
   ];
   const spots = SPOTS.map((s, i) => `<div class="mp-spot${s.arrival ? ' mp-growth' : ''}${s.flap ? ' mp-flap' : ''}${s.twitch ? ' mp-twitch' : ''}"${s.arrival ? ` data-arrival="${s.arrival}"` : ''}
     style="--x:${s.d[0]}%;--y:${s.d[1]}%;--w:${s.d[2]}vw;--r:${s.d[3]}deg;--mx:${s.m[0]}%;--my:${s.m[1]}%;--mw:${s.m[2]}vw;--mr:${s.m[3]}deg;--fd:-${fixed(i * 2.3)}s;--fs:${fixed(7.5 + i % 3 * 1.4)}s">

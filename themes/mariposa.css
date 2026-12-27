@@ -76,6 +76,7 @@ html[data-theme="mariposa"] body.on[data-motion="gentle"]:not(.hidden-page):not(
 @keyframes mp-pulse { 0%, 100% { opacity: .2; } 45% { opacity: .85; } }
 
 @media (max-width: 600px) {
+  #mariposa-scene::after { background: radial-gradient(ellipse 34% 40% at 50% 40%, rgba(8,24,18,.78) 30%, rgba(8,24,18,0) 100%), linear-gradient(0deg, rgba(8,24,18,.45), rgba(8,24,18,0) 20%); }
   .mp-spot { left: var(--mx); top: var(--my); width: var(--mw); transform: rotate(var(--mr)); }
   .mp-flowers { left: 2%; top: 91%; width: 100px; }
   .mp-gecko { left: 80%; top: 38%; width: 62px; }
