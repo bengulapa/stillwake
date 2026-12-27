@@ -24,6 +24,7 @@ Twenty quiet places to leave a screen awake. Each page says what you see, why it
 | [Changjuan](changjuan.md) | An endless ink handscroll on cream paper | The scroll unrolls very slowly; click the seal to hurry it | A small scroll |
 | [Petrichor](petrichor.md) | A rainy window at dusk with a warm streetlight | The drops fall, the light warms and the window grows with the hours | A rainy window |
 | [Celadon](celadon.md) | Crazed celadon glaze, seen very close | The crackle shows, takes tea and branches with the hours | A piece of glaze |
+| [Bamboo](bamboo.md) | A close, green bamboo grove with light through the leaves | Wind follows the weekday; shoots, birds, a snake and a panda arrive with time awake | A bamboo stalk |
 
 To build a new one, see [Adding a theme](adding-a-theme.md).
 
