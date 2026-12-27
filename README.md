@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor, celadon, bamboo, clover, mantis and space themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor, celadon, bamboo, clover, mantis, space and mariposa themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -56,7 +56,9 @@ Bamboo is a close, green grove of layered stalks with light through the leaves. 
 
 Clover is a field of deep green clover. A tap sends a soft ripple of lighter green that fades back over several seconds, and the field remembers taps for a few minutes as a faint path. One four-leaf clover hides at a new spot each day, and the longer the screen stays awake the more arrives: white flowers, bees, ladybirds, a butterfly and a snail. It is described in [Clover: field notes](docs/clover.md).
 
-Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly, peaks, piece of glaze or ringed planet to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
+Mariposa is a copper atlas moth on a branch in a tropical night forest. Awake, its broad patterned wings open and a hanging lamp lights; tap the lamp to scatter and recall the smaller moths. Time awake brings more moths, fireflies, pale night flowers, a gecko and finally a second atlas moth. Its moth icon opens Settings. It is described in [Mariposa: field notes](docs/mariposa.md).
+
+Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly, peaks, piece of glaze, ringed planet or atlas moth to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
 
