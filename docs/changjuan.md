@@ -4,7 +4,7 @@ Why the theme looks and behaves the way it does.
 
 ## The idea
 
-A long roll of old silk, opened a hand's width at a time. Broad, rounded mountains come in from the right, stand a while in the mist, and leave to the left. Behind them the pale ranges move more slowly still. Then there is water, which is to say: silk, left alone, and after it more mountains.
+A long roll of cream paper in grey ink, with a wooden roller at each end, opened a hand's width at a time. Mountains come in from the right, crowded with pines, stand a while, and leave to the left. A roof shows between the trees, a pagoda, a boat, a pale range far off. Then there is water, which is to say: paper, left alone, and after it more mountains.
 
 *Changjuan* (长卷) is the Chinese word for a handscroll. You do not look at it all at once. You unroll it with one hand and roll it up with the other, and you see one stretch at a time.
 
@@ -12,55 +12,54 @@ A long roll of old silk, opened a hand's width at a time. Broad, rounded mountai
 
 ## What you see
 
-**The mountains:** broad and rounded, built from many dry strokes of ink, thinning to mist at their feet. Some stretches have two, some one great mass with smaller hills, some are mostly open water.
+**The land:** outlined mountains with their pines, flat shores, rocks, houses, pavilions, pagodas and small boats, with open water between them.
 
-**The distance:** pale ranges, more wash than line, moving at half the speed of the ink in front.
+**The distance:** pale ranges of wash, standing behind.
 
-**The corners:** a dark rock at the bottom of each stretch, and sometimes a wind-bent pine. One red seal sits in the bottom right, and it does not move.
+**The paper:** warm cream with a fine grain, the ink sinking into it.
+
+**The additions:** a wooden roller at each end, a small collector's seal pressed here and there, and one red seal in the bottom right which does not move.
 
 **Resting:** the first stretch stands still.
 
-**Waking:** the scroll begins to unroll very slowly (about eight minutes for one screen of ink) and the mist drifts. Click the red seal at bottom right to quicken it to 10x, then 40x, then back to normal.
+**Waking:** the scroll begins to unroll very slowly, a few pixels a second. Click the red seal at bottom right to quicken it to 10x, then 40x, then back to normal.
 
 ## Try this
 
 1. Wake the screen, then look away for ten minutes. Look back and compare the mountains with the ones you remember.
-2. Watch the pale ranges against the dark ones. They slide past each other, because the far ones are further away.
+2. Click the seal twice and watch the country go by, then once more to slow down again.
 3. Turn on Stillness and it becomes a scroll laid flat on a table.
 
 ## The reasoning
 
 - **A different kind of calm.** Shan shui is a still painting. This is the same painting made patient. It moves so slowly that you never see it move.
-- **Open silk in the middle.** Every stretch keeps the lake and the mist in the centre, so the clock stays legible as mountains pass behind it.
-- **Rounded, not sharp.** The mountains are blunt and broad on purpose. A pointed peak draws the eye; a rounded one lets it rest.
-- **No boat, no figures.** The land is the subject. A scroll with a little person on it asks you to follow the person.
-- **The same journey every time.** Each stretch is drawn from its own number, so the stretches always come in the same order.
+- **Close to the source.** The land is composed by the original generator's own planner, not rearranged by Stillwake. What is added is small: the rollers, the seals and the easter egg.
+- **The same journey every time.** The brush starts from a fixed seed, so the scroll always begins the same way.
 - **Drawn ahead, not all at once.** Only a few stretches exist at a time. Each time the strip has moved one whole stretch, the oldest is dropped and a new one is drawn in idle time beyond the edge. Nothing is drawn per frame, and nothing is drawn for people on other themes.
-- **Cheap to leave running.** The strips move as whole layers, using only transform. The rollers and collector's seals are static. Changing speed only changes the playback rate of the two strips.
+- **Cheap to leave running.** Each stretch is painted once onto a canvas, and one strip carries them, using only transform. Changing speed only changes its playback rate.
 
 ## The brush
 
-The brushwork is adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf), a procedurally generated endless Chinese landscape by Lingdong Huang (2018, MIT licence). The full licence notice is at the top of `themes/shanshui-brush.js`, which both themes share.
+The brushwork is adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf), a procedurally generated endless Chinese landscape by Lingdong Huang (2018, MIT licence). The full licence notice is at the top of `themes/shanshui-brush.js`, which both themes share. The noise that shapes the strokes comes from [p5.js](https://github.com/processing/p5.js), by way of the original. It keeps its own licence, the GNU LGPL 2.1, in [`themes/p5-noise.js`](../themes/p5-noise.js), with a [copy of the licence](../licenses/LGPL-2.1.txt).
 
-The original scrolls forever by loading new chunks as you pan. Stillwake keeps the idea but not the machinery: it asks the brush for one stretch at a time and lets CSS do the moving. The composition, the layout and the motion are Stillwake's own. Two functions are added to `Stillwake`, `shanshui()` and `shanshuiTile()`, and nothing else is exposed.
+The original scrolls forever by loading new chunks as you pan. Changjuan uses the same planner and objects, asks for one stretch at a time and lets CSS do the moving. The file adds three functions to `Stillwake`, `shanshui()`, `shanshuiScroll()` and `shanshuiPaper()`, and changes no built-ins.
 
 ## Tidbits
 
-- A stretch is a few thousand small vector shapes, made in a fraction of a second.
-- The first stretch is always open water, so the first thing you see is calm.
-- On a phone each stretch shrinks towards the bottom, so the mountains keep their shape.
+- A stretch is tens of thousands of small vector shapes, composed one object at a time so the controls stay responsive.
+- On a phone the scroll sits towards the bottom, so the mountains keep their shape.
 
 ## How it behaves
 
 - Time of day changes nothing.
-- Stillness, hidden pages, hidden scenery and other themes stop the scroll and the mist.
+- Stillness, hidden pages, hidden scenery and other themes stop the scroll.
 - Switching themes or resizing the window does not redraw the stretches already drawn. A larger window may add stretches to fill it.
-- The saved wallpaper keeps what is in view, without text or controls. It takes a few seconds because there are many shapes to copy.
+- The saved wallpaper keeps what is in view, without text or controls. It takes a few seconds.
 
 ## Honest limits
 
 - This is a program's brush imitating a tradition painted by hand over centuries. It is not a reproduction of any painting.
 - The strokes are generated by rules. Over a long time you will see families of shapes return, which a painter would avoid.
-- A new stretch is drawn while the page is open. On a very slow device it may take a moment to fade in.
-- On narrow screens the menu and footer words cross the lower part of the scroll.
-- Hours later the same stretch numbers do not come back. The scroll goes forward, and loses its place when the page is reloaded.
+- The first screen takes a few seconds to appear, arriving stretch by stretch. On a very slow device it takes longer.
+- Trees and roofs sometimes pass behind the words on screen.
+- The scroll only goes forward, and returns to the beginning when the page is reloaded.

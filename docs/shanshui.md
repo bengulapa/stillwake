@@ -41,9 +41,9 @@ A fisherman sits in his small boat. He has been there a while.
 
 ## The brush
 
-The brushwork is adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf), a procedurally generated endless Chinese landscape by Lingdong Huang (2018, MIT licence). The full licence notice is at the top of `themes/shanshui-brush.js`.
+The brushwork is adapted from [{Shan, Shui}*](https://github.com/LingDong-/shan-shui-inf), a procedurally generated endless Chinese landscape by Lingdong Huang (2018, MIT licence). The full licence notice is at the top of `themes/shanshui-brush.js`. The noise that shapes the strokes comes from [p5.js](https://github.com/processing/p5.js), by way of the original. It keeps its own licence, the GNU LGPL 2.1, in [`themes/p5-noise.js`](../themes/p5-noise.js), with a [copy of the licence](../licenses/LGPL-2.1.txt).
 
-Stillwake keeps only the parts that paint this one scene. The endless scrolling, controls and downloads are gone, the random numbers are private to the file, and the greys are turned into ink on silk. The composition, the mist and the motion are Stillwake's own.
+For this scene Stillwake uses only the parts that paint it. (The file also holds the generator's planner, for [Changjuan](changjuan.md).) The controls and downloads are gone, the random numbers are private to the file, and the greys are turned into ink on silk. The composition, the mist and the motion are Stillwake's own.
 
 ## Tidbits
 

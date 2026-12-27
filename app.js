@@ -301,7 +301,8 @@ window.Stillwake = (() => {
     // Scenes marked data-wallpaper="lean" have thousands of elements: copying only what such art
     // sets in CSS keeps the export quick.
     const leanProperties = ('display position top right bottom left width height margin-top margin-left box-sizing ' +
-      'overflow-x overflow-y transform transform-origin opacity background-color background-image border-radius ' +
+      'overflow-x overflow-y transform transform-origin opacity background-color background-image background-size ' +
+      'border-radius border-style border-width border-color padding ' +
       'fill stroke stroke-width stroke-linecap').split(' ');
     function readStyle(source, pseudo) {
       source.getBoundingClientRect();
@@ -487,6 +488,7 @@ window.Stillwake = (() => {
     themeFavorites.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.theme === name));
     });
+    showActiveTheme();
     themeOptions.querySelectorAll('[data-theme-choice]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === name));
     });
@@ -517,21 +519,35 @@ window.Stillwake = (() => {
     saveSetting('nosleep-favorite-themes', JSON.stringify(favoriteThemes));
   }
 
+  function footerButton(name) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.theme = name;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', String(root.dataset.theme === name));
+    button.addEventListener('click', () => {
+      setTheme(name);
+      saveSetting('nosleep-theme', name);
+    });
+    return button;
+  }
+
+  // An unpinned theme stays in the footer while selected, without being saved as a pin.
+  // Only that extra button is replaced, so focus stays on a clicked pin.
+  function showActiveTheme() {
+    themeFavorites.querySelector('.theme-temporary')?.remove();
+    const name = root.dataset.theme;
+    if (!name || favoriteThemes.includes(name)) return;
+    const button = footerButton(name);
+    button.className = 'theme-temporary';
+    button.title = 'Shown while selected. Pin it from All themes to keep it.';
+    themeFavorites.append(button);
+  }
+
   function renderThemePicker() {
     themePickerNotice.textContent = `${favoriteThemes.length} of 4 themes pinned. Keep at least one pinned.`;
-    themeFavorites.replaceChildren();
-    favoriteThemes.forEach(name => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.theme = name;
-      button.textContent = name;
-      button.setAttribute('aria-pressed', String(root.dataset.theme === name));
-      button.addEventListener('click', () => {
-        setTheme(name);
-        saveSetting('nosleep-theme', name);
-      });
-      themeFavorites.append(button);
-    });
+    themeFavorites.replaceChildren(...favoriteThemes.map(footerButton));
+    showActiveTheme();
 
     themeOptions.replaceChildren();
     const groups = new Map();

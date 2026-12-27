@@ -2,84 +2,111 @@
   'use strict';
 
   // The scroll is drawn tile by tile: a few at first, then one more each time the strip has moved
-  // a whole tile. Nothing runs per frame; the CSS carries the strips.
-  const strips = [
-    { layer: 'far', selector: '#cj-far', next: 0, tiles: [] },
-    { layer: 'near', selector: '#cj-near', next: 0, tiles: [] }
-  ];
-  let started = false, queue = [], working = false;
+  // a whole tile. Each tile is painted once onto a canvas. Nothing runs per frame; the CSS carries
+  // the strip.
+  const tiles = [];
+  let art = null, paper = null, strip = null, next = 0, started = false, working = false;
 
   const scene = `
     <div class="scene changjuan" id="changjuan-scene" aria-hidden="true" data-wallpaper="lean">
-      <div class="cj-silk"></div>
-      <div class="cj-strip" id="cj-far"></div>
-      <div class="cj-mist cj-mist-high"></div>
-      <div class="cj-strip" id="cj-near"></div>
-      <div class="cj-mist cj-mist-low"></div>
-      <div class="cj-mist cj-mist-near"></div>
+      <div class="cj-paper"></div>
+      <div class="cj-strip" id="cj-strip"></div>
       <div class="cj-roller cj-roller-left"></div>
       <div class="cj-roller cj-roller-right"></div>
       <button type="button" class="cj-seal" id="cj-seal" aria-label="Quicken the scroll" data-pace="0"><svg viewBox="0 0 30 34" aria-hidden="true">
         <rect width="30" height="34" rx="3" fill="#b8322a"/>
-        <g fill="none" stroke="#ece9e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#f0e4cc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 16L12 7L16 12L20 6L24 16"/><path d="M15 16V21"/>
-          <path d="M7 24q2.2-3 4.4 0t4.4 0t4.4 0t3.4 0"/><path d="M12 29.5h.1M21 29h.1"/></g></svg></button>    </div>`;
+          <path d="M7 24q2.2-3 4.4 0t4.4 0t4.4 0t3.4 0"/><path d="M12 29.5h.1M21 29h.1"/></g></svg></button>
+    </div>`;
 
-  function addTile(item) {
-    const node = document.createElement('div');
-    node.className = 'cj-tile';
-    node.style.setProperty('--i', item.tiles.length);
-    node.dataset.n = item.next++;
-    item.tiles.push(node);
-    document.querySelector(item.selector).append(node);
-    queue.push({ item, node });
+  function addTile() {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cj-tile';
+    canvas.width = canvas.height = 0;
+    canvas.style.setProperty('--i', tiles.length);
+    tiles.push({ canvas, n: next++, svg: '', height: 0 });
+    strip.append(canvas);
     work();
   }
 
-  function paintTile({ item, node }) {
-    if (!node.isConnected) return;
-    const art = Stillwake.shanshuiTile(item.layer, +node.dataset.n);
-    node.innerHTML = art.svg;
-    requestAnimationFrame(() => node.classList.add('is-drawn'));
+  // The ink is multiplied onto the grainy paper, as the original does in the browser.
+  function print(tile, image) {
+    const { canvas } = tile;
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext('2d');
+    // Carry the grain on from the tile before, whose width is this one's less the overlap.
+    context.save();
+    context.translate(-((tile.n * (image.width - 2 * image.height / 860)) % 512), 0);
+    context.fillStyle = context.createPattern(paper, 'repeat');
+    context.fillRect(0, 0, image.width + 512, image.height);
+    context.restore();
+    context.globalCompositeOperation = 'multiply';
+    context.drawImage(image, 0, 0);
+    canvas.classList.add('is-drawn');
   }
 
-  // One tile per idle moment, so the controls always stay responsive.
+  const wantedHeight = tile => Math.round(Math.min(1500, tile.canvas.clientHeight * Math.min(devicePixelRatio, 1.5)));
+  const isStale = tile => tile.svg && tile.canvas.clientHeight && Math.abs(wantedHeight(tile) - tile.height) > tile.height * .15;
+
+  // One small step per idle moment, so the controls stay responsive: a tile is first composed
+  // one object at a time, then printed.
   function work() {
-    if (working || !queue.length) return;
+    if (working) return;
+    const tile = tiles.find(entry => !entry.height) || tiles.find(isStale);
+    if (!tile) return;
     working = true;
+    const done = () => { working = false; work(); };
     const run = () => {
-      paintTile(queue.shift());
-      working = false;
-      work();
+      if (!tile.svg) {
+        if (art.prepare(tile.n)) tile.svg = art.tile(tile.n, wantedHeight(tile) || 900);
+        done();
+        return;
+      }
+      const height = wantedHeight(tile) || 900;
+      const url = URL.createObjectURL(new Blob([tile.svg.replace(/width="\d+" height="\d+"/,
+        `width="${Math.round(height * 1026 / 860)}" height="${height}"`)], { type: 'image/svg+xml' }));
+      const image = new Image();
+      image.src = url;
+      image.decode().then(() => {
+        print(tile, image);
+        tile.height = height;
+      }).catch(error => {
+        tile.height = height;
+        console.warn('Changjuan could not draw a tile.', error);
+      }).finally(() => {
+        URL.revokeObjectURL(url);
+        done();
+      });
     };
-    const later = window.requestIdleCallback ? () => requestIdleCallback(run, { timeout: 600 }) : () => setTimeout(run, 60);
+    const later = window.requestIdleCallback ? () => requestIdleCallback(run, { timeout: 400 }) : () => setTimeout(run, 30);
     requestAnimationFrame(() => setTimeout(later));
   }
 
-  const tileWidth = () => {
-    const probe = strips[1].tiles[0];
-    return probe ? probe.offsetWidth : innerHeight * 1.6;
-  };
-
   // The tiles on screen, one waiting just beyond the edge, and one being replaced.
   function fill() {
-    const wanted = Math.ceil(innerWidth / Math.max(1, tileWidth())) + 2;
-    strips.forEach(item => { while (item.tiles.length < wanted) addTile(item); });
+    const width = tiles[0]?.canvas.offsetWidth || innerHeight * 1.19;
+    const wanted = Math.ceil(innerWidth / Math.max(1, width)) + 2;
+    while (tiles.length < wanted) addTile();
+    work();
   }
 
   // After each whole tile the oldest is dropped and a new one is drawn beyond the far edge, so the
   // scroll never reaches its end.
   function advance(event) {
-    const item = strips.find(entry => document.querySelector(entry.selector) === event.target);
-    if (!item || event.animationName.indexOf('cj-roll') !== 0) return;
-    const old = item.tiles.shift();
-    old.remove();
-    item.tiles.forEach((node, index) => node.style.setProperty('--i', index));
-    addTile(item);
+    if (event.target !== strip || event.animationName.indexOf('cj-roll') !== 0) return;
+    tiles.shift().canvas.remove();
+    tiles.forEach((tile, index) => tile.canvas.style.setProperty('--i', index));
+    addTile();
   }
 
   function start() {
-    strips.forEach(item => document.querySelector(item.selector).addEventListener('animationiteration', advance));
+    art = Stillwake.shanshuiScroll();
+    const source = Stillwake.shanshuiPaper();
+    document.querySelector('.cj-paper').style.backgroundImage = `url(${source})`;
+    strip = document.getElementById('cj-strip');
+    strip.addEventListener('animationiteration', advance);
     // An easter egg: the seal quickens the scroll. The playback rate changes without a jump in position.
     const seal = document.getElementById('cj-seal');
     const paces = [1, 10, 40];
@@ -87,18 +114,19 @@
     seal.addEventListener('click', () => {
       pace = (pace + 1) % paces.length;
       seal.dataset.pace = pace;
-      strips.forEach(item => document.querySelector(item.selector).getAnimations().forEach(a => a.updatePlaybackRate(paces[pace])));
+      strip.getAnimations().forEach(a => a.updatePlaybackRate(paces[pace]));
     });
-    addTile(strips[0]);
-    addTile(strips[1]);
-    // The two strips need their first tile before the rest can be measured.
-    setTimeout(fill, 0);
-    let timer = 0;
-    addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(fill, 400); });
+    paper = new Image();
+    paper.src = source;
+    paper.decode().then(() => {
+      fill();
+      let timer = 0;
+      addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(fill, 400); });
+    });
   }
 
   Stillwake.theme('changjuan', {
-    catalog: { group: 'Ink & paint', brief: 'An endless ink handscroll that unrolls without hurry.', colors: ['#ece9e0', '#33352f', '#b8322a'] },
+    catalog: { group: 'Ink & paint', brief: 'An endless ink handscroll that unrolls without hurry.', colors: ['#f0e4cc', '#4a4640', '#b8322a'] },
     copy: {
       line: 'The scroll unrolls without hurry. $(Get-Date -Format T)',
       ok: 'The scroll unrolls; the watch holds',
@@ -111,12 +139,11 @@
     },
     // A wallpaper needs only the tiles in view.
     snapshot(full) {
-      strips.forEach(item => item.tiles.forEach(node => {
-        const box = node.getBoundingClientRect();
-        const outside = full && (box.right < 0 || box.left > innerWidth);
-        if (outside) node.dataset.wallpaper = 'hidden';
-        else delete node.dataset.wallpaper;
-      }));
+      tiles.forEach(({ canvas }) => {
+        const box = canvas.getBoundingClientRect();
+        if (full && (!canvas.width || box.right < 0 || box.left > innerWidth)) canvas.dataset.wallpaper = 'hidden';
+        else delete canvas.dataset.wallpaper;
+      });
     },
     sync(state) {
       if (!state.active || started) return;
