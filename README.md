@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan and petrichor themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor and celadon themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -50,7 +50,9 @@ Changjuan is the same brush, by Lingdong Huang, as an endless ink handscroll. Bo
 
 Petrichor is a window in the first minutes of rain, with a warm blurred streetlight and a dark pavement beyond. At rest the rain has just stopped and the glass is beaded and misted; awake, drops slide down, the light warms and the streaks fade in. The weekday sets how hard it rains, a few more things arrive the longer the screen stays awake, and each hour leaves a few wiped, hand-sized patches on the glass. It is described in [Petrichor: field notes](docs/petrichor.md).
 
-Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly or peaks to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
+Celadon is pale grey-green glaze seen very close, edge to edge. At rest its crackle is nearly lost; awake, the net shows, tea settles into the oldest cracks, and window light drifts across. The date picks one of five kiln firings, a tap or a resting mouse warms a spot, and the crackle branches inward the longer the screen stays awake. It is described in [Celadon: field notes](docs/celadon.md).
+
+Click the theme's rock, bowl, star, hourglass, dune, seashell, windmill, lens, bloom, farmhouse, butterfly, trunk, dragonfly, peaks or piece of glaze to open the **Settings** popup and show or hide help text, the session counter, usage totals, the date, and scenery/effects. Use **close**, press Escape, or click outside the popup to dismiss it. Choices are remembered locally; hiding items does not stop the wake lock or usage tracking, and errors stay visible. The clock, keep-awake button and controls remain available. **About Stillwake**, inside settings, shows the app version.
 
 Hours uses warm charcoal on bright skies and ivory on dark skies, falling back to black or white wherever the softer colors would reduce normal-text contrast below 4.5:1.
 
@@ -68,7 +70,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise, lookout's hut, fog's tall trunk, early autumn's dragonfly, shanshui's peaks or changjuan's scroll or petrichor's rainy window, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise, lookout's hut, fog's tall trunk, early autumn's dragonfly, shanshui's peaks or changjuan's scroll, petrichor's rainy window or celadon's piece of glaze, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 
