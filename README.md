@@ -1,6 +1,6 @@
 # Stillwake
 
-A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor, celadon, bamboo and clover themes.
+A calm browser-based screen keep-awake tool, with pond, zen, moon, hours, alto, sea, quixote, umwelt, makahiya, satoyama, zhuangzi, windmill, impression, lookout, fog, early autumn, shanshui, changjuan, petrichor, celadon, bamboo, clover and mantis themes.
 
 **Use it online:** <https://bengulapa.github.io/stillwake/>
 
@@ -74,7 +74,7 @@ Then open `http://localhost:8000`. Public hosting should use HTTPS. Browser supp
 
 ## Optional Windows script
 
-Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise, lookout's hut, fog's tall trunk, early autumn's dragonfly, shanshui's peaks or changjuan's scroll, petrichor's rainy window, celadon's piece of glaze, bamboo's stalk or clover's leaf, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
+Open Settings with the pond's rock, the zen theme's singing bowl, the moon theme's star, the hours theme's hourglass, alto's dune, sea's seashell, quixote's windmill, umwelt's lens, the little makahiya plant, satoyama's farmhouse, zhuangzi's red seal, windmill's little mill, impression's small sunrise, lookout's hut, fog's tall trunk, early autumn's dragonfly, shanshui's peaks or changjuan's scroll, petrichor's rainy window, celadon's piece of glaze, bamboo's stalk, clover's leaf or mantis's head, then select **Copy keep-alive script**. If copying is blocked, the script appears inside Settings for manual copying.
 
 Run it in a separate Windows PowerShell window; stop it with Ctrl+C. Use it only where your device or organization's policies permit it. Neither the page nor the script guarantees prevention of every policy-enforced lock or remote disconnect.
 
