@@ -20,7 +20,7 @@
   const LADYBIRD_PATH = [[.19, .53, 10], [.255, .55, 10], [.225, .62, 10]];
 
   let scene = null, base = null, things = null, fx = null, nearL = null, nearR = null, keys = null;
-  let built = '', size = { w: 0, h: 0, u: 1 }, resizeTimer = null, lastLive = null, luckyDay = '';
+  let built = '', size = { w: 0, h: 0, u: 1 }, resizeTimer = null, lastLive = null, luckyDay = '', latestNow = null;
   const ripples = new Set(), trail = [];
 let sets = [], stamps = [];
   let lastTap = -1e9;
@@ -78,15 +78,17 @@ let sets = [], stamps = [];
   function flower(cx, cy, R, seed, aged) {
     const r = rng(seed);
     const stem = `<g transform="translate(${f(cx)} ${f(cy)}) scale(${f(R)})"><ellipse cx=".3" cy=".55" rx="1.05" ry=".9" fill="#04140a" opacity=".3"/><path d="M0 0Q.6 1.5 .35 2.9" fill="none" stroke="#4f8a45" stroke-width=".17" stroke-linecap="round"/></g>`;
-    let head = `<g transform="translate(${f(cx)} ${f(cy)}) rotate(${f(r() * 360)}) scale(${f(R)})">`;
-    const n = 10 + Math.floor(r() * 4);
-    for (let i = 0; i < n; i++) {
-      const a = i * 360 / n + (r() - .5) * 14, tone = aged && r() < .45 ? '#d4c08e' : (i % 2 ? '#f8f5ea' : '#ece7d2');
-      head += `<ellipse cx=".52" cy="0" rx=".3" ry=".17" transform="rotate(${f(a)})" fill="${tone}" stroke="#cfc8ac" stroke-width=".035"/>`;
-    }
-    for (let i = 0; i < 8; i++) head += `<ellipse cx=".3" cy="0" rx=".22" ry=".14" transform="rotate(${f(i * 45 + 18 + (r() - .5) * 10)})" fill="${i % 3 ? '#fbf9ef' : '#f0ebd6'}"/>`;
-    head += `<circle r=".2" fill="#dfe6b4"/><circle cx="-.04" cy="-.04" r=".09" fill="#f4f6d8"/></g>`;
-    return { stem, head };
+    // A compact ball of many small florets, shaded a little toward the lower right; older heads brown at the rim.
+    let head = `<g transform="translate(${f(cx)} ${f(cy)}) rotate(${f(r() * 360)}) scale(${f(R)})"><circle r=".8" fill="#cdd2b0"/>`;
+    [[0, 1, 0], [.34, 6, .3], [.6, 11, .1], [.78, 15, .5]].forEach(([d, n, off], ring) => {
+      for (let i = 0; i < n; i++) {
+        const a = (i / n + off + (r() - .5) * .04) * 6.283, rad = d * (1 + (r() - .5) * .08);
+        const shade = Math.cos(a - .8) * d, old = aged && ring === 3 && r() < .5;
+        const tone = old ? '#d6c391' : shade < -.2 ? '#fbf9ef' : shade > .35 ? '#e3dfc8' : '#f4f1e2';
+        head += `<ellipse cx="${f(Math.cos(a) * rad)}" cy="${f(Math.sin(a) * rad)}" rx="${ring === 3 ? .17 : .2}" ry=".13" transform="rotate(${f(a * 57.3)} ${f(Math.cos(a) * rad)} ${f(Math.sin(a) * rad)})" fill="${tone}" stroke="#c4c3a2" stroke-width=".03"/>`;
+      }
+    });
+    head += `</g>`;    return { stem, head };
   }
   function beeSvg() {
     return `<svg viewBox="-22 -22 44 44" aria-hidden="true">
@@ -290,6 +292,7 @@ let sets = [], stamps = [];
     clearRipples();
     stamps.forEach(release);
     trail.length = 0;
+    lastLive = null;
   }
   function gate(live) {
     if (live === lastLive) return;
@@ -328,11 +331,14 @@ let sets = [], stamps = [];
       nearR = scene.querySelector('.cl-near-r');
       keys = new CSSStyleSheet();
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, keys];
+      // Stillness, hidden scenery and page visibility pause the ripples at once rather than at the next second.
+      new MutationObserver(() => { if (document.documentElement.dataset.theme === 'clover') app.sync(); })
+        .observe(document.body, { attributes: true, attributeFilter: ['class', 'data-motion', 'data-show-scenery'] });
       addEventListener('resize', () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           if (document.documentElement.dataset.theme !== 'clover' || !built) return;
-          if (Math.abs(innerWidth - size.w) > 2 || Math.abs(innerHeight - size.h) / size.h > .05) { clearAll(); build(); placeLucky(new Date()); }
+          if (Math.abs(innerWidth - size.w) > 2 || Math.abs(innerHeight - size.h) / size.h > .05) { clearAll(); build(); placeLucky(latestNow || app.state('clover').now); }
         }, 250);
       });
       document.addEventListener('click', event => {
@@ -343,8 +349,9 @@ let sets = [], stamps = [];
       });
     },
     sync(state) {
-      if (!state.active || !state.scenery || !scene) { if (lastLive) gate(false); return; }
+      if (!state.active || !state.scenery || !scene) { gate(false); return; }
       if (!built) build();
+      latestNow = state.now;
       placeLucky(state.now);
       const stage = stageOf();
       if (scene.dataset.stage !== String(stage)) {
